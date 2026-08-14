@@ -2,21 +2,15 @@
 
 ## Purpose of This Folder
 
-This **Programming** folder is not tied to college, semesters, subjects, or tools.
-
+This **Programming** folder is not tied to semesters, subjects, or tools.
 It exists to support **how I actually work**:
 - exploration
 - learning
 - trial-and-error
 - creation
 - refinement
-- archiving
 
 This is my **identity workspace**, not a submission workspace.
-
-College submissions, reports, and formal records live elsewhere  
-(`College_Work / Work_Sem_X`).  
-This folder is about **doing the work**, not packaging it.
 
 ---
 
@@ -24,171 +18,78 @@ This folder is about **doing the work**, not packaging it.
 
 ```
 Programming/
-├── Inbox/
-├── Work/
-│   ├── Exploration/
-│   └── Practice/
-├── Projects/
-└── Archives/
+├── collage_practical/   ← college practicals, by subject
+├── Projects/            ← real projects that are meant to survive
+└── _envs/               ← Python environments (machine state, not work)
 ```
 
 Each folder has a **single, strict role**.
 
 ---
 
-## 1. Inbox — “I am thinking with code”
+## 1. collage_practical — "college work, my way"
 
-**Inbox is the default entry point.**
+This is where college practicals live — but organized by **subject**, not by
+semester.
 
-If I don’t know:
-- what this will become
-- how important it is
-- whether it will survive beyond today
+```
+collage_practical/
+├── AgenticAI/   ← P1, P2, P3, P4
+├── CD/          ← Compiler Design (token.l, reports, PDFs)
+└── PDF/         ← reference PDFs
+```
 
-➡️ it goes into **Inbox**.
-
-### What belongs here
-- scratch notebooks
-- random scripts
-- half-baked ideas
-- experiments started impulsively
-- anything created when context-switching
-
-**No organization pressure here.**  
-Inbox is allowed to be messy.
-
-> Inbox exists to protect momentum, not order.
+Rules:
+- one folder per **subject** (AgenticAI, CD, …)
+- inside each subject, practical files + reports + PDFs live together
+- names stay simple: no dates, no semesters, no versions in folder names
 
 ---
 
-## 2. Work — “I am actively learning”
+## 2. Projects — "this is meant to survive"
 
-This is **ongoing cognitive work**, not deliverables.
+Intentional creation with a defined purpose. Each project:
+- is clean and self-contained
+- has its own README and `.gitignore`
+- may go on GitHub
+- represents my capability
 
-### Work/Exploration
-For:
-- learning new concepts
-- trying unfamiliar libraries
-- notebooks used for understanding
-- trial-and-error ML / DL work
-- exploratory Jupyter notebooks
-
-These are **thinking tools**, not assets.
-
-Deletion is allowed. Messiness is allowed.
+**Projects do not contain raw learning chaos.**
+Secrets (`.env`, keys, tokens) never get committed.
 
 ---
 
-### Work/Practice
-For:
-- repetition
-- strengthening fundamentals
-- known patterns (DSA, syntax, APIs)
-- exercises meant to build fluency
+## 3. _envs — "machine state, not work"
 
-Practice is allowed to be disposable.
-
-> If something in Practice becomes valuable → promote it.
-
----
-
-## 3. Projects — “This is meant to survive”
-
-This is where **intentional creation** lives.
-
-A project enters here only when:
-- I decide it has a defined purpose
-- it has structure
-- it may go on GitHub
-- it represents my capability
-
-Projects should be:
-- clean
-- documented
-- intentional
-- possibly version-controlled
-
-**Projects do NOT contain raw learning chaos.**
-
-Promotion rule:
-> Inbox / Work → Projects only when clarity emerges.
-
----
-
-## 4. Archives — “Silent memory”
-
-Archives are **not dead**.  
-They are **closed chapters**.
-
-Things go here when:
-- the phase is complete
-- the context has ended (semester, idea, exploration)
-- I don’t want to delete, but I don’t want noise
-
-No reorganization happens inside Archives.  
-Time + context is enough.
-
-Archives exist to give **relief**, not recall speed.
+Python environments (py-base, py-ml). Never installed to, never committed,
+never opened like a project.
 
 ---
 
 ## Critical Rules (Non-Negotiable)
 
 ### Rule 1: Start first, classify later
-Never block work because you don’t know where it belongs.
+Never block work because you don't know where it belongs.
+➡️ Default to the subject/project folder — decide the details later.
 
-➡️ Default to **Inbox**.
+### Rule 2: One subject = one folder
+New practical → `collage_practical/<Subject>/`. Don't scatter.
 
----
-
-### Rule 2: Promotion is conscious
-Movement between folders is **intentional**, not constant.
-
-Inbox → Work → Projects → Archives  
-(or Inbox → Archives, if it dies)
-
----
-
-### Rule 3: No college context here
-Subjects, semesters, evaluations **do not define this space**.
-
-If something was created here **for college**:
-- work on it freely here
-- once finalized, **copy/move it to College_Work**
-- optionally archive the working version
-
----
+### Rule 3: Secrets never enter git
+`.env`, tokens, keys, certs, databases, model weights, and downloads
+stay out of the repository — always.
 
 ### Rule 4: Metadata beats naming
-Do **not encode**:
-- dates
-- semesters
-- versions
-
-in folder names unless absolutely required.
-
-Git history, timestamps, and README context matter more.
-
----
-
-## How This System Adapts to Me
-
-- I work one thing at a time → Inbox absorbs chaos
-- I context-switch → Work separates thinking from output
-- I learn constantly → Exploration accepts imperfection
-- I want polish → Projects enforce clarity
-- I want peace → Archives remove mental load
-
-This system is **identity-driven**, not tool-driven.
+No dates, semesters, or versions in folder names.
+Git history and README context matter more.
 
 ---
 
 ## When I Feel Lost
 
-If confused:
-1. Put it in Inbox
+1. Create the folder / put it in the closest subject
 2. Keep working
-3. Decide later
+3. Organize later
 
 Clarity emerges **after action**, not before.
 
@@ -196,7 +97,7 @@ Clarity emerges **after action**, not before.
 
 ## Final Note
 
-This system is not about being tidy.  
+This system is not about being tidy.
 It is about **reducing cognitive friction**.
 
 If someday this structure feels restrictive:

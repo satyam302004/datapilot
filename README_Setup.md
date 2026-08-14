@@ -14,15 +14,11 @@ D:\Programming
 ├── _envs
 │   ├── py-base
 │   └── py-ml
-└── Work
-    └── Exploration
-        ├── Study-DSA
-        ├── Compiler-Design
-        │   └── Lab-1
-        ├── Python
-        ├── Machine-Learning
-        ├── Web
-        └── Research
+├── collage_practical
+│   ├── AgenticAI
+│   ├── CD
+│   └── PDF
+└── Projects
 ```
 
 ## Python
@@ -57,18 +53,18 @@ Use **MSYS2 UCRT64** only.
 
 Project:
 
-`D:\Programming\Work\Exploration\Compiler-Design\Lab-1`
+`D:\Programming\collage_practical\CD`
 
 Typical workflow:
 
 ``` bash
-cd /d/Programming/Work/Exploration/Compiler-Design/Lab-1
-flex lexical-analyzer-1.l
-gcc lex.yy.c -o lexical-analyzer-1
-./lexical-analyzer-1 < sample-input-1
+cd /d/Programming/collage_practical/CD/Satyam_Parmar_23BTAI36
+flex token.l
+gcc lex.yy.c -o lexer
+./lexer < input.c
 ```
 
-Keep: - lexical-analyzer-1.l - sample-input-1
+Keep: - token.l - input.c
 
 Generated: - lex.yy.c - executable
 
