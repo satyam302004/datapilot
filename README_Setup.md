@@ -43,6 +43,9 @@ cd D:\Programming
 
 Toolchain: - MSYS2 UCRT64 - GCC/G++ 16.1 - GDB
 
+`C:\msys64\ucrt64\bin` is on the user PATH, so GCC works from any
+terminal. Flex/Bison live in `C:\msys64\usr\bin` (MSYS packages).
+
 Workflow: - Build: Ctrl+Shift+B - Debug: F5 - Run without Debugging:
 Ctrl+F5
 
