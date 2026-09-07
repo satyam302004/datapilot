@@ -1,0 +1,38 @@
+# DataPilot AI
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Data
+uploads/
+sample_data/
+storage/
+*.csv
+*.xlsx
+*.xls
+
+# Node
+node_modules/
+
+# Misc
+*.log
+.cache/
