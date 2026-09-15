@@ -1,5 +1,5 @@
 /**
- * DataForge — Experiments Tracker Page
+ * DataPilot AI — Experiments Tracker Page
  */
 
 async function renderExperiments(container) {

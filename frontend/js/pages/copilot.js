@@ -1,5 +1,5 @@
 /**
- * DataForge — AI Copilot Page
+ * DataPilot AI — AI Copilot Page
  */
 
 let chatHistory = [];

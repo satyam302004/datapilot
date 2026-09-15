@@ -1,5 +1,5 @@
 /**
- * DataForge — Utility Functions
+ * DataPilot AI — Utility Functions
  */
 
 // Global app state
@@ -20,7 +20,7 @@ function showToast(message, type = 'info') {
   toast.className = `toast toast-${type}`;
   toast.innerHTML = `
     <span class="toast-icon">${icons[type]}</span>
-    <span class="toast-message">${message}</span>
+    <span class="toast-message">${_escapeHtmlForMarkdown(message)}</span>
     <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
   `;
   container.appendChild(toast);
@@ -33,10 +33,17 @@ function showToast(message, type = 'info') {
   }, 4000);
 }
 
+// HTML escape helper (exported for use in renderMarkdown)
+function _escapeHtmlForMarkdown(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 // Simple markdown renderer
 function renderMarkdown(text) {
   if (!text) return '';
-  let html = text
+  // Sanitize: escape HTML tags first, then apply markdown
+  let safe = _escapeHtmlForMarkdown(text);
+  let html = safe
     // Code blocks
     .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
     // Inline code

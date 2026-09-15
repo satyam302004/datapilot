@@ -1,12 +1,12 @@
 /**
- * DataForge — Dashboard Page
+ * DataPilot AI — Dashboard Page
  */
 
 async function renderDashboard(container) {
   container.innerHTML = `
     <div class="page">
       <div class="page-header">
-        <h1 class="page-header-title">Welcome to <span class="text-gradient">DataForge</span></h1>
+        <h1 class="page-header-title">Welcome to <span class="text-gradient">DataPilot AI</span></h1>
         <p class="page-header-desc">Your ML command center. Upload data, train models, compare results — all in one place.</p>
       </div>
 

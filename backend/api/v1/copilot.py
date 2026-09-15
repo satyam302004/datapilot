@@ -6,7 +6,7 @@ Integrated copilot combining RAG, DataPilot context, and Ollama generation.
 
 import os
 import numpy as np
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Query
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
@@ -52,8 +52,9 @@ async def copilot_chat(request: dict, db: Session = Depends(get_db)):
             "categories": result.get("categories", []),
             "method": result.get("method", "unknown"),
         }
-    except Exception:
-        pass
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning(f"RAG chat failed, falling back to rules: {e}")
 
     try:
         dataset_info = None
@@ -90,11 +91,13 @@ async def copilot_chat(request: dict, db: Session = Depends(get_db)):
         )
         return {"response": response, "sources": [], "categories": [], "method": "rule_based"}
     except Exception as e:
-        return {"response": f"I encountered an error: {e}", "sources": [], "categories": [], "method": "error"}
+        import logging
+        logging.getLogger(__name__).error(f"Copilot error: {e}")
+        return {"response": "I encountered an internal error. Please try again later.", "sources": [], "categories": [], "method": "error"}
 
 
 @router.post("/documents")
-async def upload_document(file: UploadFile = File(...), dataset_id: str = None,
+async def upload_document(file: UploadFile = File(...), dataset_id: str = Query(default=None),
                           db: Session = Depends(get_db)):
     """Upload and index a PDF document for RAG"""
     if not file.filename or not file.filename.lower().endswith(".pdf"):

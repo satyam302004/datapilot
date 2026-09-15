@@ -14,7 +14,7 @@ from backend.db.session import Base
 
 
 def _uuid() -> str:
-    return str(uuid.uuid4())[:8]
+    return str(uuid.uuid4())[:12]
 
 
 def _now() -> datetime:
@@ -24,7 +24,7 @@ def _now() -> datetime:
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
+    id = Column(String(12), primary_key=True, default=_uuid)
     username = Column(String(64), unique=True, nullable=False)
     created_at = Column(DateTime(timezone=True), default=_now)
 
@@ -35,8 +35,8 @@ class User(Base):
 class Dataset(Base):
     __tablename__ = "datasets"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
-    user_id = Column(String(8), ForeignKey("users.id"), nullable=True)
+    id = Column(String(12), primary_key=True, default=_uuid)
+    user_id = Column(String(12), ForeignKey("users.id"), nullable=True)
     name = Column(String(256), nullable=False)
     file_path = Column(String(1024), nullable=True)
     file_name = Column(String(256), nullable=True)
@@ -64,8 +64,8 @@ class Dataset(Base):
 class DatasetVersion(Base):
     __tablename__ = "dataset_versions"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
-    dataset_id = Column(String(8), ForeignKey("datasets.id", ondelete="CASCADE"), nullable=False)
+    id = Column(String(12), primary_key=True, default=_uuid)
+    dataset_id = Column(String(12), ForeignKey("datasets.id", ondelete="CASCADE"), nullable=False)
     version_number = Column(Integer, nullable=False)
     file_path = Column(String(1024), nullable=True)
     row_count = Column(Integer, nullable=True)
@@ -84,10 +84,10 @@ class DatasetVersion(Base):
 class Experiment(Base):
     __tablename__ = "experiments"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
-    user_id = Column(String(8), ForeignKey("users.id"), nullable=True)
-    dataset_id = Column(String(8), ForeignKey("datasets.id"), nullable=True)
-    model_id = Column(String(8), nullable=True)
+    id = Column(String(12), primary_key=True, default=_uuid)
+    user_id = Column(String(12), ForeignKey("users.id"), nullable=True)
+    dataset_id = Column(String(12), ForeignKey("datasets.id"), nullable=True)
+    model_id = Column(String(12), nullable=True)
     dataset_name = Column(String(256), nullable=True)
     model_type = Column(String(64), nullable=False)
     problem_type = Column(String(32), nullable=True)
@@ -112,9 +112,9 @@ class Experiment(Base):
 class ModelMetadata(Base):
     __tablename__ = "model_metadata"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
-    experiment_id = Column(String(8), ForeignKey("experiments.id"), nullable=True)
-    dataset_id = Column(String(8), ForeignKey("datasets.id"), nullable=True)
+    id = Column(String(12), primary_key=True, default=_uuid)
+    experiment_id = Column(String(12), ForeignKey("experiments.id"), nullable=True)
+    dataset_id = Column(String(12), ForeignKey("datasets.id"), nullable=True)
     model_name = Column(String(128), nullable=False)
     problem_type = Column(String(32), nullable=True)
     target_column = Column(String(256), nullable=True)
@@ -132,9 +132,9 @@ class ModelMetadata(Base):
 class DecisionScenario(Base):
     __tablename__ = "decision_scenarios"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
-    dataset_id = Column(String(8), ForeignKey("datasets.id"), nullable=True)
-    experiment_id = Column(String(8), ForeignKey("experiments.id"), nullable=True)
+    id = Column(String(12), primary_key=True, default=_uuid)
+    dataset_id = Column(String(12), ForeignKey("datasets.id"), nullable=True)
+    experiment_id = Column(String(12), ForeignKey("experiments.id"), nullable=True)
     scenario_name = Column(String(256), nullable=False)
     input_changes = Column(JSON, nullable=True)
     prediction = Column(JSON, nullable=True)

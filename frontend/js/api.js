@@ -1,6 +1,5 @@
 /**
- * DataForge — API Client
- * Handles all communication with the FastAPI backend
+ * DataPilot AI — API Client
  */
 
 const API = {

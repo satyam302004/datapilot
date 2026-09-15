@@ -11,12 +11,12 @@ from backend.db.models import _uuid, _now
 class Document(Base):
     __tablename__ = "documents"
 
-    id = Column(String(8), primary_key=True, default=_uuid)
+    id = Column(String(12), primary_key=True, default=_uuid)
     filename = Column(String(512), nullable=False)
     file_path = Column(String(1024), nullable=True)
     content_type = Column(String(64), nullable=True)
     file_size = Column(Integer, nullable=True)
-    dataset_id = Column(String(8), nullable=True)
+    dataset_id = Column(String(12), nullable=True)
     chunks_count = Column(Integer, nullable=True)
     status = Column(String(32), default="indexed")
     created_at = Column(DateTime(timezone=True), default=_now)
