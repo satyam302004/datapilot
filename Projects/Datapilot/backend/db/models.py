@@ -107,3 +107,23 @@ class Experiment(Base):
         Index("ix_experiments_user_id", "user_id"),
         Index("ix_experiments_model_type", "model_type"),
     )
+
+
+class ModelMetadata(Base):
+    __tablename__ = "model_metadata"
+
+    id = Column(String(8), primary_key=True, default=_uuid)
+    experiment_id = Column(String(8), ForeignKey("experiments.id"), nullable=True)
+    dataset_id = Column(String(8), ForeignKey("datasets.id"), nullable=True)
+    model_name = Column(String(128), nullable=False)
+    problem_type = Column(String(32), nullable=True)
+    target_column = Column(String(256), nullable=True)
+    metrics = Column(JSON, nullable=True)
+    artifact_path = Column(String(1024), nullable=True)
+    shap_global_path = Column(String(1024), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=_now)
+
+    __table_args__ = (
+        Index("ix_model_metadata_experiment_id", "experiment_id"),
+        Index("ix_model_metadata_dataset_id", "dataset_id"),
+    )
