@@ -1,31 +1,28 @@
 """
 DataPilot AI — Dashboard API Routes
-Handles dashboard statistics.
 """
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 
-from backend.stores import datasets, trained_models, experiment_tracker
+from backend.db.session import get_db
+from backend.services import dataset_service, experiment_service
+from backend.stores import trained_models
 
 router = APIRouter()
 
 
 @router.get("/stats")
-async def get_dashboard_stats():
+async def get_dashboard_stats(db: Session = Depends(get_db)):
     """Get dashboard overview stats"""
-    all_experiments = experiment_tracker.get_all_experiments()
+    all_experiments = experiment_service.list_experiments(db)
 
-    best_accuracy = 0
-    if all_experiments:
-        for exp in all_experiments:
-            acc = exp.get("metrics", {}).get("accuracy", 0)
-            if acc > best_accuracy:
-                best_accuracy = acc
+    best_acc = experiment_service.best_accuracy(db)
 
     return {
-        "total_datasets": len(datasets),
-        "total_experiments": len(all_experiments),
+        "total_datasets": dataset_service.list_datasets_db(db).__len__(),
+        "total_experiments": experiment_service.count_experiments(db),
         "total_models": len(trained_models),
-        "best_accuracy": round(best_accuracy, 4),
-        "recent_experiments": all_experiments[-5:] if all_experiments else []
+        "best_accuracy": round(best_acc, 4),
+        "recent_experiments": all_experiments[:5],
     }

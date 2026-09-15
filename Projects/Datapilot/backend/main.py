@@ -47,6 +47,13 @@ async def serve_app():
     return FileResponse(str(index_path))
 
 
+@app.on_event("startup")
+def _create_tables():
+    """Create tables if they don't exist (safety net — Alembic is the primary migration tool)"""
+    from backend.db.session import engine, Base
+    Base.metadata.create_all(bind=engine)
+
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint"""

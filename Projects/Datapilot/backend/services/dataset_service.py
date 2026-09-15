@@ -1,0 +1,71 @@
+"""
+Dataset Service — bridges API layer, DB, and in-memory DataFrames.
+"""
+
+from sqlalchemy.orm import Session
+
+from backend.db.repositories import dataset_repo
+from backend.stores import datasets, data_processor
+
+
+def register_dataset(
+    db: Session,
+    dataset_id: str,
+    name: str,
+    df,
+    file_path: str | None = None,
+    file_name: str | None = None,
+    file_size: int | None = None,
+    file_type: str | None = None,
+    description: str | None = None,
+) -> dict:
+    """Create DB record + in-memory DataFrame, return the dict the frontend expects."""
+    stats = data_processor.get_quick_stats(df)
+
+    row_count = len(df)
+    col_count = len(df.columns)
+
+    ds = dataset_repo.create_dataset(
+        db,
+        id=dataset_id,
+        name=name,
+        file_path=file_path,
+        file_name=file_name,
+        file_size=file_size,
+        file_type=file_type,
+        row_count=row_count,
+        column_count=col_count,
+        description=description,
+        quality_score=stats.get("quality_score"),
+        meta=stats,
+    )
+
+    # Keep DataFrame in memory for runtime use
+    datasets[dataset_id] = {
+        "id": dataset_id,
+        "name": name,
+        "df": df,
+        "file_path": file_path,
+        "db_id": ds.id,
+    }
+
+    return {
+        "id": dataset_id,
+        "name": name,
+        "stats": stats,
+        "message": f"Dataset uploaded successfully! {row_count} rows x {col_count} columns",
+    }
+
+
+def get_dataset_db(db: Session, dataset_id: str):
+    return dataset_repo.get_dataset(db, dataset_id)
+
+
+def list_datasets_db(db: Session):
+    return dataset_repo.list_datasets(db)
+
+
+def delete_dataset_db(db: Session, dataset_id: str) -> bool:
+    # Also remove from in-memory store
+    datasets.pop(dataset_id, None)
+    return dataset_repo.delete_dataset(db, dataset_id)
