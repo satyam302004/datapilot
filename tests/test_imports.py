@@ -42,4 +42,29 @@ def test_services_imports():
 def test_router_imports():
     from backend.api.v1.router import v1_router
     # FastAPI APIRouter uses _IncludedRouter objects; verify count matches expected routers
-    assert len(v1_router.routes) == 11  # 6 original + 5 new data intelligence routers
+    assert len(v1_router.routes) == 13  # 6 original + 5 data intelligence + 2 ML intelligence
+
+
+def test_automl_engine_imports():
+    from backend.core.automl_engine import AutoMLEngine
+    engine = AutoMLEngine()
+    assert engine is not None
+
+
+def test_evaluation_engine_imports():
+    from backend.core.evaluation_engine import EvaluationEngine
+    assert callable(EvaluationEngine.classification_metrics)
+    assert callable(EvaluationEngine.regression_metrics)
+
+
+def test_xai_engine_imports():
+    from backend.core.xai_engine import XAIEngine
+    assert hasattr(XAIEngine, "global_explanation")
+    assert hasattr(XAIEngine, "local_explanation")
+
+
+def test_model_storage_imports():
+    from backend.core.model_storage import save_model, load_model, delete_model
+    assert callable(save_model)
+    assert callable(load_model)
+    assert callable(delete_model)
