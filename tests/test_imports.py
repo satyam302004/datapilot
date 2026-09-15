@@ -42,7 +42,7 @@ def test_services_imports():
 def test_router_imports():
     from backend.api.v1.router import v1_router
     # FastAPI APIRouter uses _IncludedRouter objects; verify count matches expected routers
-    assert len(v1_router.routes) == 14  # 6 original + 5 data intelligence + 2 ML intelligence + 1 decision intelligence
+    assert len(v1_router.routes) == 16  # 6 original + 5 data intelligence + 2 ML intelligence + 1 decision intelligence + 2 business intelligence
 
 
 def test_automl_engine_imports():
