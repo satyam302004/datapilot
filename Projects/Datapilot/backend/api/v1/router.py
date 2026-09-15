@@ -11,6 +11,11 @@ from backend.api.v1.experiments import router as experiments_router
 from backend.api.v1.pipeline import router as pipeline_router
 from backend.api.v1.copilot import router as copilot_router
 from backend.api.v1.dashboard import router as dashboard_router
+from backend.api.v1.validation import router as validation_router
+from backend.api.v1.quality import router as quality_router
+from backend.api.v1.cleaning import router as cleaning_router
+from backend.api.v1.profiling import router as profiling_router
+from backend.api.v1.eda import router as eda_router
 
 v1_router = APIRouter()
 
@@ -20,3 +25,8 @@ v1_router.include_router(experiments_router, prefix="/experiments", tags=["exper
 v1_router.include_router(pipeline_router, prefix="/pipeline", tags=["pipeline"])
 v1_router.include_router(copilot_router, prefix="/copilot", tags=["copilot"])
 v1_router.include_router(dashboard_router, prefix="/dashboard", tags=["dashboard"])
+v1_router.include_router(validation_router, prefix="/validation", tags=["validation"])
+v1_router.include_router(quality_router, prefix="/quality", tags=["quality"])
+v1_router.include_router(cleaning_router, prefix="/cleaning", tags=["cleaning"])
+v1_router.include_router(profiling_router, prefix="/profiling", tags=["profiling"])
+v1_router.include_router(eda_router, prefix="/eda", tags=["eda"])
