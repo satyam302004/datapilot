@@ -19,6 +19,8 @@ from backend.api.v1.eda import router as eda_router
 from backend.api.v1.automl import router as automl_router
 from backend.api.v1.explainability import router as explainability_router
 from backend.api.v1.decision_intelligence import router as decision_router
+from backend.api.v1.business_dashboard import router as biz_dashboard_router
+from backend.api.v1.reports import router as reports_router
 
 v1_router = APIRouter()
 
@@ -36,3 +38,5 @@ v1_router.include_router(eda_router, prefix="/eda", tags=["eda"])
 v1_router.include_router(automl_router, prefix="/automl", tags=["automl"])
 v1_router.include_router(explainability_router, prefix="/explainability", tags=["explainability"])
 v1_router.include_router(decision_router, prefix="/decision-intelligence", tags=["decision-intelligence"])
+v1_router.include_router(biz_dashboard_router, prefix="/business-dashboard", tags=["business-dashboard"])
+v1_router.include_router(reports_router, prefix="/reports", tags=["reports"])
