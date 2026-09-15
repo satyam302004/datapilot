@@ -1,20 +1,19 @@
 """
 DataPilot AI — Pipeline API Routes
-Handles preprocessing pipeline execution.
 """
 
-import uuid
-from datetime import datetime
+from fastapi import APIRouter, HTTPException, Depends
+from sqlalchemy.orm import Session
 
-from fastapi import APIRouter, HTTPException
-
+from backend.db.session import get_db
+from backend.services import dataset_service
 from backend.stores import datasets, data_processor
 
 router = APIRouter()
 
 
 @router.post("/execute")
-async def execute_pipeline(config: dict):
+async def execute_pipeline(config: dict, db: Session = Depends(get_db)):
     """Execute a complete preprocessing pipeline"""
     try:
         dataset_id = config.get("dataset_id")
@@ -24,27 +23,26 @@ async def execute_pipeline(config: dict):
         df = datasets[dataset_id]["df"].copy()
         steps = config.get("steps", [])
 
-        # Execute preprocessing steps
         for step in steps:
             df = data_processor.apply_transform(df, step)
 
-        # Store the transformed dataset
+        # Register transformed dataset (DB + in-memory)
+        import uuid
         new_id = str(uuid.uuid4())[:8]
-        datasets[new_id] = {
-            "id": new_id,
-            "name": f"{datasets[dataset_id]['name']} (transformed)",
-            "df": df,
-            "uploaded_at": datetime.now().isoformat()
-        }
-
-        stats = data_processor.get_quick_stats(df)
+        parent_name = datasets[dataset_id].get("name", "dataset")
+        result = dataset_service.register_dataset(
+            db=db,
+            dataset_id=new_id,
+            name=f"{parent_name} (transformed)",
+            df=df,
+        )
 
         return {
             "dataset_id": new_id,
-            "stats": stats,
+            "stats": result["stats"],
             "rows": len(df),
             "columns": len(df.columns),
-            "message": "Pipeline executed successfully!"
+            "message": "Pipeline executed successfully!",
         }
     except HTTPException:
         raise

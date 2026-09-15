@@ -1,19 +1,21 @@
 """
 DataPilot AI — Model Training API Routes
-Handles model training and comparison.
 """
 
 import uuid
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from sqlalchemy.orm import Session
 
-from backend.stores import datasets, trained_models, ml_engine, experiment_tracker
+from backend.db.session import get_db
+from backend.services import experiment_service
+from backend.stores import datasets, trained_models, ml_engine
 
 router = APIRouter()
 
 
 @router.post("/train")
-async def train_model(config: dict):
+async def train_model(config: dict, db: Session = Depends(get_db)):
     """Train a model with given configuration"""
     try:
         dataset_id = config.get("dataset_id")
@@ -29,14 +31,14 @@ async def train_model(config: dict):
             model_type=config.get("model_type", "random_forest"),
             problem_type=config.get("problem_type", "classification"),
             test_size=config.get("test_size", 0.2),
-            hyperparams=config.get("hyperparams", {})
+            hyperparams=config.get("hyperparams", {}),
         )
 
-        # Store model and create experiment
         model_id = str(uuid.uuid4())[:8]
         trained_models[model_id] = result["model_obj"]
 
-        experiment = experiment_tracker.log_experiment(
+        experiment = experiment_service.log_experiment(
+            db=db,
             model_id=model_id,
             dataset_name=datasets[dataset_id]["name"],
             model_type=config.get("model_type", "random_forest"),
@@ -44,7 +46,8 @@ async def train_model(config: dict):
             metrics=result["metrics"],
             params=config.get("hyperparams", {}),
             feature_columns=config.get("feature_columns", []),
-            target_column=config.get("target_column", "")
+            target_column=config.get("target_column", ""),
+            dataset_id=dataset_id,
         )
 
         return {
@@ -55,7 +58,7 @@ async def train_model(config: dict):
             "confusion_matrix": result.get("confusion_matrix"),
             "classification_report": result.get("classification_report"),
             "predictions_sample": result.get("predictions_sample", []),
-            "message": f"Model trained successfully! Model ID: {model_id}"
+            "message": f"Model trained successfully! Model ID: {model_id}",
         }
     except HTTPException:
         raise
@@ -64,7 +67,7 @@ async def train_model(config: dict):
 
 
 @router.post("/compare")
-async def compare_models(config: dict):
+async def compare_models(config: dict, db: Session = Depends(get_db)):
     """Train and compare multiple models"""
     try:
         dataset_id = config.get("dataset_id")
@@ -80,15 +83,15 @@ async def compare_models(config: dict):
             feature_columns=config.get("feature_columns"),
             model_types=model_types,
             problem_type=config.get("problem_type", "classification"),
-            test_size=config.get("test_size", 0.2)
+            test_size=config.get("test_size", 0.2),
         )
 
-        # Log each model as experiment
         for r in results:
             model_id = str(uuid.uuid4())[:8]
             trained_models[model_id] = r.pop("model_obj", None)
             r["model_id"] = model_id
-            experiment_tracker.log_experiment(
+            experiment_service.log_experiment(
+                db=db,
                 model_id=model_id,
                 dataset_name=datasets[dataset_id]["name"],
                 model_type=r["model_type"],
@@ -96,7 +99,8 @@ async def compare_models(config: dict):
                 metrics=r["metrics"],
                 params={},
                 feature_columns=config.get("feature_columns", []),
-                target_column=config.get("target_column", "")
+                target_column=config.get("target_column", ""),
+                dataset_id=dataset_id,
             )
 
         return {"results": results}

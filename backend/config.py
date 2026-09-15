@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     # CORS
     CORS_ORIGINS: str = "*"
 
+    # Database
+    DATABASE_URL: str = "postgresql+psycopg2://datapilot:datapilot@localhost:5432/datapilot"
+
     # AI / LLM
     GROQ_API_KEY: str = ""
 

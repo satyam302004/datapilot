@@ -1,28 +1,30 @@
 """
 DataPilot AI — Dataset API Routes
-Handles dataset upload, sample datasets, EDA, columns, and preview.
 """
 
-import uuid
-from datetime import datetime
+import os
+from pathlib import Path
 
-from fastapi import APIRouter, UploadFile, File, HTTPException, Query
+from fastapi import APIRouter, UploadFile, File, HTTPException, Query, Depends
+from sqlalchemy.orm import Session
 import pandas as pd
 
-from backend.stores import datasets, data_processor
 from backend.config import settings
+from backend.db.session import get_db
+from backend.services import dataset_service
+from backend.stores import datasets, data_processor
 
 router = APIRouter()
 
 
 @router.post("/upload")
-async def upload_dataset(file: UploadFile = File(...)):
+async def upload_dataset(file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Upload and parse a CSV/Excel dataset"""
     try:
-        dataset_id = str(uuid.uuid4())[:8]
         content = await file.read()
 
-        # Save file
+        # Save file to disk
+        dataset_id = str(len(os.listdir(settings.UPLOAD_DIR)))[:8]
         file_path = settings.UPLOAD_DIR / f"{dataset_id}_{file.filename}"
         with open(file_path, "wb") as f:
             f.write(content)
@@ -35,24 +37,16 @@ async def upload_dataset(file: UploadFile = File(...)):
         else:
             raise HTTPException(status_code=400, detail="Unsupported file format. Use CSV or Excel.")
 
-        # Store dataset
-        datasets[dataset_id] = {
-            "id": dataset_id,
-            "name": file.filename,
-            "df": df,
-            "uploaded_at": datetime.now().isoformat(),
-            "file_path": str(file_path)
-        }
-
-        # Generate quick stats
-        stats = data_processor.get_quick_stats(df)
-
-        return {
-            "id": dataset_id,
-            "name": file.filename,
-            "stats": stats,
-            "message": f"Dataset uploaded successfully! {len(df)} rows x {len(df.columns)} columns"
-        }
+        return dataset_service.register_dataset(
+            db=db,
+            dataset_id=dataset_id,
+            name=file.filename,
+            df=df,
+            file_path=str(file_path),
+            file_name=file.filename,
+            file_size=len(content),
+            file_type=file.filename.rsplit(".", 1)[-1] if "." in file.filename else None,
+        )
     except HTTPException:
         raise
     except Exception as e:
@@ -67,38 +61,33 @@ async def list_sample_datasets():
 
 
 @router.post("/samples/{name}")
-async def load_sample_dataset(name: str):
+async def load_sample_dataset(name: str, db: Session = Depends(get_db)):
     """Load a built-in sample dataset"""
     try:
         df, description = data_processor.load_sample_dataset(name)
-        dataset_id = str(uuid.uuid4())[:8]
 
-        datasets[dataset_id] = {
-            "id": dataset_id,
-            "name": name,
-            "df": df,
-            "uploaded_at": datetime.now().isoformat(),
-            "description": description
-        }
+        # Generate a stable-ish ID from the sample name
+        import hashlib
+        dataset_id = hashlib.md5(name.encode()).hexdigest()[:8]
 
-        stats = data_processor.get_quick_stats(df)
-
-        return {
-            "id": dataset_id,
-            "name": name,
-            "description": description,
-            "stats": stats,
-            "message": f"Sample dataset '{name}' loaded! {len(df)} rows x {len(df.columns)} columns"
-        }
+        return dataset_service.register_dataset(
+            db=db,
+            dataset_id=dataset_id,
+            name=name,
+            df=df,
+            description=description,
+        )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.get("/{dataset_id}/eda")
-async def get_eda(dataset_id: str):
+async def get_eda(dataset_id: str, db: Session = Depends(get_db)):
     """Get full auto-EDA for a dataset"""
     if dataset_id not in datasets:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+        ds = dataset_service.get_dataset_db(db, dataset_id)
+        if not ds:
+            raise HTTPException(status_code=404, detail="Dataset not found")
 
     df = datasets[dataset_id]["df"]
     eda = data_processor.full_eda(df)
@@ -106,10 +95,12 @@ async def get_eda(dataset_id: str):
 
 
 @router.get("/{dataset_id}/columns")
-async def get_columns(dataset_id: str):
+async def get_columns(dataset_id: str, db: Session = Depends(get_db)):
     """Get column information for a dataset"""
     if dataset_id not in datasets:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+        ds = dataset_service.get_dataset_db(db, dataset_id)
+        if not ds:
+            raise HTTPException(status_code=404, detail="Dataset not found")
 
     df = datasets[dataset_id]["df"]
     columns = data_processor.get_column_info(df)
@@ -117,15 +108,17 @@ async def get_columns(dataset_id: str):
 
 
 @router.get("/{dataset_id}/preview")
-async def preview_data(dataset_id: str, rows: int = Query(default=20, le=100)):
+async def preview_data(dataset_id: str, rows: int = Query(default=20, le=100), db: Session = Depends(get_db)):
     """Get a preview of the dataset rows"""
     if dataset_id not in datasets:
-        raise HTTPException(status_code=404, detail="Dataset not found")
+        ds = dataset_service.get_dataset_db(db, dataset_id)
+        if not ds:
+            raise HTTPException(status_code=404, detail="Dataset not found")
 
     df = datasets[dataset_id]["df"]
     preview = df.head(rows).fillna("null")
     return {
         "columns": list(df.columns),
         "data": preview.values.tolist(),
-        "total_rows": len(df)
+        "total_rows": len(df),
     }
