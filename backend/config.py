@@ -27,6 +27,15 @@ class Settings(BaseSettings):
 
     # AI / LLM
     GROQ_API_KEY: str = ""
+    OLLAMA_BASE_URL: str = "http://localhost:11434/api/generate"
+    OLLAMA_MODEL: str = "gemma3:4b-it-q4_K_M"
+
+    # RAG / Vector Store
+    CHROMA_PERSIST_DIR: str = ""
+    RAG_TOP_K: int = 5
+    COPILOT_HISTORY_LIMIT: int = 10
+    DOCUMENT_STORAGE_DIR: str = ""
+    MAX_DOCUMENT_SIZE_MB: int = 10
 
     # Paths
     BASE_DIR: Path = Path(__file__).parent.parent
