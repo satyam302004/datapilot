@@ -1,0 +1,45 @@
+"""Tests for application imports and basic configuration."""
+
+import pytest
+
+
+def test_backend_main_imports():
+    from backend.main import app
+    assert app is not None
+    assert app.title == "DataPilot AI"
+
+
+def test_config_imports():
+    from backend.config import settings
+    assert settings.APP_NAME == "DataPilot AI"
+    assert "postgresql" in settings.DATABASE_URL
+
+
+def test_stores_imports():
+    from backend.stores import datasets, data_processor, ml_engine
+    assert isinstance(datasets, dict)
+    assert data_processor is not None
+    assert ml_engine is not None
+
+
+def test_core_engines_imports():
+    from backend.core.validation import validate_dataframe, validate_file
+    from backend.core.quality import assess_quality
+    from backend.core.data_processor import DataProcessor
+    from backend.core.ml_engine import MLEngine
+    assert callable(validate_dataframe)
+    assert callable(validate_file)
+    assert callable(assess_quality)
+
+
+def test_services_imports():
+    from backend.services.profiling_service import profile_dataset
+    from backend.services.eda_service import run_eda
+    assert callable(profile_dataset)
+    assert callable(run_eda)
+
+
+def test_router_imports():
+    from backend.api.v1.router import v1_router
+    # FastAPI APIRouter uses _IncludedRouter objects; verify count matches expected routers
+    assert len(v1_router.routes) == 11  # 6 original + 5 new data intelligence routers
