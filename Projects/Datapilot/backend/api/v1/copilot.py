@@ -77,7 +77,9 @@ async def copilot_chat(request: dict, db: Session = Depends(get_db)):
                             row[k] = float(v)
                         elif isinstance(v, np.bool_):
                             row[k] = bool(v)
-            except Exception:
+            except Exception as ex:
+                import logging
+                logging.getLogger(__name__).debug(f"Failed to build sample rows: {ex}")
                 sample_rows = None
 
         recent_experiments = experiment_service.list_experiments(db)[:5]
@@ -119,7 +121,9 @@ async def upload_document(file: UploadFile = File(...), dataset_id: str = Query(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        import logging
+        logging.getLogger(__name__).error(f"Document upload failed: {e}")
+        raise HTTPException(status_code=500, detail="Failed to process document")
 
 
 @router.get("/documents")
