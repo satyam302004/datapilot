@@ -42,7 +42,7 @@ def test_services_imports():
 def test_router_imports():
     from backend.api.v1.router import v1_router
     # FastAPI APIRouter uses _IncludedRouter objects; verify count matches expected routers
-    assert len(v1_router.routes) == 13  # 6 original + 5 data intelligence + 2 ML intelligence
+    assert len(v1_router.routes) == 14  # 6 original + 5 data intelligence + 2 ML intelligence + 1 decision intelligence
 
 
 def test_automl_engine_imports():
@@ -68,3 +68,32 @@ def test_model_storage_imports():
     assert callable(save_model)
     assert callable(load_model)
     assert callable(delete_model)
+
+
+def test_decision_engine_imports():
+    from backend.core.decision_engine import DecisionEngine
+    assert hasattr(DecisionEngine, "classification_insights")
+    assert hasattr(DecisionEngine, "regression_insights")
+    assert hasattr(DecisionEngine, "risk_score")
+    assert hasattr(DecisionEngine, "what_if")
+    assert hasattr(DecisionEngine, "compare_scenarios")
+    assert hasattr(DecisionEngine, "decision_summary")
+
+
+def test_recommendation_engine_imports():
+    from backend.core.recommendation_engine import RecommendationEngine
+    assert hasattr(RecommendationEngine, "generate_from_prediction")
+    assert hasattr(RecommendationEngine, "generate_from_automl")
+
+
+def test_decision_service_imports():
+    from backend.services.decision_service import (
+        prediction_insights, risk_assessment, what_if_analysis,
+        scenario_comparison, get_recommendations, decision_summary,
+    )
+    assert callable(prediction_insights)
+    assert callable(risk_assessment)
+    assert callable(what_if_analysis)
+    assert callable(scenario_comparison)
+    assert callable(get_recommendations)
+    assert callable(decision_summary)
