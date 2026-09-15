@@ -97,3 +97,48 @@ def test_decision_service_imports():
     assert callable(scenario_comparison)
     assert callable(get_recommendations)
     assert callable(decision_summary)
+
+
+def test_rag_embedder_imports():
+    from backend.core.rag.embedder import get_embeddings, embed_query, embed_documents
+    assert callable(embed_query)
+    assert callable(embed_documents)
+
+
+def test_rag_processor_imports():
+    from backend.core.rag.processor import process_pdf, extract_text_from_pdf, chunk_text
+    assert callable(process_pdf)
+    assert callable(extract_text_from_pdf)
+    assert callable(chunk_text)
+
+
+def test_rag_retriever_imports():
+    from backend.core.rag.retriever import retrieve, list_documents, delete_document
+    assert callable(retrieve)
+    assert callable(list_documents)
+    assert callable(delete_document)
+
+
+def test_rag_generator_imports():
+    from backend.core.rag.generator import generate_answer, build_context_sections
+    assert callable(generate_answer)
+    assert callable(build_context_sections)
+
+
+def test_copilot_context_imports():
+    from backend.core.copilot_context import build_full_context, build_dataset_context
+    assert callable(build_full_context)
+    assert callable(build_dataset_context)
+
+
+def test_query_router_imports():
+    from backend.core.query_router import classify_query, needs_document_context
+    assert callable(classify_query)
+    assert callable(needs_document_context)
+
+
+def test_rag_service_imports():
+    from backend.services.rag_service import ingest_document, retrieve_context, chat
+    assert callable(ingest_document)
+    assert callable(retrieve_context)
+    assert callable(chat)
