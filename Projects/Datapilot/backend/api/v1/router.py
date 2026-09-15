@@ -16,6 +16,8 @@ from backend.api.v1.quality import router as quality_router
 from backend.api.v1.cleaning import router as cleaning_router
 from backend.api.v1.profiling import router as profiling_router
 from backend.api.v1.eda import router as eda_router
+from backend.api.v1.automl import router as automl_router
+from backend.api.v1.explainability import router as explainability_router
 
 v1_router = APIRouter()
 
@@ -30,3 +32,5 @@ v1_router.include_router(quality_router, prefix="/quality", tags=["quality"])
 v1_router.include_router(cleaning_router, prefix="/cleaning", tags=["cleaning"])
 v1_router.include_router(profiling_router, prefix="/profiling", tags=["profiling"])
 v1_router.include_router(eda_router, prefix="/eda", tags=["eda"])
+v1_router.include_router(automl_router, prefix="/automl", tags=["automl"])
+v1_router.include_router(explainability_router, prefix="/explainability", tags=["explainability"])
