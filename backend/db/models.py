@@ -127,3 +127,22 @@ class ModelMetadata(Base):
         Index("ix_model_metadata_experiment_id", "experiment_id"),
         Index("ix_model_metadata_dataset_id", "dataset_id"),
     )
+
+
+class DecisionScenario(Base):
+    __tablename__ = "decision_scenarios"
+
+    id = Column(String(8), primary_key=True, default=_uuid)
+    dataset_id = Column(String(8), ForeignKey("datasets.id"), nullable=True)
+    experiment_id = Column(String(8), ForeignKey("experiments.id"), nullable=True)
+    scenario_name = Column(String(256), nullable=False)
+    input_changes = Column(JSON, nullable=True)
+    prediction = Column(JSON, nullable=True)
+    risk_level = Column(String(32), nullable=True)
+    risk_score = Column(Float, nullable=True)
+    created_at = Column(DateTime(timezone=True), default=_now)
+
+    __table_args__ = (
+        Index("ix_decision_scenarios_dataset_id", "dataset_id"),
+        Index("ix_decision_scenarios_experiment_id", "experiment_id"),
+    )
