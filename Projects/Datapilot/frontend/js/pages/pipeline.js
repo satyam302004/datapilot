@@ -1,5 +1,5 @@
 /**
- * DataForge — Pipeline Builder Page
+ * DataPilot AI — Pipeline Builder Page
  */
 
 async function renderPipeline(container) {

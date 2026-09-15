@@ -1,5 +1,5 @@
 /**
- * DataForge — Main App (SPA Router)
+ * DataPilot AI — Main App (SPA Router)
  */
 
 const pages = {

@@ -1,5 +1,5 @@
 /**
- * DataForge — Model Arena Page
+ * DataPilot AI — Model Arena Page
  */
 
 async function renderArena(container) {

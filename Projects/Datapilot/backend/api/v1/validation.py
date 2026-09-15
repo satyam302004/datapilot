@@ -31,9 +31,13 @@ async def validate_dataset(dataset_id: str, db: Session = Depends(get_db)):
 
 @router.post("/file")
 async def validate_uploaded_file(file_path: str):
-    """Validate a file on disk by path."""
+    """Validate a file on disk by path. Only files within UPLOAD_DIR are allowed."""
     import os
     if not os.path.isabs(file_path):
         file_path = str(settings.UPLOAD_DIR / file_path)
+    real_path = os.path.realpath(file_path)
+    allowed_dir = os.path.realpath(str(settings.UPLOAD_DIR))
+    if not real_path.startswith(allowed_dir):
+        raise HTTPException(status_code=400, detail="Access denied: path outside uploads directory")
     result = validate_file(file_path)
     return result

@@ -6,11 +6,13 @@ and metadata in PostgreSQL via ModelMetadata.
 """
 
 import os
-import uuid
 import joblib
-import pandas as pd
 
-MODELS_DIR = os.path.join("storage", "models")
+from backend.config import settings
+
+
+def _get_models_dir() -> str:
+    return os.path.join(str(settings.STORAGE_DIR), "models")
 
 
 def _ensure_dir(path: str):
@@ -18,9 +20,10 @@ def _ensure_dir(path: str):
 
 
 def save_model(model, dataset_id: str, experiment_id: str) -> str:
-    _ensure_dir(os.path.join(MODELS_DIR, dataset_id))
+    models_dir = _get_models_dir()
+    _ensure_dir(os.path.join(models_dir, dataset_id))
     filename = f"{experiment_id}.joblib"
-    path = os.path.join(MODELS_DIR, dataset_id, filename)
+    path = os.path.join(models_dir, dataset_id, filename)
     joblib.dump(model, path)
     return path
 

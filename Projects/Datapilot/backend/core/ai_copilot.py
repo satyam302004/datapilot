@@ -10,7 +10,7 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "llama-3.3-70b-versatile"
 
-SYSTEM_PROMPT = """You are DataForge AI Copilot — an expert ML assistant embedded in a machine learning experimentation platform.
+SYSTEM_PROMPT = """You are DataPilot AI Copilot — an expert ML assistant embedded in an AI-powered data intelligence platform.
 
 Your personality:
 - Friendly, encouraging, and beginner-friendly
@@ -100,7 +100,8 @@ class AICopilot:
             try:
                 return self._call_groq(message, context_parts, api_key)
             except Exception as e:
-                print(f"Groq API error: {e}, falling back to rules")
+                import logging
+                logging.getLogger(__name__).warning(f"Groq API error: {e}, falling back to rules")
 
         # Fallback to rule-based
         return self._rule_based_response(message, dataset_info, column_details, sample_rows, experiments, context_parts)

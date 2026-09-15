@@ -1,5 +1,5 @@
 /**
- * DataForge — Data Explorer Page
+ * DataPilot AI — Data Explorer Page
  */
 
 async function renderDataExplorer(container) {
