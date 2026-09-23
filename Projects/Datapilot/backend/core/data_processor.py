@@ -2,15 +2,40 @@
 Data Processor — Handles data loading, EDA, transformations
 """
 
+import os
 import pandas as pd
 import numpy as np
 from scipy import stats
 from sklearn.datasets import load_iris, load_wine, load_breast_cancer, load_diabetes
 from sklearn.preprocessing import StandardScaler, MinMaxScaler, LabelEncoder
 
+from backend.config import settings
+
 
 class DataProcessor:
     
+    @staticmethod
+    def auto_clean(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+        """
+        Auto-clean a DataFrame: drop 100% null columns and constant columns.
+        Returns (cleaned_df, list_of_dropped_columns).
+        """
+        dropped = []
+        cleaned = df.copy()
+
+        for col in cleaned.columns:
+            # Drop 100% null columns
+            if cleaned[col].isnull().all():
+                cleaned.drop(columns=[col], inplace=True)
+                dropped.append(col)
+                continue
+            # Drop constant columns (only 1 unique value after dropping NaN)
+            if cleaned[col].dropna().nunique() <= 1:
+                cleaned.drop(columns=[col], inplace=True)
+                dropped.append(col)
+
+        return cleaned, dropped
+
     def get_sample_datasets(self):
         """Return list of available sample datasets"""
         return [
@@ -58,6 +83,15 @@ class DataProcessor:
                 "features": 11,
                 "task": "Classification",
                 "difficulty": "Beginner"
+            },
+            {
+                "name": "retail_sales",
+                "title": "🛒 Retail Sales",
+                "description": "Retail orders with customer, product, and calendar data. Predict season from order features.",
+                "rows": 1000,
+                "features": 12,
+                "task": "Classification",
+                "difficulty": "Intermediate"
             }
         ]
     
@@ -107,6 +141,18 @@ class DataProcessor:
             survival_prob = 0.3 + 0.2 * (df["Sex"] == "female").astype(float) + 0.1 * (df["Pclass"] == 1).astype(float) - 0.05 * (df["Age"] > 50).astype(float)
             df["Survived"] = (np.random.random(n) < survival_prob).astype(int)
             return df, "Titanic passenger survival prediction"
+        
+        elif name == "retail_sales":
+            csv_path = os.path.join(str(settings.SAMPLE_DATA_DIR), "retail_sales.csv")
+            if not os.path.exists(csv_path):
+                raise FileNotFoundError(
+                    f"Retail sales dataset not found at {csv_path}. "
+                    "Run scripts/merge_retail_sales.py first."
+                )
+            df = pd.read_csv(csv_path)
+            # Auto-clean: drop null/constant columns
+            df, dropped = self.auto_clean(df)
+            return df, f"Retail sales dataset with {len(df)} orders. Predict season from order features."
         
         else:
             raise ValueError(f"Unknown sample dataset: {name}")

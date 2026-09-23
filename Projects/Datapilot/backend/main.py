@@ -7,6 +7,8 @@ Refactored to use modular routers while preserving all existing behavior.
 from dotenv import load_dotenv
 load_dotenv()
 
+import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -17,9 +19,27 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.config import settings
 from backend.api.v1.router import v1_router
 
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    """Startup/shutdown lifecycle — replaces deprecated on_event."""
+    # --- startup ---
+    try:
+        from backend.db.session import engine, Base
+        Base.metadata.create_all(bind=engine)
+        logger.info("Database tables ensured.")
+    except Exception as e:
+        logger.error(f"Failed to create tables: {e}")
+    yield
+    # --- shutdown ---
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    lifespan=lifespan,
 )
 
 # CORS middleware
@@ -45,13 +65,6 @@ async def serve_app():
     """Serve the main SPA"""
     index_path = FRONTEND_DIR / "index.html"
     return FileResponse(str(index_path))
-
-
-@app.on_event("startup")
-def _create_tables():
-    """Create tables if they don't exist (safety net — Alembic is the primary migration tool)"""
-    from backend.db.session import engine, Base
-    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/health")

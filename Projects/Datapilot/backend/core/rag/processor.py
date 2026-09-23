@@ -6,7 +6,7 @@ Ported from CLEANchatbot with configurable paths and metadata enrichment.
 
 import os
 import re
-import fitz
+import pymupdf
 import chromadb
 from backend.core.rag.embedder import get_embeddings
 
@@ -16,7 +16,7 @@ CHUNK_OVERLAP = 200
 
 def extract_text_from_pdf(pdf_path: str) -> list[dict]:
     pages = []
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     for page_num, page in enumerate(doc):
         text = page.get_text().strip()
         if text:

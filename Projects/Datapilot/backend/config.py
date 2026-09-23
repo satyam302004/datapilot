@@ -55,3 +55,4 @@ settings = Settings()
 # Ensure directories exist
 settings.UPLOAD_DIR.mkdir(exist_ok=True)
 settings.SAMPLE_DATA_DIR.mkdir(exist_ok=True)
+settings.STORAGE_DIR.mkdir(exist_ok=True)

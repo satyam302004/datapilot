@@ -24,11 +24,10 @@ ENV/
 
 # Data
 uploads/
-sample_data/
+sample_data/*
+!sample_data/retail_sales.csv
 storage/
-*.csv
-*.xlsx
-*.xls
+uploads/*.csv
 
 # Node
 node_modules/

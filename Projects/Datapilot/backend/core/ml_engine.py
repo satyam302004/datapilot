@@ -63,7 +63,7 @@ class MLEngine:
     
     def __init__(self):
         if HAS_XGBOOST:
-            self.CLASSIFIERS["xgboost"] = ("XGBoost", XGBClassifier, {"n_estimators": 100, "random_state": 42, "use_label_encoder": False, "eval_metric": "logloss"})
+            self.CLASSIFIERS["xgboost"] = ("XGBoost", XGBClassifier, {"n_estimators": 100, "random_state": 42, "eval_metric": "logloss"})
             self.REGRESSORS["xgboost"] = ("XGBoost", XGBRegressor, {"n_estimators": 100, "random_state": 42})
         if HAS_LIGHTGBM:
             self.CLASSIFIERS["lightgbm"] = ("LightGBM", LGBMClassifier, {"n_estimators": 100, "random_state": 42, "verbose": -1})

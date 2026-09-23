@@ -18,6 +18,28 @@ def _load_dataset(dataset_id: str) -> pd.DataFrame:
     return datasets[dataset_id]["df"]
 
 
+def _get_target_column(dataset_id: str, model_id: str = None, db=None) -> str | None:
+    """Resolve the target column for a dataset."""
+    ds = datasets.get(dataset_id, {})
+    target = ds.get("target_column")
+    if target:
+        return target
+
+    # Try to get from experiment metadata
+    if db and model_id:
+        exp = experiment_repo.get_experiment(db, model_id)
+        if exp and exp.target_column:
+            return exp.target_column
+
+    # Heuristic: if "target" column exists, use it
+    df = datasets[dataset_id]["df"]
+    if "target" in df.columns:
+        return "target"
+
+    # Heuristic: use last column
+    return df.columns[-1]
+
+
 def _load_model_obj(model_id: str, db=None):
     if model_id in trained_models:
         return trained_models[model_id]
@@ -57,7 +79,7 @@ def prediction_insights(dataset_id: str, model_id: str, sample_index: int = 0,
     if sample_index < 0 or sample_index >= len(df):
         raise ValueError(f"sample_index {sample_index} out of range (0-{len(df)-1})")
 
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id, model_id)
     feature_cols = feature_columns or [c for c in df.columns if c != target]
     X = df[feature_cols]
 
@@ -98,7 +120,7 @@ def risk_assessment(dataset_id: str, model_id: str, sample_index: int = 0) -> di
     if sample_index < 0 or sample_index >= len(df):
         raise ValueError(f"sample_index {sample_index} out of range (0-{len(df)-1})")
 
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id, model_id)
     feature_cols = [c for c in df.columns if c != target]
     X = df[feature_cols]
 
@@ -145,7 +167,7 @@ def what_if_analysis(dataset_id: str, model_id: str, sample_index: int,
     if sample_index < 0 or sample_index >= len(df):
         raise ValueError(f"sample_index {sample_index} out of range (0-{len(df)-1})")
 
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id, model_id)
     feature_cols = [c for c in df.columns if c != target]
 
     for f in modified_features:
@@ -170,7 +192,7 @@ def scenario_comparison(dataset_id: str, model_id: str, baseline_index: int,
     if baseline_index < 0 or baseline_index >= len(df):
         raise ValueError(f"baseline_index {baseline_index} out of range (0-{len(df)-1})")
 
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id, model_id)
     feature_cols = [c for c in df.columns if c != target]
     baseline_row = df.iloc[baseline_index].to_dict()
     problem_type = _detect_problem_type(model)
@@ -190,7 +212,7 @@ def get_recommendations(dataset_id: str, model_id: str, sample_index: int = 0,
     if sample_index < 0 or sample_index >= len(df):
         raise ValueError(f"sample_index {sample_index} out of range (0-{len(df)-1})")
 
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id, model_id)
     feature_cols = [c for c in df.columns if c != target]
     X = df[feature_cols]
     row = X.iloc[[sample_index]]
@@ -249,7 +271,7 @@ def decision_summary(dataset_id: str, model_id: str, sample_index: int = 0) -> d
     if sample_index < 0 or sample_index >= len(df):
         raise ValueError(f"sample_index {sample_index} out of range (0-{len(df)-1})")
 
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id, model_id)
     feature_cols = [c for c in df.columns if c != target]
     X = df[feature_cols]
     row = X.iloc[[sample_index]]

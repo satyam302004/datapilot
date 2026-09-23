@@ -3,6 +3,7 @@ DataPilot AI — Dataset API Routes
 """
 
 import os
+import uuid
 from pathlib import Path
 
 from fastapi import APIRouter, UploadFile, File, HTTPException, Query, Depends
@@ -24,7 +25,7 @@ async def upload_dataset(file: UploadFile = File(...), db: Session = Depends(get
         content = await file.read()
 
         # Save file to disk
-        dataset_id = str(len(os.listdir(settings.UPLOAD_DIR)))[:8]
+        dataset_id = uuid.uuid4().hex[:12]
         file_path = settings.UPLOAD_DIR / f"{dataset_id}_{file.filename}"
         with open(file_path, "wb") as f:
             f.write(content)
@@ -62,13 +63,41 @@ async def list_sample_datasets():
 
 @router.post("/samples/{name}")
 async def load_sample_dataset(name: str, db: Session = Depends(get_db)):
-    """Load a built-in sample dataset"""
+    """Load a built-in sample dataset (idempotent — returns existing if already loaded)"""
     try:
-        df, description = data_processor.load_sample_dataset(name)
-
-        # Generate a stable-ish ID from the sample name
+        # Generate a stable ID from the sample name
         import hashlib
         dataset_id = hashlib.md5(name.encode()).hexdigest()[:8]
+
+        # Return from memory if already loaded
+        if dataset_id in datasets:
+            return {
+                "id": dataset_id,
+                "name": name,
+                "stats": data_processor.get_quick_stats(datasets[dataset_id]["df"]),
+                "message": "Dataset already loaded",
+            }
+
+        # Also check DB — if exists, just load into memory
+        existing = dataset_service.get_dataset_db(db, dataset_id)
+        if existing:
+            # Reload into memory from the sample source
+            df, description = data_processor.load_sample_dataset(name)
+            datasets[dataset_id] = {
+                "id": dataset_id,
+                "name": name,
+                "df": df,
+                "file_path": None,
+                "db_id": existing.id,
+            }
+            return {
+                "id": dataset_id,
+                "name": name,
+                "stats": data_processor.get_quick_stats(df),
+                "message": "Dataset loaded from database",
+            }
+
+        df, description = data_processor.load_sample_dataset(name)
 
         return dataset_service.register_dataset(
             db=db,
@@ -77,6 +106,8 @@ async def load_sample_dataset(name: str, db: Session = Depends(get_db)):
             df=df,
             description=description,
         )
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

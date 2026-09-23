@@ -28,6 +28,18 @@ def _safe_profile(df):
         return {"overview": {}, "columns": []}
 
 
+def _get_target_column(dataset_id: str, model_id: str = None) -> str | None:
+    """Resolve the target column for a dataset."""
+    ds = datasets.get(dataset_id, {})
+    target = ds.get("target_column")
+    if target:
+        return target
+    df = datasets[dataset_id]["df"]
+    if "target" in df.columns:
+        return "target"
+    return df.columns[-1]
+
+
 def _safe_eda(df):
     try:
         return eda_service.run_eda(df)
@@ -205,7 +217,7 @@ def get_prediction_insights(dataset_id: str, model_id: str) -> dict:
 
     df = datasets[dataset_id]["df"]
     model = trained_models[model_id]
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id)
     feature_cols = [c for c in df.columns if c != target]
     X = df[feature_cols]
 
@@ -234,7 +246,7 @@ def get_risk_summary(dataset_id: str, model_id: str, sample_count: int = 50) -> 
 
     df = datasets[dataset_id]["df"]
     model = trained_models[model_id]
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id)
     feature_cols = [c for c in df.columns if c != target]
     X = df[feature_cols]
 
@@ -269,7 +281,7 @@ def get_top_drivers(dataset_id: str, model_id: str) -> list:
         importances = model.feature_importances_
         df = datasets.get(dataset_id, {}).get("df")
         if df is not None:
-            target = datasets[dataset_id].get("target_column")
+            target = _get_target_column(dataset_id)
             feature_cols = [c for c in df.columns if c != target]
             for fname, imp in zip(feature_cols, importances):
                 feature_importance.append({"feature": fname, "importance": round(float(imp), 6)})
@@ -284,7 +296,7 @@ def get_recommendations_summary(dataset_id: str, model_id: str) -> list:
 
     df = datasets[dataset_id]["df"]
     model = trained_models[model_id]
-    target = datasets[dataset_id].get("target_column")
+    target = _get_target_column(dataset_id)
     feature_cols = [c for c in df.columns if c != target]
     X = df[feature_cols]
     row = X.iloc[[0]]
