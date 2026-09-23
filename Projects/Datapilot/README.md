@@ -2,215 +2,173 @@
 
 **AI-Powered Data Intelligence & Business Decision Platform**
 
-An evolving platform that merges the DataForge ML Experimentation Platform with expanded capabilities for data intelligence, explainable AI, and business decision support.
+> Merges DataForge ML Experimentation Platform + CLEANchatbot RAG into a single platform for data intelligence, explainable AI, and business decision support.
 
 ---
 
 ## Overview
 
-DataPilot AI is being built by merging three components:
+DataPilot AI is an end-to-end data intelligence platform that guides users from raw data upload through ML model training, explainable AI insights, and automated business decision generation. It combines:
 
-1. **DataForge** — ML Experimentation Platform (cloned from [Alphabeast1707/ML-Experimentation-Platform](https://github.com/Alphabeast1707/ML-Experimentation-Platform))
-2. **DataPilot AI architecture** — planned expansion with database persistence, data intelligence pipeline, decision intelligence, and reporting
-3. **CLEANchatbot** — existing RAG chatbot (available at `D:\Programming\Projects\CLEANchatbot`, not yet integrated)
-
-**Current state:** The DataForge backend has been modularized into a structured FastAPI project, and PostgreSQL persistence has been added. The CLEANchatbot integration, React frontend migration, and advanced features are planned for future phases.
-
----
-
-## Current Status
-
-| Component | Status | Notes |
-|---|---|---|
-| FastAPI Backend | **Complete** | Modularized with routers, services, repositories |
-| PostgreSQL Persistence | **Complete** | SQLAlchemy 2.x + Alembic migrations |
-| Dataset Persistence | **Complete** | Metadata in PostgreSQL, DataFrames cached in-memory |
-| Experiment Persistence | **Complete** | Full experiment records in PostgreSQL |
-| Data Validation | Not Started | Planned Phase 3 |
-| Data Quality Assessment | **Partial** | Quality score exists in DataProcessor; no dedicated pipeline |
-| EDA | **Complete** | Full auto-EDA with distributions, correlations, outliers |
-| Data Profiling | **Complete** | Column stats, types, distributions via DataProcessor |
-| Data Cleaning | **Partial** | Pipeline supports fill/drop/encode/scale; no automated cleaning |
-| AutoML | Not Started | Planned Phase 5 |
-| Model Training | **Complete** | 10+ models: RF, XGBoost, LightGBM, SVM, KNN, etc. |
-| Model Evaluation | **Complete** | Accuracy, F1, precision, recall, AUC-ROC, confusion matrix, cross-validation |
-| Experiment Tracking | **Complete** | Auto-logged with metrics, params, timestamps (PostgreSQL) |
-| Explainable AI | Not Started | Planned Phase 7 |
-| Decision Intelligence | Not Started | Planned Phase 8 |
-| AI Copilot | **Partial** | Groq LLM (Llama 3.3 70B) + rule-based fallback; no RAG, no conversation persistence |
-| CLEANchatbot RAG | Not Integrated | Available at `D:\Programming\Projects\CLEANchatbot`; planned Phase 9 |
-| Reports (PDF/PPT) | Not Started | Planned Phase 10 |
-| React Frontend | Not Started | Planned Phase 11 |
-| Redis | Not Started | Planned Phase 12 |
-| Background Jobs | Not Started | Planned Phase 12 |
-| Authentication | Not Started | User model exists; JWT/login not implemented |
-| Docker Deployment | Not Started | Planned Phase 14 |
-| Testing | Not Started | No test suite; manual verification only |
-
----
-
-## Architecture
-
-### Current Implementation
-
-```
-                    ┌─────────────────────────┐
-                    │   Vanilla JS Frontend    │
-                    │   (DataForge SPA)        │
-                    │   Hash-based routing     │
-                    └──────────┬──────────────┘
-                               │ HTTP
-                    ┌──────────▼──────────────┐
-                    │     FastAPI Backend      │
-                    │  (backend/main.py)       │
-                    ├──────────────────────────┤
-                    │  API v1 Routers          │
-                    │  /api/data/*             │
-                    │  /api/models/*           │
-                    │  /api/experiments/*      │
-                    │  /api/pipeline/*         │
-                    │  /api/copilot/*          │
-                    │  /api/dashboard/*        │
-                    ├──────────────────────────┤
-                    │  Services Layer          │
-                    │  dataset_service.py      │
-                    │  experiment_service.py   │
-                    ├──────────────────────────┤
-                    │  Repositories            │
-                    │  dataset_repo.py         │
-                    │  experiment_repo.py      │
-                    ├──────────────────────────┤
-                    │  Core Engines            │
-                    │  DataProcessor           │
-                    │  MLEngine                │
-                    │  ExperimentTracker       │
-                    │  AICopilot (Groq LLM)    │
-                    └─────┬──────────┬─────────┘
-                          │          │
-              ┌───────────▼──┐  ┌────▼────────────┐
-              │  PostgreSQL  │  │  In-Memory Store │
-              │  (datasets,  │  │  (DataFrames,    │
-              │  experiments,│  │   model objects)  │
-              │  users)      │  │                  │
-              └──────────────┘  └──────────────────┘
-```
-
-### Target Architecture (DFD)
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│                    1.0 USER INTERFACE                        │
-│  Dashboard | Upload | Analytics | AutoML | AI Copilot | Rpt │
-├──────────────────────────────────────────────────────────────┤
-│                    2.0 FASTAPI BACKEND                        │
-│  Auth | Dataset | ML | Report | AI | User | Admin API        │
-├──────────────┬───────────────────┬───────────────────────────┤
-│ D1 PostgreSQL│   D2 File Storage │     D3 Redis Cache        │
-│ Users        │   CSV/Excel       │     Sessions              │
-│ Datasets     │   Reports         │     Background Tasks      │
-│ Models       │   Trained Models  │     API Cache             │
-│ Reports      │   SHAP Images     │                           │
-│ Chat History │                   │                           │
-├──────────────┴───────────────────┴───────────────────────────┤
-│              DATA INTELLIGENCE PIPELINE                       │
-│  3.0 Validation → 4.0 Quality → 5.0 Cleaning → 6.0 Profiling│
-│  7.0 EDA → 8.0 AutoML → 9.0 Evaluation → 10.0 XAI          │
-│  11.0 Decision Intelligence                                  │
-├──────────────────────────────────────────────────────────────┤
-│  12.0 AI COPILOT (LLM + RAG)  │  13.0 REPORT GENERATOR     │
-├──────────────────────────────────────────────────────────────┤
-│  14.0 BUSINESS DECISION DASHBOARD                            │
-│  KPIs | Insights | Recommendations | Forecasts | What-If    │
-├──────────────────────────────────────────────────────────────┤
-│  15.0 BUSINESS DECISIONS                                     │
-│  Strategic Planning | Resource Allocation | Risk Mitigation  │
-└──────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Data Intelligence Pipeline
-
-```
-3.0 Validation    [NOT STARTED]
-    ↓
-4.0 Quality       [PARTIAL - basic quality score exists]
-    ↓
-5.0 Cleaning      [PARTIAL - pipeline steps available]
-    ↓
-6.0 Profiling     [COMPLETE - column stats, types, distributions]
-    ↓
-7.0 EDA           [COMPLETE - full auto-EDA]
-    ↓
-8.0 AutoML        [NOT STARTED]
-    ↓
-9.0 Evaluation    [COMPLETE - metrics, comparison, cross-validation]
-    ↓
-10.0 XAI          [NOT STARTED]
-    ↓
-11.0 Decision Int [NOT STARTED]
-    ↓
-12.0 AI Copilot   [PARTIAL - LLM + fallback, no RAG]
-    ↓
-13.0 Reports      [NOT STARTED]
-    ↓
-14.0 Dashboard    [PARTIAL - stats only, no business decisions]
-```
+- **DataForge** — ML Experimentation Platform (10+ algorithms, AutoML, experiment tracking)
+- **CLEANchatbot** — RAG pipeline (ChromaDB + Sentence Transformers + Ollama LLM)
+- **Decision Intelligence** — Risk scoring, what-if analysis, scenario planning
+- **Business Dashboard** — KPIs, model performance, actionable recommendations
+- **Report Generation** — JSON and PDF reports with executive summaries
 
 ---
 
 ## Features
 
-### Currently Available
+### Data Intelligence
+| Feature | Description |
+|---------|-------------|
+| **Dataset Upload** | CSV/Excel with automatic parsing and metadata extraction |
+| **5 Built-in Samples** | Iris, Wine, Breast Cancer, Diabetes, Titanic (sklearn) |
+| **Auto-EDA** | Distributions, correlations, outliers, missing value patterns |
+| **Data Validation** | Schema checks, type inference, anomaly detection |
+| **Quality Assessment** | 0–100 score from missing values, duplicates, constant columns |
+| **Data Cleaning** | Fill (mean/median/mode), drop, encode labels, scale, remove outliers |
+| **Data Profiling** | Column-level stats, types, distributions, uniqueness |
+| **Version Control** | Automatic dataset versioning on cleaning operations |
 
-- **Dataset Upload** — CSV/Excel upload with automatic parsing
-- **Sample Datasets** — Iris, Wine, Breast Cancer, Diabetes, Titanic (built-in)
-- **Data Preview** — Row preview with configurable count
-- **Column Information** — Types, missing values, unique counts, statistics
-- **Auto-EDA** — Overview, distributions, correlations, missing value patterns, outlier detection
-- **Data Quality Score** — 0-100 score based on missing values, duplicates, constant columns
-- **Preprocessing Pipeline** — Drop missing, fill (mean/median/mode), encode labels, scale (standard/minmax), remove outliers
-- **Model Training** — 10+ algorithms with configurable hyperparameters
-- **Model Comparison** — Side-by-side comparison with auto-ranking
-- **Experiment Tracking** — Auto-logged experiments with metrics, params, timestamps
-- **AI Copilot** — Groq-powered LLM with dataset context awareness and rule-based fallback
-- **Dashboard** — Real-time stats, recent experiments, best accuracy
-- **PostgreSQL Persistence** — Datasets, experiments, and metadata survive server restarts
+### ML Intelligence
+| Feature | Description |
+|---------|-------------|
+| **Model Training** | 10 classifiers + 9 regressors (RF, XGBoost, LightGBM, SVM, KNN, etc.) |
+| **Model Comparison** | Side-by-side comparison with auto-ranking by metric |
+| **AutoML** | Automated model selection, hyperparameter tuning, cross-validation |
+| **Experiment Tracking** | Full PostgreSQL persistence with metrics, params, timestamps |
+| **Model Storage** | Filesystem persistence via joblib with absolute paths |
+| **XAI (Explainability)** | SHAP-based global + local explanations (Tree, Linear, Kernel Explainers) |
 
-### Planned
+### Decision Intelligence
+| Feature | Description |
+|---------|-------------|
+| **Risk Scoring** | Weighted formula: 50% probability + 30% uncertainty + 20% outlier |
+| **What-If Analysis** | Input perturbation → new prediction |
+| **Scenario Planning** | Save/compare multiple scenarios with risk levels |
+| **Recommendations** | Rule-based actionable suggestions from model + data analysis |
+| **Decision Summary** | Full decision package: prediction, risk, drivers, recommendations |
 
-See the [Development Roadmap](#development-roadmap) below for the full list of planned features.
+### AI Copilot (RAG)
+| Feature | Description |
+|---------|-------------|
+| **Ollama LLM** | Local inference via `gemma3:4b-it-q4_K_M` (configurable) |
+| **RAG Pipeline** | ChromaDB vector store + Sentence Transformers (`all-MiniLM-L6-v2`) |
+| **Document Ingestion** | PDF upload → chunking → embedding → retrieval |
+| **Context Fusion** | Dataset stats + column info + experiment history + retrieved docs |
+| **Query Routing** | Regex-based classification: data_query, general, document, etc. |
+| **Fallback** | Rule-based pattern matching when Ollama unavailable |
+
+### Business Intelligence
+| Feature | Description |
+|---------|-------------|
+| **Business Dashboard** | Overview, health score, model performance, prediction insights |
+| **Executive Summary** | High-level KPIs and recommendations for leadership |
+| **Report Generation** | JSON + PDF reports with charts and executive summaries |
+| **Report Download** | Latest report retrieval per dataset |
 
 ---
 
-## Technology Stack
+## Architecture
 
-### Current
+```mermaid
+graph TB
+    subgraph "Frontend — Vanilla JS SPA"
+        UI[Dashboard / Data / Pipeline / Arena / Experiments / AI Copilot]
+    end
 
-| Layer | Technology |
-|-------|-----------|
-| **Language** | Python 3.9+ |
-| **Backend** | FastAPI, Uvicorn |
-| **Data** | Pandas, NumPy, SciPy |
-| **ML** | Scikit-learn, XGBoost, LightGBM |
-| **Database** | PostgreSQL 16 (Docker), SQLAlchemy 2.x, Alembic |
-| **AI/LLM** | Groq API (Llama 3.3 70B Versatile) |
-| **HTTP Client** | httpx |
-| **Config** | pydantic-settings, python-dotenv |
-| **Frontend** | Vanilla JavaScript SPA, CSS3 design system |
+    subgraph "FastAPI Backend"
+        API[v1 Router — 16 sub-routers]
+        
+        subgraph "Data Intelligence"
+            VAL[Validation]
+            QUA[Quality]
+            CLN[Cleaning]
+            PFL[Profiling]
+            EDA[EDA]
+        end
+        
+        subgraph "ML Intelligence"
+            MLT[Model Training]
+            AUTO[AutoML]
+            XAI[XAI — SHAP]
+            EXP[Experiments]
+        end
+        
+        subgraph "Decision Intelligence"
+            DEC[Decision Engine]
+            REC[Recommendation Engine]
+            BIZ[Business Dashboard]
+        end
+        
+        subgraph "AI Copilot"
+            RAG[RAG Pipeline]
+            COP[Copilot Chat]
+            DOC[Document Management]
+        end
+        
+        subgraph "Reports"
+            RPT[JSON + PDF Generation]
+        end
+    end
 
-### Planned
+    subgraph "Data Stores"
+        PG[(PostgreSQL — 7 tables)]
+        MEM[(In-Memory — DataFrames, Models)]
+        FS[(Filesystem — Model Artifacts, Reports)]
+        CHROMA[(ChromaDB — Document Embeddings)]
+    end
 
-| Layer | Technology |
-|-------|-----------|
-| **Cache** | Redis |
-| **Task Queue** | Celery |
-| **RAG** | ChromaDB, Sentence Transformers |
-| **Local LLM** | Ollama |
-| **Frontend** | React + TypeScript + Tailwind CSS |
-| **Reports** | ReportLab (PDF), python-pptx |
-| **XAI** | SHAP, LIME |
-| **Deployment** | Docker Compose, Nginx |
+    subgraph "External"
+        OLLAMA[Ollama LLM]
+        SHAP_LIB[SHAP Library]
+    end
+
+    UI --> API
+    API --> VAL & QUA & CLN & PFL & EDA
+    API --> MLT & AUTO & XAI & EXP
+    API --> DEC & REC & BIZ
+    API --> RAG & COP & DOC
+    API --> RPT
+    
+    VAL & QUA & CLN & PFL & EDA --> MEM
+    MLT & AUTO & XAI --> MEM & PG & FS
+    EXP --> PG
+    DEC & REC --> MEM
+    RAG --> CHROMA
+    COP --> OLLAMA
+    RPT --> FS
+    BIZ --> MEM & PG
+```
+
+### Data Flow Diagram
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                     1.0 USER INTERFACE                               │
+│  Dashboard │ Upload │ Analytics │ AutoML │ AI Copilot │ Reports     │
+├─────────────────────────────────────────────────────────────────────┤
+│                     2.0 FASTAPI BACKEND                               │
+│  16 Routers │ Services │ Repositories │ Core Engines                │
+├───────────────┬──────────────────┬──────────────────────────────────┤
+│ D1 PostgreSQL │ D2 File Storage  │ D3 ChromaDB                      │
+│ 7 ORM Models  │ CSV/Excel Upload │ Document Embeddings              │
+│ 4 Migrations  │ Model Artifacts  │ RAG Retrieval                    │
+│               │ PDF Reports      │                                  │
+├───────────────┴──────────────────┴──────────────────────────────────┤
+│              DATA INTELLIGENCE PIPELINE                              │
+│  3.0 Validation → 4.0 Quality → 5.0 Cleaning → 6.0 Profiling      │
+│  7.0 EDA → 8.0 AutoML → 9.0 Evaluation → 10.0 XAI                │
+│  11.0 Decision Intelligence                                         │
+├─────────────────────────────────────────────────────────────────────┤
+│  12.0 AI COPILOT (Ollama + RAG)  │  13.0 REPORT GENERATOR          │
+├─────────────────────────────────────────────────────────────────────┤
+│  14.0 BUSINESS DECISION DASHBOARD                                   │
+│  KPIs │ Insights │ Recommendations │ Risk Scoring │ What-If        │
+└─────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
@@ -219,72 +177,114 @@ See the [Development Roadmap](#development-roadmap) below for the full list of p
 ```
 Datapilot/
 ├── backend/
-│   ├── __init__.py
-│   ├── main.py                      # FastAPI app factory, CORS, static files, health
-│   ├── config.py                    # pydantic-settings centralized config
-│   ├── stores.py                    # Shared in-memory state (DataFrames, engine singletons)
-│   ├── api/
-│   │   └── v1/
-│   │       ├── __init__.py
-│   │       ├── router.py            # Aggregates all v1 sub-routers
-│   │       ├── datasets.py          # Upload, samples, EDA, columns, preview
-│   │       ├── models.py            # Train, compare
-│   │       ├── experiments.py       # List, get, delete
-│   │       ├── pipeline.py          # Execute preprocessing pipeline
-│   │       ├── copilot.py           # AI Copilot chat
-│   │       └── dashboard.py         # Dashboard stats
+│   ├── main.py                          # FastAPI app, CORS, static files, startup
+│   ├── config.py                        # pydantic-settings (env vars)
+│   ├── stores.py                        # In-memory DataFrames, models, engine singletons
+│   ├── api/v1/
+│   │   ├── router.py                    # Master router (16 sub-routers)
+│   │   ├── datasets.py                  # Upload, samples, EDA, columns, preview
+│   │   ├── models.py                    # Train, compare
+│   │   ├── experiments.py               # List, get, delete
+│   │   ├── pipeline.py                  # Preprocessing pipeline
+│   │   ├── copilot.py                   # AI Copilot chat + document management
+│   │   ├── dashboard.py                 # Dashboard stats
+│   │   ├── validation.py                # Dataset + file validation
+│   │   ├── quality.py                   # Quality assessment
+│   │   ├── cleaning.py                  # Data cleaning + versioning
+│   │   ├── profiling.py                 # Column-level profiling
+│   │   ├── eda.py                       # Full auto-EDA
+│   │   ├── automl.py                    # AutoML pipeline
+│   │   ├── explainability.py            # Global + local SHAP explanations
+│   │   ├── decision_intelligence.py     # Risk, what-if, scenarios, recommendations
+│   │   ├── business_dashboard.py        # 10 business intelligence endpoints
+│   │   └── reports.py                   # JSON + PDF report generation
 │   ├── core/
-│   │   ├── __init__.py
-│   │   ├── data_processor.py        # EDA, transforms, sample datasets (DataForge)
-│   │   ├── ml_engine.py             # 10+ ML models, metrics, comparison (DataForge)
-│   │   ├── experiment_tracker.py    # Original in-memory tracker (DataForge, superseded by DB)
-│   │   └── ai_copilot.py            # Groq LLM + rule-based fallback (DataForge)
+│   │   ├── data_processor.py            # EDA, transforms, sample datasets
+│   │   ├── ml_engine.py                 # 10 classifiers, 9 regressors, metrics
+│   │   ├── experiment_tracker.py        # In-memory experiment log
+│   │   ├── ai_copilot.py               # Groq LLM + rule-based fallback
+│   │   ├── validation.py               # File + DataFrame validation
+│   │   ├── quality.py                   # Quality scoring engine
+│   │   ├── cleaning.py                  # Cleaning pipeline with versioning
+│   │   ├── profiling.py                 # Column-level profiling
+│   │   ├── automl_engine.py             # Automated model selection + tuning
+│   │   ├── xai_engine.py               # SHAP-based explainability
+│   │   ├── decision_engine.py           # Risk scoring, what-if, scenarios
+│   │   ├── recommendation_engine.py     # Rule-based recommendations
+│   │   ├── model_storage.py             # Filesystem model persistence (joblib)
+│   │   ├── copilot_context.py           # Context fusion builder
+│   │   ├── query_router.py              # Regex query classification
+│   │   └── rag/
+│   │       ├── embedder.py              # Sentence Transformers (all-MiniLM-L6-v2)
+│   │       ├── processor.py             # PDF chunking (PyMuPDF)
+│   │       ├── retriever.py             # ChromaDB vector store
+│   │       └── generator.py             # Ollama text generation
 │   ├── db/
-│   │   ├── __init__.py
-│   │   ├── session.py               # SQLAlchemy engine, sessionmaker, Base, get_db
-│   │   ├── models.py                # User, Dataset, DatasetVersion, Experiment ORM
+│   │   ├── session.py                   # SQLAlchemy engine, Base, get_db
+│   │   ├── models.py                    # User, Dataset, DatasetVersion, Experiment,
+│   │   │                                #   ModelMetadata, DecisionScenario (String(12) IDs)
+│   │   ├── document_model.py            # Document ORM (RAG uploads)
 │   │   └── repositories/
-│   │       ├── __init__.py
-│   │       ├── dataset_repo.py      # Dataset CRUD
-│   │       └── experiment_repo.py   # Experiment CRUD
+│   │       ├── dataset_repo.py          # Dataset CRUD
+│   │       └── experiment_repo.py       # Experiment CRUD
 │   ├── services/
-│   │   ├── __init__.py
-│   │   ├── dataset_service.py       # Dataset orchestration (DB + in-memory)
-│   │   └── experiment_service.py    # Experiment orchestration (DB-backed)
-│   ├── models/                      # (empty, reserved for Pydantic schemas)
-│   ├── schemas/                     # (empty, reserved for Pydantic schemas)
-│   ├── ml/                          # (empty, reserved for future ML utilities)
-│   ├── rag/                         # (empty, reserved for future RAG integration)
-│   ├── workers/                     # (empty, reserved for future background jobs)
-│   ├── storage/                     # (empty, reserved for future file storage)
-│   └── scripts/                     # (empty, reserved for future scripts)
+│   │   ├── dataset_service.py           # Dataset orchestration (DB + in-memory)
+│   │   ├── experiment_service.py        # Experiment orchestration
+│   │   ├── validation_service.py        # Validation orchestration
+│   │   ├── quality_service.py           # Quality orchestration
+│   │   ├── cleaning_service.py          # Cleaning orchestration
+│   │   ├── profiling_service.py         # Profiling orchestration
+│   │   ├── eda_service.py              # EDA orchestration
+│   │   ├── automl_service.py            # AutoML orchestration
+│   │   ├── xai_service.py              # XAI orchestration
+│   │   ├── decision_service.py          # Decision orchestration
+│   │   ├── rag_service.py              # RAG orchestration
+│   │   ├── business_decision_service.py # Business intelligence aggregation
+│   │   └── report_service.py            # JSON + PDF report generation
+│   ├── models/                          # Reserved for Pydantic schemas
+│   ├── schemas/                         # Reserved for Pydantic schemas
+│   ├── ml/                              # Reserved for ML utilities
+│   ├── rag/                             # Reserved for RAG utilities
+│   ├── workers/                         # Reserved for background jobs
+│   ├── storage/                         # Reserved for file storage
+│   └── scripts/                         # Reserved for scripts
 ├── frontend/
-│   ├── index.html                   # SPA shell with navigation
+│   ├── index.html                       # SPA shell (DataPilot AI branded)
 │   ├── css/
-│   │   ├── globals.css              # Design tokens, typography
-│   │   ├── components.css           # UI component styles
-│   │   └── animations.css           # Keyframe animations
+│   │   ├── globals.css                  # Design tokens, typography
+│   │   ├── components.css               # UI component styles
+│   │   └── animations.css              # Keyframe animations
 │   └── js/
-│       ├── app.js                   # SPA router & navigation
-│       ├── api.js                   # API client layer
-│       ├── utils.js                 # Shared utilities & state
+│       ├── app.js                       # SPA router
+│       ├── api.js                       # API client
+│       ├── utils.js                     # Shared utilities (XSS-safe)
 │       └── pages/
-│           ├── dashboard.js         # Stats, quick actions
-│           ├── data.js              # Upload, EDA, preview
-│           ├── pipeline.js          # Preprocessing pipeline
-│           ├── arena.js             # Model training & comparison
-│           ├── experiments.js       # Experiment log
-│           └── copilot.js           # AI chat interface
+│           ├── dashboard.js             # Stats, quick actions
+│           ├── data.js                  # Upload, EDA, preview
+│           ├── pipeline.js              # Preprocessing
+│           ├── arena.js                 # Model training & comparison
+│           ├── experiments.js           # Experiment log
+│           └── copilot.js               # AI chat
 ├── alembic/
-│   ├── env.py                       # Alembic config (reads DATABASE_URL from config)
-│   ├── script.py.mako
+│   ├── env.py                           # Alembic config (imports all models)
 │   └── versions/
-│       └── fe41ecf2da7c_initial_tables.py  # Creates users, datasets, dataset_versions, experiments
-├── alembic.ini                      # Alembic configuration
-├── docs/
-│   └── screenshots/
-├── sample_data/                     # (empty, samples loaded from sklearn at runtime)
-├── uploads/                         # Uploaded dataset files (gitignored)
+│       ├── fe41ecf2da7c_initial_tables.py
+│       ├── b2a1c3d4e5f6_add_model_metadata.py
+│       ├── c3d4e5f6a7b8_add_decision_scenarios.py
+│       └── d4e5f6a7b8c9_add_documents.py
+├── tests/
+│   ├── test_data_engine.py
+│   ├── test_ml_engine.py
+│   ├── test_api_datasets.py
+│   ├── test_api_models.py
+│   ├── test_api_experiments.py
+│   ├── test_api_pipeline.py
+│   ├── test_api_copilot.py
+│   ├── test_validation.py
+│   ├── test_automl.py
+│   ├── test_xai.py
+│   └── test_decision_intelligence.py
+├── alembic.ini
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -293,229 +293,109 @@ Datapilot/
 
 ---
 
-## Database
+## Tech Stack
 
-### Current Tables (PostgreSQL)
-
-**users**
-| Column | Type | Notes |
-|--------|------|-------|
-| id | VARCHAR(8) | PK, auto-generated |
-| username | VARCHAR(64) | UNIQUE, NOT NULL |
-| created_at | TIMESTAMPTZ | Default now |
-
-**datasets**
-| Column | Type | Notes |
-|--------|------|-------|
-| id | VARCHAR(8) | PK |
-| user_id | VARCHAR(8) | FK → users.id, nullable |
-| name | VARCHAR(256) | NOT NULL |
-| file_path | VARCHAR(1024) | Path to uploaded file |
-| file_name | VARCHAR(256) | Original filename |
-| file_size | INTEGER | Bytes |
-| file_type | VARCHAR(32) | csv, xlsx, etc. |
-| row_count | INTEGER | |
-| column_count | INTEGER | |
-| description | TEXT | |
-| quality_score | FLOAT | 0-100 |
-| status | VARCHAR(32) | Default "active" |
-| metadata | JSON | Quick stats snapshot |
-| created_at | TIMESTAMPTZ | |
-| updated_at | TIMESTAMPTZ | |
-
-**dataset_versions**
-| Column | Type | Notes |
-|--------|------|-------|
-| id | VARCHAR(8) | PK |
-| dataset_id | VARCHAR(8) | FK → datasets.id, CASCADE |
-| version_number | INTEGER | |
-| file_path | VARCHAR(1024) | |
-| row_count | INTEGER | |
-| column_count | INTEGER | |
-| change_description | TEXT | |
-| pipeline_snapshot | JSON | |
-| created_at | TIMESTAMPTZ | |
-
-**experiments**
-| Column | Type | Notes |
-|--------|------|-------|
-| id | VARCHAR(8) | PK |
-| user_id | VARCHAR(8) | FK → users.id, nullable |
-| dataset_id | VARCHAR(8) | FK → datasets.id, nullable |
-| model_id | VARCHAR(8) | Links to in-memory trained_models |
-| dataset_name | VARCHAR(256) | |
-| model_type | VARCHAR(64) | NOT NULL |
-| problem_type | VARCHAR(32) | classification/regression |
-| metrics | JSON | accuracy, f1, precision, recall, etc. |
-| params | JSON | Hyperparameters |
-| feature_columns | JSON | List of feature names |
-| target_column | VARCHAR(256) | |
-| tags | JSON | Default [] |
-| notes | TEXT | |
-| created_at | TIMESTAMPTZ | |
-
-### Planned Future Tables
-
-- `reports` — Generated report metadata
-- `chat_history` — Copilot conversation logs
-- `model_artifacts` — File references to stored model binaries
-- `business_insights` — Decision Intelligence outputs
-- `forecasts` — Time series forecast results
-- `whatif_scenarios` — What-if analysis results
+| Layer | Technology |
+|-------|-----------|
+| **Language** | Python 3.12 |
+| **Backend** | FastAPI 0.104+, Uvicorn |
+| **Data** | Pandas 2.x, NumPy, SciPy |
+| **ML** | Scikit-learn 1.3+, XGBoost 2.0+, LightGBM 4.0+ |
+| **XAI** | SHAP 0.42+ (TreeExplainer, LinearExplainer, KernelExplainer) |
+| **Database** | PostgreSQL 16 (Docker), SQLAlchemy 2.x, Alembic |
+| **ORM Driver** | psycopg2-binary |
+| **RAG** | ChromaDB 0.4+, Sentence Transformers 2.0+ (`all-MiniLM-L6-v2`) |
+| **Document Parsing** | PyMuPDF 1.23+ |
+| **PDF Generation** | ReportLab 4.0+ |
+| **LLM** | Ollama (local, `gemma3:4b-it-q4_K_M`) + Groq (cloud fallback) |
+| **Config** | pydantic-settings, python-dotenv |
+| **HTTP Client** | httpx |
+| **Model Persistence** | joblib |
+| **Frontend** | Vanilla JavaScript SPA, CSS3 (glassmorphism, deep black + electric lime) |
+| **Testing** | pytest 7.0+ |
 
 ---
 
-## API
+## Database Schema
 
-### Current Endpoints
+### PostgreSQL Tables (7 models, 4 migrations)
 
-| Method | Path | Description | Status |
-|--------|------|-------------|--------|
-| GET | `/health` | Health check | Complete |
-| GET | `/` | Serve frontend SPA | Complete |
-| GET | `/api/data/samples` | List available sample datasets | Complete |
-| POST | `/api/data/samples/{name}` | Load a built-in sample dataset | Complete |
-| POST | `/api/data/upload` | Upload CSV/Excel file | Complete |
-| GET | `/api/data/{id}/eda` | Full auto-EDA | Complete |
-| GET | `/api/data/{id}/columns` | Column information | Complete |
-| GET | `/api/data/{id}/preview` | Row preview | Complete |
-| POST | `/api/pipeline/execute` | Execute preprocessing pipeline | Complete |
-| POST | `/api/models/train` | Train a model | Complete |
-| POST | `/api/models/compare` | Train and compare multiple models | Complete |
-| GET | `/api/experiments` | List all experiments | Complete |
-| GET | `/api/experiments/{id}` | Get experiment details | Complete |
-| DELETE | `/api/experiments/{id}` | Delete an experiment | Complete |
-| GET | `/api/dashboard/stats` | Dashboard overview statistics | Complete |
-| POST | `/api/copilot/chat` | AI Copilot chat | Complete |
+| Table | Purpose | Key Columns |
+|-------|---------|-------------|
+| `users` | User accounts | `id` (PK), `username`, `created_at` |
+| `datasets` | Uploaded dataset metadata | `id`, `user_id`, `name`, `file_path`, `row_count`, `quality_score`, `status` |
+| `dataset_versions` | Cleaning version history | `id`, `dataset_id` (FK), `version_number`, `pipeline_snapshot` |
+| `experiments` | ML experiment records | `id`, `dataset_id` (FK), `model_type`, `metrics`, `params`, `feature_columns` |
+| `model_metadata` | Trained model info | `id`, `experiment_id` (FK), `model_name`, `artifact_path`, `shap_global_path` |
+| `decision_scenarios` | What-if scenarios | `id`, `dataset_id` (FK), `scenario_name`, `input_changes`, `prediction`, `risk_level` |
+| `documents` | RAG document index | `id`, `filename`, `file_path`, `chunks_count`, `status` |
 
-### Planned Endpoints
-
-- `POST /api/auth/register` — User registration
-- `POST /api/auth/login` — User login (JWT)
-- `GET /api/auth/me` — Current user profile
-- `POST /api/data/{id}/validate` — Data validation
-- `POST /api/data/{id}/clean` — Automated data cleaning
-- `POST /api/automl/run` — AutoML pipeline
-- `POST /api/xai/explain` — Model explanation (SHAP/LIME)
-- `POST /api/decisions/analyze` — Business decision analysis
-- `GET /api/reports` — List generated reports
-- `POST /api/reports/generate` — Generate report (PDF/PPT/CSV)
-- `POST /api/copilot/rag/chat` — RAG-aware copilot chat
+All IDs use `String(12)` UUIDs for collision resistance.
 
 ---
 
-## AI Copilot
-
-### Current (DataForge)
-
-| Aspect | Implementation |
-|--------|---------------|
-| **LLM Provider** | Groq API |
-| **Model** | Llama 3.3 70B Versatile |
-| **Fallback** | Rule-based pattern matching |
-| **Dataset Context** | Yes — stats, column info, sample rows |
-| **Experiment Context** | Yes — recent experiment metrics |
-| **RAG Support** | No |
-| **Conversation Persistence** | No (stateless per request) |
-| **Grounding** | No external document grounding |
-| **Source Citations** | No |
-
-### Target (DataPilot)
-
-| Aspect | Target |
-|--------|--------|
-| **LLM Provider** | Ollama (local) + Groq (cloud fallback) |
-| **Model** | Llama 3.3 / configurable |
-| **Fallback** | Rule-based + local LLM |
-| **Dataset Context** | Yes + schema-aware |
-| **Experiment Context** | Yes + comparison-aware |
-| **RAG Support** | ChromaDB + Sentence Transformers |
-| **Conversation Persistence** | PostgreSQL chat history |
-| **Grounding** | Document-grounded via CLEANchatbot RAG |
-| **Source Citations** | Yes, with document references |
-
----
-
-## Frontend
-
-| Aspect | Current |
-|--------|---------|
-| **Framework** | Vanilla JavaScript SPA |
-| **Routing** | Hash-based (`#dashboard`, `#data`, etc.) |
-| **Pages** | Dashboard, Data Explorer, Pipeline, Arena, Experiments, AI Copilot |
-| **API Client** | Custom `API` object in `api.js` |
-| **Styling** | CSS3 with design tokens, glassmorphism, deep black + electric lime theme |
-| **Mobile** | Responsive with mobile nav toggle |
-
-**Target frontend:** React + TypeScript + Tailwind CSS (Planned Phase 11)
-
-**Migration status:** Not started. The current DataForge frontend is fully functional and will be replaced in a future phase.
-
----
-
-## Development Roadmap
-
-| Phase | Name | Status |
-|-------|------|--------|
-| Phase 0 | Foundation (project structure, config) | **DONE** |
-| Phase 1 | FastAPI backend modularization | **DONE** |
-| Phase 2 | PostgreSQL persistence | **DONE** (code complete, needs runtime restart test) |
-| Phase 3 | Data Validation & Quality | NEXT |
-| Phase 4 | Cleaning / Profiling / EDA | PLANNED |
-| Phase 5 | AutoML Engine | PLANNED |
-| Phase 6 | Experiment Tracking Enhancements | PLANNED |
-| Phase 7 | Explainable AI (SHAP/LIME) | PLANNED |
-| Phase 8 | Decision Intelligence Engine | PLANNED |
-| Phase 9 | CLEANchatbot / RAG Integration | PLANNED |
-| Phase 10 | Report Generator (PDF/PPT) | PLANNED |
-| Phase 11 | React Frontend Migration | PLANNED |
-| Phase 12 | Redis / Background Jobs | PLANNED |
-| Phase 13 | Testing Suite | PLANNED |
-| Phase 14 | Docker Deployment & CI/CD | PLANNED |
-
----
-
-## Installation
+## Setup & Installation
 
 ### Prerequisites
 
-- Python 3.9+
-- PostgreSQL 16+ (or Docker)
+- Python 3.12+
+- Docker Desktop (for PostgreSQL)
 - Git
 
-### Setup
+### 1. Clone & Install
 
 ```bash
 git clone <repo-url>
 cd Datapilot
 
-# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+venv\Scripts\activate          # Windows
+# source venv/bin/activate    # Linux/Mac
 
-# Install dependencies
 pip install -r requirements.txt
-
-# Configure environment
-cp .env.example .env
-# Edit .env with your DATABASE_URL and optional GROQ_API_KEY
 ```
 
-### Database Setup
+### 2. Configure Environment
 
 ```bash
-# Start PostgreSQL (Docker)
-docker run -d --name datapilot-pg \
-  -e POSTGRES_USER=datapilot \
-  -e POSTGRES_PASSWORD=datapilot \
-  -e POSTGRES_DB=datapilot \
-  -p 5432:5432 postgres:16-alpine
+cp .env.example .env
+```
 
-# Run migrations
+Edit `.env` — defaults work for local development:
+
+```env
+DATABASE_URL=postgresql+psycopg2://datapilot:datapilot@localhost:5432/datapilot
+OLLAMA_BASE_URL=http://localhost:11434/api/generate
+OLLAMA_MODEL=gemma3:4b-it-q4_K_M
+GROQ_API_KEY=                  # optional cloud fallback
+```
+
+### 3. Start PostgreSQL
+
+```bash
+docker run -d --name datapilot-pg `
+  -e POSTGRES_USER=datapilot `
+  -e POSTGRES_PASSWORD=datapilot `
+  -e POSTGRES_DB=datapilot `
+  -p 5432:5432 postgres:16-alpine
+```
+
+### 4. Run Migrations
+
+```bash
 alembic upgrade head
 ```
 
-### Running
+Applies 4 migrations: initial tables → model_metadata → decision_scenarios → documents.
+
+### 5. Start Ollama (optional, for Copilot RAG)
+
+```bash
+ollama pull gemma3:4b-it-q4_K_M
+ollama serve
+```
+
+### 6. Launch
 
 ```bash
 python -m backend.main
@@ -525,81 +405,236 @@ Open **http://localhost:8000**
 
 ---
 
-## Environment Variables
+## API Documentation
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `APP_NAME` | DataPilot AI | Application name |
-| `APP_VERSION` | 3.0.0 | Application version |
-| `DEBUG` | false | Enable debug mode |
-| `HOST` | 0.0.0.0 | Server host |
-| `PORT` | 8000 | Server port |
-| `CORS_ORIGINS` | * | Comma-separated allowed origins |
-| `DATABASE_URL` | postgresql+psycopg2://datapilot:datapilot@localhost:5432/datapilot | PostgreSQL connection string |
-| `GROQ_API_KEY` | (empty) | Groq API key for AI Copilot (optional) |
+**Base URL:** `http://localhost:8000/api`
+
+### Datasets
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/data/samples` | List available sample datasets |
+| POST | `/data/samples/{name}` | Load a built-in sample |
+| POST | `/data/upload` | Upload CSV/Excel file |
+| GET | `/data/{id}/eda` | Full auto-EDA |
+| GET | `/data/{id}/columns` | Column information |
+| GET | `/data/{id}/preview` | Row preview |
+
+### Models
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/models/train` | Train a single model |
+| POST | `/models/compare` | Train and compare multiple models |
+
+### Experiments
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/experiments` | List all experiments |
+| GET | `/experiments/{id}` | Get experiment details |
+| DELETE | `/experiments/{id}` | Delete an experiment |
+
+### Pipeline
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/pipeline/execute` | Execute preprocessing pipeline |
+
+### Data Intelligence
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/validation/dataset/{id}` | Validate uploaded dataset |
+| POST | `/validation/file` | Validate file on disk |
+| POST | `/quality/dataset/{id}` | Quality assessment |
+| POST | `/cleaning/dataset/{id}` | Clean dataset (versioned) |
+| POST | `/profiling/dataset/{id}` | Column-level profiling |
+| POST | `/eda/dataset/{id}` | Full EDA analysis |
+
+### AutoML
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/automl/run` | Run AutoML pipeline |
+| GET | `/automl/{run_id}` | Get AutoML results |
+
+### Explainability
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/explainability/{model_id}/global` | Global SHAP explanation |
+| POST | `/explainability/{model_id}/local` | Local SHAP explanation |
+
+### Decision Intelligence
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/decision-intelligence/{model_id}/summary` | Decision summary |
+| POST | `/decision-intelligence/{model_id}/predict` | Predict with context |
+| POST | `/decision-intelligence/{model_id}/what-if` | What-if analysis |
+| POST | `/decision-intelligence/{model_id}/scenarios` | Save scenario |
+| POST | `/decision-intelligence/{model_id}/recommendations` | Get recommendations |
+| GET | `/decision-intelligence/{model_id}/risk` | Risk assessment |
+
+### Business Dashboard
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/business-dashboard/overview/{id}` | Business overview |
+| GET | `/business-dashboard/health/{id}` | Health score |
+| GET | `/business-dashboard/models/{id}` | Model performance |
+| GET | `/business-dashboard/predictions/{id}/{model_id}` | Prediction insights |
+| GET | `/business-dashboard/risk/{id}/{model_id}` | Risk analysis |
+| GET | `/business-dashboard/drivers/{id}/{model_id}` | Feature drivers |
+| GET | `/business-dashboard/recommendations/{id}/{model_id}` | Recommendations |
+| GET | `/business-dashboard/decision/{id}` | Full decision package |
+| GET | `/business-dashboard/executive/{id}` | Executive summary |
+| GET | `/business-dashboard/status/{id}` | Decision status |
+
+### Reports
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/reports/json/{id}` | Generate JSON report |
+| GET | `/reports/pdf/{id}` | Generate + download PDF report |
+| GET | `/reports/latest/{id}` | Download latest PDF report |
+
+### AI Copilot
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/copilot/chat` | Chat with AI Copilot (RAG + context) |
+| POST | `/copilot/documents` | Upload PDF for RAG indexing |
+| GET | `/copilot/documents` | List indexed documents |
+| DELETE | `/copilot/documents/{filename}` | Delete document from vector store |
+
+### Dashboard & Health
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/dashboard/stats` | Dashboard overview statistics |
+| GET | `/health` | Health check |
+
+**Total: 46 endpoints across 16 routers**
 
 ---
 
 ## Testing
 
-**No automated test suite exists yet.** Phase 13 will add comprehensive testing.
+### Run Tests
 
-### Manual Verification
+```bash
+python -m pytest tests/ -v
+```
 
-The following endpoints have been manually verified:
+**Result:** 182 passed, 1 skipped (openpyxl), 0 failures
 
-- `GET /health` — returns status OK
-- `POST /api/data/samples/iris` — loads iris dataset
-- `GET /api/data/{id}/preview` — returns row preview
-- `GET /api/data/{id}/columns` — returns column info
-- `GET /api/data/{id}/eda` — returns full EDA
-- `POST /api/pipeline/execute` — executes preprocessing
-- `POST /api/models/train` — trains model, returns metrics
-- `POST /api/models/compare` — compares multiple models
-- `GET /api/experiments` — lists experiments
-- `GET /api/experiments/{id}` — returns experiment details
-- `DELETE /api/experiments/{id}` — deletes experiment
-- `GET /api/dashboard/stats` — returns dashboard statistics
-- `POST /api/copilot/chat` — returns AI response
+### Test Coverage
 
-### Static Checks
-
-All 22 Python files pass `py_compile` syntax verification.
-
----
-
-## Known Issues
-
-1. **DataFrame persistence** — Dataset DataFrames are cached in-memory and lost on server restart. Metadata survives in PostgreSQL. Future enhancement: load from file on access.
-2. **Model objects** — Trained model objects are stored in-memory (`trained_models` dict). Future enhancement: serialize to filesystem with joblib.
-3. **No automated tests** — Manual verification only.
-4. **CLEANchatbot not integrated** — RAG capabilities not connected.
-5. **Frontend is DataForge branded** — Title and navigation still say "DataForge" instead of "DataPilot AI".
+| Test File | Tests | What It Covers |
+|-----------|-------|----------------|
+| `test_data_engine.py` | EDA, transforms, samples | Core data processing |
+| `test_ml_engine.py` | Training, evaluation, comparison | ML pipeline |
+| `test_api_datasets.py` | Upload, samples, EDA, columns, preview | Dataset API |
+| `test_api_models.py` | Train, compare, validation | Model API |
+| `test_api_experiments.py` | CRUD operations | Experiment API |
+| `test_api_pipeline.py` | Preprocessing pipeline | Pipeline API |
+| `test_api_copilot.py` | Chat, documents, RAG | Copilot API |
+| `test_validation.py` | File + DataFrame validation | Validation engine |
+| `test_automl.py` | AutoML pipeline | AutoML engine |
+| `test_xai.py` | Global + local explanations | XAI engine |
+| `test_decision_intelligence.py` | Risk, what-if, scenarios | Decision engine |
 
 ---
 
-## Future Vision
+## Security
 
-DataPilot AI aims to be a comprehensive data intelligence platform that:
+| Measure | Implementation |
+|---------|---------------|
+| **Path Traversal** | `os.path.realpath()` check on file validation endpoint |
+| **XSS** | HTML escaping in `renderMarkdown()` and `showToast()` (frontend) |
+| **CORS** | Explicit localhost origins (not `*`) by default |
+| **Error Leaking** | Exception details suppressed in copilot error responses |
+| **UUID Collision** | 12-character UUIDs for all primary keys |
+| **Input Validation** | File size limits, type checks, dataset existence checks |
 
-- Accepts raw business data and guides users through the entire analytics pipeline
-- Automatically validates, profiles, and cleans data
-- Trains and evaluates ML models with AutoML capabilities
-- Provides explainable AI insights (SHAP/LIME) for every model
-- Generates business decisions, forecasts, and what-if analyses
-- Offers a conversational AI copilot grounded in the user's actual data and documents
-- Produces professional reports (PDF, PowerPoint, CSV)
-- Manages everything through a modern React dashboard with real-time updates
+---
+
+## Demo Workflow
+
+### 1. Upload & Explore Data
+```
+POST /api/data/samples/iris          → Load iris dataset
+GET  /api/data/{id}/eda              → Full EDA analysis
+GET  /api/data/{id}/columns          → Column information
+GET  /api/data/{id}/preview          → Row preview
+```
+
+### 2. Validate & Clean
+```
+POST /api/validation/dataset/{id}    → Run validation
+POST /api/quality/dataset/{id}       → Quality assessment
+POST /api/cleaning/dataset/{id}      → Clean (auto-versions)
+POST /api/profiling/dataset/{id}     → Column profiling
+```
+
+### 3. Train Models
+```
+POST /api/models/train               → Train single model
+POST /api/models/compare             → Compare multiple models
+GET  /api/experiments                → View experiment history
+```
+
+### 4. Explain & Decide
+```
+POST /api/explainability/{id}/global → SHAP global explanation
+POST /api/explainability/{id}/local  → SHAP local explanation
+GET  /api/decision-intelligence/{id}/summary → Decision summary
+POST /api/decision-intelligence/{id}/what-if  → What-if analysis
+```
+
+### 5. Generate Reports
+```
+GET  /api/business-dashboard/overview/{id}   → Business overview
+GET  /api/business-dashboard/executive/{id}  → Executive summary
+GET  /api/reports/pdf/{id}                   → Download PDF report
+```
+
+### 6. AI Copilot
+```
+POST /api/copilot/documents          → Upload PDF for context
+POST /api/copilot/chat               → Ask questions about your data
+```
+
+---
+
+## Current Limitations
+
+1. **In-memory DataFrames** — Loaded datasets lost on server restart; metadata survives in PostgreSQL
+2. **Model objects** — Trained models stored in-memory; model artifacts serialized via joblib for persistence
+3. **No authentication** — User model exists; JWT/login not implemented
+4. **No background jobs** — All operations synchronous; large datasets block the request thread
+5. **No Redis** — No caching layer; repeated queries hit the database directly
+6. **Ollama required locally** — Copilot RAG needs Ollama running on the same machine
+7. **PDF-only document ingestion** — RAG accepts only PDF files (via PyMuPDF)
+8. **Vanilla JS frontend** — Functional SPA but not type-safe; React migration planned
+
+---
+
+## Future Improvements
+
+| Phase | Feature |
+|-------|---------|
+| 1 | Redis caching + Celery background jobs |
+| 2 | JWT authentication + user sessions |
+| 3 | React + TypeScript + Tailwind frontend |
+| 4 | Docker Compose (PostgreSQL + Ollama + App) |
+| 5 | Time series forecasting |
+| 6 | Multi-model ensemble predictions |
+| 7 | LIME explanations alongside SHAP |
+| 8 | Live streaming data ingestion |
+| 9 | Role-based access control (RBAC) |
+| 10 | CI/CD pipeline (GitHub Actions) |
 
 ---
 
 ## Contributing
 
 1. Create a feature branch from `feature/datapilot-foundation`
-2. Make changes following the existing architecture patterns
-3. Ensure all Python files pass `python -m py_compile` on affected files
-4. Commit with descriptive messages
-5. Open a pull request
+2. Follow existing architecture patterns (routers → services → repositories → core engines)
+3. Run `python -m pytest tests/ -v` before committing
+4. Ensure all Python files pass `python -m py_compile` on affected files
+5. Commit with descriptive messages
+6. Open a pull request
 
 ---
 
