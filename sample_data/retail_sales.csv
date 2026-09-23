@@ -1,0 +1,1001 @@
+OrderStatus,ShippingFee,PaymentMethod,TotalAmount,Gender,Country,day,month,year,quarter,weekday,week_number,season,Category,UnitPrice
+pending,63.95,cash on delivery,1568.28,Female,Luxembourg,19,9,1999,3,Sunday,50,Winter,Home Goods,828.53
+processing,75.62,cash on delivery,4654.31,Male,China,30,12,1913,4,Monday,48,Spring,Home Goods,676.5
+pending,453.17,PayPal,5810.01,Male,Portugal,3,11,2027,4,Saturday,15,Fall,Home Goods,256.77
+pending,883.25,PayPal,4388.28,Female,Russia,13,1,1990,3,Saturday,19,Winter,Electronics,794.8
+delivered,881.14,credit card,2972.23,Male,Indonesia,9,11,2052,2,Monday,8,Fall,Clothing,406.71
+delivered,49.42,PayPal,9545.46,Female,Indonesia,27,8,2047,4,Sunday,46,Winter,Home Goods,914.62
+processing,193.55,cash on delivery,4187.61,Genderfluid,China,7,7,2008,2,Saturday,26,Summer,Electronics,873.26
+delivered,9.25,PayPal,5088.06,Male,Philippines,4,11,1940,2,Wednesday,15,Spring,Electronics,446.96
+processing,568.47,cash on delivery,5967.51,Female,China,21,11,1915,4,Saturday,25,Fall,Clothing,240.58
+pending,73.32,credit card,2169.93,Male,China,26,2,2070,1,Friday,2,Summer,Electronics,36.74
+shipped,870.05,cash on delivery,1535.43,Female,Indonesia,28,7,2055,4,Friday,8,Fall,Electronics,709.27
+shipped,788.77,cash on delivery,9779.08,Male,Indonesia,1,7,2017,2,Monday,29,Summer,Home Goods,36.06
+processing,688.15,credit card,4142.2,Female,China,27,12,2046,4,Friday,51,Summer,Home Goods,733.51
+delivered,188.04,cash on delivery,1697.04,Female,Peru,17,4,2080,3,Saturday,23,Fall,Home Goods,804.62
+shipped,543.59,cash on delivery,9065.41,Non-binary,Iran,24,11,1972,3,Sunday,43,Winter,Clothing,896.66
+delivered,123.05,PayPal,6803.37,Male,Netherlands,15,7,1932,4,Sunday,14,Spring,Clothing,654.04
+pending,724.24,PayPal,7671.62,Male,United States,28,1,1987,4,Saturday,35,Winter,Home Goods,14.48
+processing,829.31,cash on delivery,3333.63,Male,Ecuador,19,3,2072,4,Thursday,1,Fall,Electronics,991.0
+processing,255.99,PayPal,4700.72,Male,United Kingdom,10,8,1990,3,Saturday,2,Winter,Clothing,588.2
+shipped,404.78,credit card,6229.48,Female,Japan,21,4,1983,2,Thursday,21,Spring,Home Goods,139.98
+shipped,315.84,credit card,989.0,Female,Jamaica,11,10,2024,3,Monday,35,Summer,Home Goods,121.95
+processing,440.09,PayPal,3591.8,Female,France,28,2,2071,1,Saturday,20,Spring,Home Goods,825.19
+pending,967.4,credit card,4525.91,Female,Russia,6,5,2021,4,Monday,40,Spring,Home Goods,727.17
+shipped,454.23,PayPal,9326.13,Male,China,18,8,1948,2,Tuesday,44,Fall,Clothing,537.24
+delivered,819.21,cash on delivery,8682.52,Male,Saint Pierre and Miquelon,7,8,2080,3,Sunday,38,Summer,Clothing,84.21
+delivered,427.56,cash on delivery,4917.79,Bigender,South Georgia and the South Sandwich Islands,18,8,2069,4,Monday,12,Summer,Home Goods,908.97
+pending,998.28,cash on delivery,3038.36,Female,China,29,12,1921,4,Wednesday,52,Summer,Clothing,255.39
+pending,148.46,PayPal,7419.82,Male,Indonesia,21,10,2062,2,Friday,26,Winter,Clothing,865.23
+shipped,787.66,credit card,1144.92,Polygender,Palestinian Territory,20,10,2035,1,Thursday,28,Winter,Electronics,315.35
+shipped,805.64,cash on delivery,5279.88,Male,Namibia,24,9,2000,3,Saturday,21,Fall,Clothing,541.08
+shipped,355.11,credit card,2263.59,Female,China,15,11,2092,1,Thursday,20,Summer,Electronics,796.22
+delivered,27.3,credit card,1295.3,Female,China,23,2,2086,3,Sunday,48,Fall,Electronics,970.62
+pending,885.15,PayPal,9184.8,Male,Sweden,5,1,2079,1,Sunday,24,Spring,Home Goods,702.7
+shipped,880.89,cash on delivery,5474.66,Male,China,22,5,2000,2,Monday,35,Summer,Home Goods,399.38
+shipped,974.29,PayPal,9216.4,Male,Japan,24,9,1932,3,Tuesday,38,Summer,Electronics,174.56
+shipped,400.2,PayPal,1728.88,Male,China,31,5,1951,2,Saturday,35,Winter,Clothing,405.56
+pending,581.57,credit card,488.19,Male,American Samoa,20,9,2066,1,Tuesday,18,Fall,Home Goods,283.18
+processing,797.71,PayPal,9160.12,Female,Indonesia,18,2,1944,1,Sunday,42,Spring,Home Goods,816.83
+pending,592.96,cash on delivery,9375.53,Male,Mongolia,18,6,2034,4,Thursday,21,Winter,Clothing,525.0
+processing,316.53,credit card,2933.27,Male,Vietnam,3,11,2078,2,Sunday,43,Summer,Home Goods,697.31
+shipped,646.73,credit card,3421.8,Male,Uzbekistan,19,3,2039,2,Sunday,36,Winter,Home Goods,757.36
+shipped,173.21,PayPal,1160.54,Male,China,17,1,1900,3,Sunday,12,Winter,Electronics,400.74
+processing,183.0,credit card,2338.72,Female,Philippines,22,7,2071,2,Monday,52,Summer,Home Goods,6.63
+shipped,188.77,cash on delivery,8999.77,Male,South Africa,26,2,2031,3,Monday,32,Spring,Home Goods,858.45
+shipped,828.46,credit card,2697.73,Female,China,22,7,2094,3,Sunday,14,Summer,Electronics,598.87
+processing,729.65,credit card,6709.28,Polygender,Canada,12,5,1946,4,Monday,1,Spring,Electronics,437.39
+shipped,758.57,cash on delivery,3062.94,Female,Chad,8,3,2006,2,Saturday,37,Spring,Clothing,909.95
+pending,371.44,PayPal,7633.27,Female,Russia,22,7,2029,2,Thursday,21,Spring,Electronics,667.29
+processing,176.42,cash on delivery,6305.1,Male,Denmark,22,7,2061,3,Thursday,18,Fall,Clothing,82.6
+delivered,962.34,PayPal,3791.3,Male,Portugal,21,4,2045,3,Wednesday,5,Summer,Clothing,79.38
+shipped,213.77,PayPal,1382.72,Non-binary,Brazil,8,3,1906,2,Sunday,49,Summer,Clothing,56.48
+delivered,286.02,credit card,3987.52,Male,China,9,2,1975,2,Tuesday,34,Winter,Electronics,803.14
+pending,876.77,PayPal,9274.74,Male,Colombia,28,10,2016,4,Friday,51,Spring,Clothing,539.09
+pending,759.24,PayPal,7197.38,Male,Kazakhstan,24,9,2011,3,Thursday,11,Winter,Electronics,997.82
+delivered,577.97,PayPal,4348.98,Female,China,27,6,2055,1,Friday,36,Winter,Clothing,372.07
+pending,438.33,PayPal,6342.25,Male,Slovenia,8,9,1963,1,Wednesday,31,Winter,Electronics,4.08
+shipped,123.87,credit card,1894.96,Female,Poland,22,12,1958,3,Friday,38,Spring,Electronics,556.15
+delivered,471.4,credit card,3499.0,Female,Indonesia,12,11,2036,4,Saturday,38,Spring,Home Goods,857.0
+delivered,894.52,cash on delivery,9686.52,Male,Peru,13,1,2053,2,Sunday,37,Spring,Home Goods,991.71
+pending,603.26,PayPal,5049.29,Female,Portugal,4,3,1949,2,Monday,35,Summer,Clothing,390.23
+pending,557.83,credit card,164.74,Male,Peru,15,10,2012,1,Wednesday,22,Summer,Clothing,121.64
+pending,637.24,credit card,6413.25,Male,Russia,21,6,1996,3,Monday,32,Fall,Electronics,953.36
+pending,939.12,cash on delivery,9782.07,Male,Japan,28,7,1905,1,Wednesday,30,Spring,Clothing,732.53
+shipped,539.43,PayPal,5391.9,Male,Malaysia,2,8,1959,2,Saturday,40,Winter,Clothing,217.9
+pending,828.94,cash on delivery,1704.1,Agender,Bangladesh,12,9,2090,3,Friday,19,Fall,Clothing,560.95
+delivered,495.39,PayPal,5012.39,Female,Zimbabwe,7,9,2003,1,Tuesday,39,Winter,Electronics,265.27
+pending,308.46,credit card,3770.37,Male,Philippines,16,5,1917,1,Tuesday,26,Spring,Clothing,489.46
+shipped,959.38,PayPal,8402.69,Female,China,9,1,1955,1,Saturday,21,Winter,Electronics,810.69
+processing,327.15,cash on delivery,9959.45,Female,Indonesia,10,5,2095,3,Tuesday,21,Fall,Home Goods,684.43
+shipped,675.5,cash on delivery,9791.38,Male,Greece,16,8,1938,2,Wednesday,4,Spring,Electronics,64.62
+processing,472.33,credit card,1423.21,Female,Indonesia,24,2,2099,1,Saturday,24,Winter,Electronics,326.81
+shipped,674.57,credit card,200.13,Male,Peru,1,2,2070,1,Monday,14,Spring,Clothing,311.76
+pending,492.38,credit card,1147.25,Female,Japan,15,1,2022,4,Monday,7,Summer,Clothing,220.56
+delivered,533.55,PayPal,2921.84,Female,Mexico,21,10,2046,3,Wednesday,40,Winter,Home Goods,74.61
+delivered,996.23,cash on delivery,5269.07,Male,Indonesia,12,8,1993,2,Monday,23,Winter,Home Goods,290.81
+processing,266.18,credit card,8592.27,Non-binary,Philippines,16,9,1983,1,Tuesday,27,Summer,Electronics,209.87
+shipped,728.92,cash on delivery,5948.55,Female,Indonesia,6,5,1957,3,Monday,22,Fall,Home Goods,524.39
+delivered,552.04,cash on delivery,7680.88,Male,Denmark,20,3,1913,1,Monday,49,Summer,Clothing,999.01
+processing,313.02,cash on delivery,3679.29,Female,China,16,1,2080,3,Thursday,39,Spring,Clothing,917.46
+delivered,264.16,cash on delivery,895.81,Female,Zimbabwe,30,9,1924,4,Wednesday,22,Spring,Clothing,906.99
+delivered,532.45,cash on delivery,7923.93,Male,Tanzania,4,8,1925,4,Monday,16,Fall,Clothing,617.23
+processing,553.45,credit card,747.03,Female,Norway,19,11,2073,2,Sunday,25,Winter,Home Goods,358.02
+delivered,807.82,credit card,1114.8,Female,China,6,1,2013,1,Saturday,48,Spring,Clothing,988.73
+delivered,818.09,cash on delivery,1140.64,Female,China,5,11,2030,3,Tuesday,5,Fall,Electronics,377.63
+shipped,302.17,credit card,9818.05,Female,South Africa,22,9,2070,1,Friday,26,Spring,Electronics,307.92
+pending,488.79,PayPal,3812.08,Female,Croatia,5,12,1947,3,Tuesday,40,Summer,Home Goods,675.2
+shipped,875.76,cash on delivery,9080.69,Female,Morocco,8,10,1931,1,Sunday,3,Summer,Electronics,405.97
+pending,336.69,cash on delivery,9959.64,Female,Ukraine,8,6,2031,3,Wednesday,46,Summer,Clothing,547.57
+delivered,433.87,credit card,7318.67,Male,Mexico,15,1,2042,4,Friday,25,Spring,Home Goods,314.68
+shipped,590.36,PayPal,8445.51,Male,Portugal,17,4,2058,4,Sunday,38,Winter,Clothing,206.4
+delivered,202.48,cash on delivery,588.05,Female,North Korea,1,1,2020,1,Saturday,15,Fall,Clothing,998.55
+shipped,881.99,PayPal,4776.41,Male,Portugal,13,5,1957,2,Wednesday,3,Winter,Clothing,43.13
+pending,519.5,PayPal,5881.89,Female,Philippines,18,1,2093,2,Saturday,35,Winter,Clothing,410.47
+pending,395.08,cash on delivery,4926.54,Polygender,Myanmar,20,4,1965,1,Monday,8,Fall,Electronics,925.42
+pending,683.77,cash on delivery,7719.16,Female,Philippines,11,12,1992,4,Saturday,25,Fall,Home Goods,870.76
+delivered,360.56,PayPal,1929.7,Male,Japan,1,9,2078,2,Thursday,3,Spring,Electronics,480.04
+processing,258.37,credit card,8118.73,Female,China,1,4,1904,2,Thursday,7,Winter,Home Goods,901.88
+shipped,402.86,credit card,7711.82,Male,Thailand,1,1,2095,2,Saturday,3,Spring,Electronics,58.62
+delivered,757.66,credit card,9086.97,Male,Portugal,24,10,1952,3,Wednesday,12,Summer,Electronics,612.91
+processing,36.17,cash on delivery,1940.16,Male,China,2,3,2047,2,Wednesday,42,Winter,Home Goods,217.21
+shipped,144.31,credit card,4188.78,Male,Poland,14,9,1945,4,Wednesday,7,Fall,Home Goods,92.49
+pending,597.45,credit card,3400.09,Bigender,South Korea,5,8,2067,4,Thursday,47,Fall,Clothing,190.41
+processing,976.59,PayPal,4724.61,Male,China,13,11,1956,1,Sunday,11,Summer,Electronics,560.49
+delivered,418.64,cash on delivery,4462.87,Male,Indonesia,7,10,2047,3,Sunday,12,Fall,Home Goods,202.48
+delivered,450.68,cash on delivery,4647.18,Female,Iran,6,12,2086,4,Thursday,41,Summer,Home Goods,93.85
+pending,190.56,credit card,4827.18,Genderfluid,France,28,12,2042,2,Monday,39,Summer,Clothing,294.46
+processing,413.76,PayPal,5058.77,Female,Russia,25,3,2041,2,Tuesday,31,Fall,Electronics,740.37
+shipped,170.04,PayPal,7083.84,Male,China,8,12,1965,1,Friday,36,Summer,Clothing,911.15
+pending,195.53,PayPal,4984.47,Female,Colombia,31,11,2018,1,Monday,24,Summer,Home Goods,209.69
+shipped,819.38,cash on delivery,60.12,Male,Ukraine,15,10,2082,1,Friday,7,Fall,Clothing,976.26
+delivered,874.49,PayPal,5978.89,Female,Bolivia,12,12,2041,1,Wednesday,15,Fall,Home Goods,334.82
+pending,450.49,credit card,9032.96,Male,Russia,3,4,1913,1,Saturday,42,Winter,Electronics,2.63
+delivered,424.07,cash on delivery,959.59,Male,Ukraine,4,2,2002,3,Tuesday,13,Spring,Home Goods,393.76
+delivered,587.48,PayPal,4800.31,Genderqueer,Brazil,19,7,1993,1,Saturday,33,Fall,Home Goods,771.83
+processing,819.21,cash on delivery,4485.99,Female,China,20,12,1981,1,Monday,40,Summer,Home Goods,844.63
+shipped,186.73,cash on delivery,1301.57,Female,Senegal,28,3,1903,2,Sunday,44,Spring,Home Goods,543.15
+pending,324.32,cash on delivery,4287.82,Female,Indonesia,18,10,2011,4,Friday,37,Winter,Home Goods,475.45
+pending,397.39,credit card,8877.23,Genderqueer,Indonesia,27,4,2062,2,Sunday,13,Fall,Electronics,593.14
+processing,208.41,credit card,9062.05,Male,China,4,10,1941,4,Saturday,9,Winter,Clothing,104.72
+pending,368.42,cash on delivery,5762.53,Female,Canada,30,2,2036,2,Saturday,51,Winter,Home Goods,312.3
+delivered,940.89,PayPal,2686.23,Male,Peru,4,11,2052,4,Sunday,3,Summer,Electronics,902.67
+shipped,497.2,cash on delivery,3512.22,Agender,Colombia,31,7,1929,2,Wednesday,51,Summer,Clothing,757.7
+pending,53.76,credit card,5999.85,Male,Albania,17,6,2058,2,Monday,14,Fall,Clothing,930.24
+processing,330.25,cash on delivery,9091.21,Female,China,4,12,2050,4,Tuesday,32,Fall,Electronics,739.45
+processing,571.87,PayPal,6573.35,Male,Indonesia,19,8,2052,1,Wednesday,16,Summer,Clothing,657.44
+delivered,937.11,credit card,2233.17,Polygender,Costa Rica,2,5,1993,1,Saturday,22,Winter,Home Goods,365.14
+delivered,985.68,PayPal,5527.62,Male,Sweden,14,7,2000,3,Friday,1,Fall,Home Goods,340.36
+pending,920.58,cash on delivery,7627.43,Male,Argentina,3,3,2089,3,Wednesday,38,Fall,Clothing,377.61
+pending,961.89,PayPal,8058.59,Male,Mexico,4,8,2096,3,Monday,43,Fall,Clothing,3.98
+pending,452.71,cash on delivery,2345.71,Female,Portugal,5,10,1917,4,Sunday,28,Summer,Clothing,582.08
+pending,252.34,credit card,723.16,Male,Russia,30,10,1992,1,Wednesday,23,Winter,Electronics,829.05
+shipped,119.96,credit card,7592.37,Female,Ivory Coast,14,11,1931,2,Monday,23,Spring,Home Goods,614.22
+shipped,971.17,cash on delivery,8335.65,Female,Thailand,25,4,2100,1,Thursday,49,Summer,Electronics,396.76
+processing,868.7,credit card,2481.9,Female,Bulgaria,9,10,2006,1,Wednesday,25,Fall,Electronics,687.8
+processing,25.04,credit card,7966.85,Male,Burkina Faso,2,4,1983,1,Friday,22,Winter,Clothing,340.06
+processing,518.33,PayPal,0.84,Female,Kazakhstan,14,3,2027,3,Monday,31,Fall,Electronics,726.08
+shipped,382.98,PayPal,5464.11,Male,Poland,7,2,2066,2,Wednesday,33,Spring,Electronics,573.39
+pending,589.48,PayPal,1830.91,Male,Philippines,18,9,2065,3,Monday,9,Fall,Electronics,33.72
+processing,27.33,cash on delivery,2557.32,Male,Saudi Arabia,30,7,2018,4,Monday,3,Winter,Home Goods,430.16
+shipped,866.13,credit card,9342.83,Female,Chile,30,1,2048,3,Sunday,19,Summer,Clothing,250.6
+shipped,274.62,credit card,4765.64,Female,Pakistan,25,5,2012,3,Tuesday,52,Summer,Clothing,681.48
+pending,466.89,credit card,6519.31,Male,Honduras,9,1,1957,3,Friday,4,Summer,Clothing,188.98
+shipped,268.22,credit card,7850.63,Male,Slovenia,29,2,2031,2,Tuesday,11,Spring,Clothing,222.35
+pending,50.59,credit card,5213.08,Female,Ukraine,13,6,1919,1,Sunday,46,Winter,Electronics,534.57
+processing,919.13,cash on delivery,6428.47,Female,France,6,11,2085,1,Saturday,18,Fall,Electronics,15.11
+delivered,482.75,cash on delivery,1794.52,Female,Philippines,20,2,1927,1,Thursday,38,Fall,Home Goods,391.36
+shipped,125.28,cash on delivery,70.49,Female,Canada,25,6,1982,1,Monday,42,Summer,Clothing,941.85
+shipped,313.26,credit card,3270.76,Female,Guatemala,11,11,1999,4,Friday,17,Fall,Home Goods,918.8
+shipped,917.65,cash on delivery,3608.03,Male,Greece,24,12,1963,2,Friday,44,Spring,Clothing,2.74
+shipped,986.04,credit card,9451.01,Female,Philippines,7,2,1941,1,Sunday,31,Spring,Electronics,289.02
+pending,257.19,PayPal,3471.66,Female,Sweden,17,6,1997,4,Monday,17,Winter,Electronics,5.86
+processing,628.72,credit card,6940.22,Male,Republic of the Congo,21,10,2085,1,Monday,1,Fall,Home Goods,192.33
+processing,26.94,credit card,6150.12,Female,China,2,4,2066,3,Wednesday,16,Spring,Home Goods,42.28
+processing,315.0,PayPal,8875.76,Male,France,30,10,2091,1,Monday,21,Fall,Clothing,503.34
+shipped,126.23,cash on delivery,7972.01,Female,Ukraine,8,12,1902,1,Monday,27,Spring,Electronics,359.53
+shipped,782.71,cash on delivery,4679.05,Male,Greece,18,9,2069,4,Tuesday,6,Winter,Clothing,522.36
+processing,551.55,PayPal,7987.24,Male,Indonesia,1,4,2086,3,Thursday,1,Spring,Clothing,27.48
+pending,73.53,credit card,3642.95,Female,Vietnam,23,1,2086,4,Thursday,6,Summer,Clothing,177.86
+delivered,494.6,cash on delivery,7114.49,Male,Norway,8,8,2019,3,Wednesday,2,Fall,Home Goods,124.93
+pending,223.85,credit card,5127.51,Male,Czech Republic,24,3,1929,1,Saturday,12,Fall,Electronics,133.48
+delivered,580.96,PayPal,7444.44,Female,Uganda,11,3,1932,2,Sunday,47,Summer,Home Goods,729.54
+pending,163.31,PayPal,3229.47,Female,Ukraine,29,1,2095,1,Saturday,25,Spring,Home Goods,428.71
+shipped,971.85,credit card,2885.49,Bigender,Portugal,6,2,1947,2,Sunday,37,Fall,Electronics,729.36
+processing,15.15,PayPal,9166.11,Male,Ivory Coast,16,6,1985,3,Wednesday,1,Summer,Electronics,679.75
+pending,89.33,credit card,3745.1,Female,Iran,23,5,1985,1,Tuesday,7,Winter,Clothing,279.18
+pending,292.61,PayPal,2613.21,Male,Russia,29,10,1931,3,Friday,46,Spring,Home Goods,246.92
+processing,113.59,PayPal,6838.37,Male,Chad,1,6,2063,1,Monday,21,Winter,Electronics,926.96
+processing,155.76,PayPal,7924.46,Male,Chad,5,8,2003,2,Tuesday,23,Summer,Electronics,365.19
+pending,721.39,PayPal,1931.12,Genderfluid,Tajikistan,11,12,1913,4,Wednesday,6,Fall,Clothing,682.74
+delivered,386.57,cash on delivery,9505.69,Female,Ukraine,2,2,1977,4,Tuesday,2,Winter,Clothing,325.12
+shipped,917.19,cash on delivery,753.19,Male,Indonesia,20,10,2082,3,Wednesday,21,Summer,Clothing,849.97
+pending,848.23,credit card,3407.49,Female,Sweden,17,11,2029,4,Sunday,3,Winter,Home Goods,470.78
+processing,69.12,PayPal,5829.69,Bigender,Greece,12,9,1951,3,Monday,34,Fall,Clothing,261.59
+delivered,911.96,PayPal,4347.96,Male,Portugal,20,7,2054,3,Friday,16,Fall,Clothing,635.53
+shipped,915.68,PayPal,4553.25,Genderfluid,Ireland,28,7,2049,4,Monday,19,Summer,Clothing,205.68
+pending,212.98,PayPal,973.35,Female,Kazakhstan,5,8,1970,3,Thursday,48,Spring,Home Goods,417.11
+shipped,587.12,cash on delivery,1746.72,Male,Sweden,22,2,2067,2,Friday,38,Winter,Home Goods,272.24
+shipped,264.33,credit card,6691.99,Genderfluid,Peru,17,11,2045,2,Friday,45,Winter,Home Goods,224.36
+pending,291.85,credit card,3880.0,Female,Kenya,20,6,2057,4,Tuesday,32,Spring,Home Goods,278.07
+delivered,880.53,PayPal,3179.67,Male,Ukraine,9,9,1924,3,Thursday,19,Spring,Electronics,156.7
+shipped,489.8,cash on delivery,7462.19,Male,Indonesia,13,10,1992,2,Tuesday,11,Winter,Electronics,918.8
+shipped,423.32,PayPal,5364.2,Male,Sweden,15,8,1978,4,Sunday,43,Winter,Home Goods,303.77
+processing,823.65,cash on delivery,7959.18,Female,Chile,28,11,1934,1,Tuesday,26,Fall,Clothing,310.61
+shipped,348.5,PayPal,5168.27,Male,Indonesia,9,4,1921,1,Friday,6,Summer,Home Goods,76.11
+shipped,719.24,PayPal,4174.83,Female,Peru,4,7,1947,4,Wednesday,23,Spring,Home Goods,716.16
+delivered,291.54,cash on delivery,9811.44,Male,Russia,27,10,2047,2,Tuesday,17,Winter,Home Goods,177.84
+shipped,613.29,PayPal,5818.74,Male,Indonesia,17,4,1960,3,Thursday,20,Summer,Home Goods,755.15
+shipped,345.03,PayPal,5433.52,Male,Poland,22,1,1944,1,Tuesday,30,Summer,Home Goods,944.91
+processing,637.53,PayPal,3625.73,Male,Croatia,10,12,1952,4,Thursday,30,Summer,Home Goods,434.74
+delivered,462.01,credit card,8654.59,Female,Botswana,4,5,2060,4,Thursday,19,Summer,Electronics,693.58
+processing,738.1,credit card,3105.24,Female,China,30,12,2097,1,Sunday,52,Spring,Home Goods,255.75
+pending,966.75,PayPal,3729.8,Female,Morocco,23,12,2017,4,Sunday,6,Summer,Home Goods,65.33
+delivered,587.78,credit card,7541.38,Male,China,18,11,2092,1,Friday,12,Spring,Clothing,486.59
+delivered,973.08,PayPal,8455.4,Genderqueer,China,16,3,1945,4,Tuesday,41,Summer,Electronics,70.05
+delivered,661.3,cash on delivery,266.86,Male,Myanmar,20,10,2041,3,Tuesday,39,Summer,Clothing,893.72
+delivered,720.71,PayPal,4497.92,Male,Sweden,22,5,1996,2,Friday,47,Summer,Electronics,410.45
+delivered,438.43,PayPal,6858.57,Female,Netherlands,19,10,2054,2,Monday,7,Spring,Home Goods,103.62
+pending,581.78,PayPal,7223.12,Male,Egypt,19,6,1966,1,Tuesday,40,Fall,Home Goods,621.34
+shipped,517.08,cash on delivery,1828.45,Female,United States,4,8,1934,2,Friday,21,Summer,Clothing,774.58
+pending,748.57,PayPal,5804.99,Female,Colombia,27,11,2035,1,Tuesday,50,Spring,Home Goods,595.18
+processing,571.25,cash on delivery,9445.46,Female,Russia,22,11,1937,4,Thursday,30,Summer,Clothing,39.01
+processing,644.8,credit card,7621.65,Male,Russia,22,2,2097,4,Wednesday,41,Winter,Clothing,5.42
+delivered,950.54,cash on delivery,5251.92,Male,Bosnia and Herzegovina,2,4,2088,4,Thursday,34,Spring,Home Goods,190.28
+processing,144.8,cash on delivery,6887.33,Male,Thailand,26,6,2030,1,Thursday,17,Spring,Electronics,643.29
+shipped,104.02,PayPal,5168.2,Genderfluid,Marshall Islands,27,5,1937,3,Wednesday,13,Winter,Clothing,804.74
+pending,424.32,PayPal,4598.68,Male,Russia,10,7,2060,1,Friday,17,Fall,Home Goods,539.91
+delivered,599.72,credit card,6596.06,Male,Iran,1,3,2010,1,Saturday,34,Winter,Clothing,822.68
+processing,107.94,credit card,2823.89,Male,El Salvador,23,5,2014,1,Thursday,50,Fall,Home Goods,107.5
+pending,206.71,PayPal,8923.69,Male,China,16,5,2033,3,Wednesday,1,Spring,Home Goods,870.37
+shipped,92.95,cash on delivery,6590.75,Female,Brazil,30,6,2009,4,Sunday,15,Fall,Electronics,478.73
+delivered,373.16,credit card,2283.02,Male,China,16,7,2030,2,Thursday,19,Winter,Electronics,496.53
+pending,852.67,cash on delivery,6649.44,Male,Japan,11,7,2009,1,Monday,29,Winter,Home Goods,223.13
+shipped,756.85,cash on delivery,6646.01,Female,China,14,5,2031,3,Wednesday,52,Winter,Electronics,747.54
+shipped,710.26,PayPal,2498.07,Non-binary,Mongolia,6,6,1926,4,Saturday,9,Winter,Home Goods,76.52
+shipped,387.12,credit card,1814.66,Male,Hungary,27,5,2015,2,Monday,48,Fall,Home Goods,454.74
+processing,159.44,credit card,9586.84,Genderqueer,Argentina,9,5,1960,4,Tuesday,12,Summer,Electronics,417.16
+shipped,952.82,PayPal,1257.74,Female,China,31,11,1911,4,Monday,27,Summer,Clothing,372.65
+shipped,240.92,cash on delivery,8503.02,Female,Sweden,30,1,1986,2,Monday,29,Summer,Home Goods,394.67
+processing,391.14,PayPal,2582.04,Female,Sweden,13,2,2015,4,Thursday,51,Fall,Electronics,336.59
+shipped,431.55,PayPal,4832.16,Female,Argentina,14,3,1982,4,Sunday,38,Summer,Home Goods,687.23
+shipped,154.34,PayPal,8336.7,Male,Indonesia,8,3,1901,1,Friday,33,Summer,Home Goods,96.62
+pending,512.89,PayPal,9223.0,Male,Poland,7,9,1983,4,Monday,16,Fall,Electronics,144.15
+pending,71.46,cash on delivery,8669.76,Female,Pakistan,31,1,1978,1,Wednesday,43,Winter,Home Goods,854.12
+shipped,463.23,cash on delivery,5774.64,Male,Russia,18,7,2095,3,Saturday,22,Summer,Electronics,903.48
+shipped,458.53,PayPal,1821.01,Female,Philippines,19,11,1949,3,Tuesday,42,Summer,Home Goods,88.72
+processing,876.26,credit card,4660.77,Male,China,23,6,2031,4,Saturday,45,Winter,Home Goods,879.69
+pending,80.55,credit card,7701.54,Female,Greece,7,10,1913,2,Friday,32,Summer,Clothing,157.76
+shipped,78.98,PayPal,2637.9,Female,China,24,10,1929,4,Tuesday,37,Fall,Clothing,228.96
+shipped,72.84,credit card,8012.43,Female,South Africa,21,11,2075,4,Tuesday,31,Winter,Electronics,876.77
+pending,342.13,PayPal,7535.31,Genderfluid,China,15,2,1906,1,Wednesday,14,Spring,Home Goods,146.02
+pending,351.76,credit card,2053.34,Female,Ireland,6,7,2045,2,Thursday,45,Summer,Clothing,578.03
+delivered,891.2,PayPal,1633.0,Female,Burkina Faso,27,12,1929,1,Monday,43,Spring,Electronics,106.29
+processing,369.52,credit card,9626.27,Female,Mexico,28,2,2052,2,Thursday,47,Winter,Home Goods,479.94
+delivered,87.12,cash on delivery,5205.56,Female,Panama,11,5,1952,1,Thursday,24,Spring,Home Goods,586.16
+shipped,4.69,cash on delivery,8059.88,Genderqueer,Philippines,17,8,2035,3,Wednesday,15,Spring,Clothing,978.97
+delivered,381.18,PayPal,300.65,Male,Uganda,27,3,2079,1,Wednesday,12,Fall,Clothing,302.63
+pending,438.18,cash on delivery,458.31,Male,United States,12,5,1991,2,Sunday,5,Summer,Clothing,516.6
+pending,882.28,credit card,1367.82,Male,China,19,8,2039,3,Thursday,46,Fall,Clothing,609.67
+processing,130.39,PayPal,6500.65,Male,South Africa,6,3,2030,4,Saturday,39,Winter,Electronics,399.45
+processing,346.79,credit card,8930.28,Male,Azerbaijan,5,1,1944,3,Monday,26,Spring,Home Goods,90.72
+delivered,10.76,credit card,833.34,Female,China,22,12,2048,1,Wednesday,8,Winter,Electronics,128.38
+shipped,372.81,PayPal,5272.13,Bigender,China,12,1,1934,3,Tuesday,3,Winter,Home Goods,220.85
+processing,51.57,PayPal,6013.99,Male,China,19,11,2041,2,Monday,48,Winter,Electronics,945.49
+delivered,759.81,cash on delivery,6174.69,Male,Brazil,26,7,1911,1,Tuesday,11,Spring,Electronics,584.86
+processing,774.34,credit card,1223.48,Male,Nepal,4,6,2060,2,Saturday,7,Spring,Electronics,295.01
+delivered,101.79,cash on delivery,8549.98,Bigender,Vietnam,19,11,2019,1,Friday,50,Summer,Electronics,74.53
+pending,50.72,credit card,5784.99,Female,Greece,30,2,1966,2,Tuesday,11,Summer,Clothing,197.73
+processing,498.04,cash on delivery,1878.88,Female,China,21,5,1923,3,Saturday,34,Summer,Home Goods,831.08
+shipped,962.41,cash on delivery,6813.51,Male,Finland,22,3,2004,4,Friday,39,Spring,Clothing,923.36
+shipped,875.45,credit card,5727.39,Male,Indonesia,29,3,2080,3,Monday,38,Summer,Electronics,460.76
+delivered,596.1,cash on delivery,6753.58,Female,Indonesia,20,1,2026,1,Sunday,47,Spring,Clothing,703.25
+processing,166.92,PayPal,9730.18,Male,Tanzania,29,8,2051,4,Wednesday,28,Spring,Electronics,562.7
+processing,578.51,cash on delivery,5425.07,Bigender,Russia,16,11,2086,1,Saturday,26,Summer,Clothing,996.83
+pending,39.86,cash on delivery,6615.84,Female,China,27,11,1913,1,Monday,4,Summer,Clothing,842.77
+processing,283.27,credit card,8664.14,Female,Indonesia,26,4,2069,2,Friday,17,Winter,Electronics,921.66
+processing,929.8,PayPal,7834.19,Agender,Russia,5,4,1947,2,Sunday,48,Spring,Clothing,922.7
+delivered,672.66,cash on delivery,2136.08,Male,Sweden,23,9,1971,4,Saturday,7,Winter,Clothing,617.31
+pending,96.47,PayPal,5297.12,Male,Brazil,28,7,2017,1,Sunday,25,Winter,Clothing,207.98
+processing,397.88,credit card,937.47,Male,Brazil,16,6,2078,1,Friday,36,Fall,Clothing,204.99
+delivered,17.91,cash on delivery,738.1,Genderqueer,Indonesia,10,5,2037,4,Monday,25,Spring,Home Goods,574.4
+pending,655.85,credit card,5659.04,Male,Canada,31,12,1929,2,Wednesday,26,Fall,Home Goods,598.88
+processing,253.06,PayPal,6137.26,Female,China,24,7,1919,2,Tuesday,40,Winter,Home Goods,414.44
+pending,0.41,credit card,6436.21,Male,Indonesia,22,12,1909,1,Monday,41,Summer,Electronics,721.07
+delivered,773.13,cash on delivery,9666.28,Male,Ireland,2,5,1945,4,Wednesday,7,Spring,Clothing,642.55
+shipped,359.06,PayPal,7978.75,Non-binary,China,6,5,2095,1,Thursday,24,Fall,Home Goods,420.75
+pending,750.69,PayPal,1247.63,Male,Jordan,8,9,1959,2,Wednesday,42,Winter,Electronics,862.35
+processing,573.75,cash on delivery,2219.43,Male,Yemen,3,10,2077,1,Tuesday,4,Spring,Clothing,994.23
+processing,155.46,PayPal,1467.4,Male,Indonesia,29,4,2073,1,Thursday,19,Fall,Clothing,268.75
+delivered,944.04,credit card,384.64,Female,France,22,4,2023,4,Friday,34,Winter,Home Goods,519.15
+pending,600.33,PayPal,897.0,Male,Sweden,13,11,1941,1,Wednesday,52,Spring,Home Goods,390.22
+processing,106.62,PayPal,888.8,Male,Philippines,12,8,2016,1,Saturday,52,Spring,Electronics,469.16
+shipped,213.71,credit card,19.16,Female,Brazil,10,11,2021,2,Tuesday,29,Winter,Clothing,103.34
+shipped,979.14,cash on delivery,7305.1,Male,Bulgaria,3,5,1982,2,Monday,6,Fall,Home Goods,889.81
+delivered,314.14,cash on delivery,8850.86,Male,Thailand,23,4,2070,1,Friday,4,Spring,Home Goods,405.17
+pending,915.39,cash on delivery,7942.98,Male,China,10,8,1987,1,Thursday,28,Spring,Electronics,872.07
+delivered,559.61,credit card,4977.58,Male,Madagascar,12,7,2027,3,Wednesday,38,Winter,Clothing,490.47
+shipped,192.49,PayPal,2287.39,Polygender,China,3,5,1945,4,Wednesday,7,Spring,Home Goods,342.68
+shipped,332.26,cash on delivery,9493.49,Male,Indonesia,29,6,1924,4,Sunday,38,Summer,Electronics,964.75
+shipped,328.59,cash on delivery,4217.04,Male,China,16,10,2019,4,Monday,9,Fall,Clothing,964.33
+pending,553.4,credit card,4682.3,Female,Indonesia,1,1,2079,1,Monday,2,Spring,Home Goods,309.7
+delivered,620.93,PayPal,2036.29,Male,Brazil,31,9,2070,4,Thursday,37,Fall,Home Goods,153.75
+pending,612.09,credit card,1960.74,Female,China,5,4,2033,4,Wednesday,10,Winter,Electronics,941.61
+shipped,171.16,cash on delivery,2517.4,Male,Indonesia,23,6,1967,3,Saturday,27,Spring,Electronics,347.71
+processing,262.28,credit card,3769.74,Male,France,26,1,1926,2,Saturday,10,Spring,Clothing,122.56
+processing,731.28,credit card,4357.2,Genderfluid,China,23,11,1900,4,Tuesday,49,Summer,Home Goods,47.6
+delivered,502.34,credit card,5617.13,Male,China,31,6,1912,2,Monday,13,Winter,Clothing,241.94
+pending,100.41,credit card,385.87,Male,Russia,14,7,1996,3,Monday,34,Spring,Home Goods,563.31
+processing,922.68,cash on delivery,259.17,Male,Bosnia and Herzegovina,11,1,2021,4,Tuesday,26,Spring,Clothing,122.19
+shipped,775.67,credit card,7159.94,Female,Indonesia,14,8,2078,2,Tuesday,14,Winter,Home Goods,62.17
+shipped,206.7,cash on delivery,6480.3,Male,China,29,7,2098,4,Saturday,49,Summer,Home Goods,834.99
+shipped,841.03,cash on delivery,8818.9,Male,Jamaica,8,4,1909,3,Saturday,36,Summer,Home Goods,259.43
+pending,654.45,PayPal,8461.78,Male,Indonesia,19,9,1970,2,Wednesday,47,Summer,Electronics,443.87
+processing,430.71,PayPal,1068.56,Female,Indonesia,9,4,1916,3,Monday,41,Winter,Electronics,780.25
+delivered,231.31,cash on delivery,8235.39,Male,Palestinian Territory,29,5,2069,4,Thursday,49,Fall,Clothing,259.35
+pending,824.17,credit card,8954.19,Female,Canada,27,6,1918,2,Tuesday,51,Summer,Electronics,85.0
+processing,59.79,credit card,8184.58,Female,Portugal,12,1,2059,2,Tuesday,50,Spring,Clothing,242.37
+pending,296.23,credit card,9444.72,Female,China,28,7,1957,2,Thursday,43,Summer,Clothing,923.16
+delivered,955.96,credit card,4394.53,Female,China,1,7,2049,4,Sunday,23,Spring,Clothing,489.05
+pending,686.62,cash on delivery,2828.25,Female,China,8,8,1951,1,Tuesday,15,Fall,Home Goods,825.76
+delivered,152.17,credit card,4550.73,Female,Armenia,24,2,2040,4,Wednesday,50,Fall,Electronics,196.78
+processing,556.43,PayPal,9942.33,Male,Russia,21,2,2000,1,Tuesday,39,Spring,Clothing,59.89
+shipped,583.85,credit card,375.72,Female,Portugal,3,8,1923,2,Thursday,52,Fall,Clothing,765.23
+shipped,61.2,cash on delivery,9905.7,Female,Japan,9,11,2054,1,Wednesday,32,Winter,Home Goods,322.66
+delivered,342.37,cash on delivery,8913.76,Bigender,Slovenia,8,8,2027,4,Sunday,45,Winter,Electronics,836.66
+pending,867.23,credit card,9200.93,Male,Madagascar,20,4,1928,2,Tuesday,4,Winter,Clothing,695.1
+delivered,525.28,PayPal,7676.14,Female,China,6,5,2097,1,Wednesday,13,Winter,Electronics,118.02
+delivered,355.22,PayPal,5801.05,Female,Russia,13,5,2085,4,Friday,42,Winter,Home Goods,85.68
+shipped,888.39,credit card,4215.26,Female,Peru,4,4,1944,4,Saturday,2,Summer,Clothing,850.66
+shipped,534.41,cash on delivery,6155.88,Male,Thailand,31,10,2096,1,Saturday,2,Winter,Home Goods,481.98
+shipped,653.59,cash on delivery,6406.1,Male,Portugal,17,10,2012,4,Sunday,45,Fall,Home Goods,322.46
+shipped,953.38,PayPal,9759.41,Female,Russia,16,5,1997,1,Tuesday,19,Summer,Electronics,539.45
+shipped,43.14,credit card,2945.09,Female,Russia,30,1,1965,4,Sunday,16,Winter,Electronics,50.68
+delivered,947.86,credit card,4858.86,Male,Italy,10,6,1943,4,Monday,49,Spring,Clothing,799.56
+shipped,816.69,cash on delivery,2010.07,Male,Sweden,10,11,2026,2,Sunday,41,Fall,Clothing,939.2
+delivered,353.67,cash on delivery,8993.87,Female,China,13,6,2052,4,Sunday,34,Winter,Electronics,321.03
+delivered,762.41,credit card,7919.72,Male,Russia,13,11,2021,1,Sunday,23,Fall,Home Goods,563.08
+shipped,881.25,cash on delivery,2714.06,Female,Nigeria,3,8,2074,3,Wednesday,25,Winter,Clothing,90.41
+pending,379.12,cash on delivery,1634.54,Male,Russia,13,11,1950,1,Sunday,27,Spring,Electronics,55.0
+delivered,879.82,PayPal,8555.83,Female,Honduras,17,12,1976,4,Monday,13,Winter,Electronics,891.42
+pending,982.68,PayPal,6066.1,Male,Armenia,29,2,1996,2,Sunday,35,Summer,Clothing,579.09
+delivered,551.08,credit card,3441.22,Female,Cyprus,9,6,2019,4,Wednesday,52,Winter,Clothing,624.26
+pending,467.3,credit card,1946.37,Female,Sweden,7,7,2022,1,Friday,17,Summer,Clothing,448.93
+processing,828.05,PayPal,3057.32,Male,China,28,12,2059,3,Friday,50,Summer,Home Goods,109.7
+pending,798.59,cash on delivery,9699.11,Male,China,28,2,1996,3,Tuesday,28,Winter,Electronics,564.93
+delivered,913.01,cash on delivery,3845.16,Male,Cuba,16,4,1930,2,Wednesday,11,Fall,Home Goods,329.1
+shipped,647.09,credit card,9241.02,Female,Brazil,5,9,2003,4,Tuesday,12,Fall,Electronics,748.11
+processing,937.37,PayPal,2462.14,Agender,Thailand,19,3,1918,4,Thursday,4,Winter,Home Goods,111.36
+processing,787.68,cash on delivery,2982.52,Female,Trinidad and Tobago,1,3,1965,2,Monday,26,Spring,Electronics,681.48
+shipped,734.44,PayPal,3262.75,Male,Russia,11,7,1955,4,Thursday,2,Spring,Electronics,654.8
+processing,803.05,cash on delivery,8366.59,Agender,Indonesia,29,4,2012,1,Monday,13,Fall,Clothing,472.58
+pending,303.84,cash on delivery,9657.65,Bigender,Russia,1,2,2091,3,Monday,24,Summer,Clothing,737.66
+shipped,621.6,PayPal,7867.96,Male,China,6,4,2063,3,Sunday,49,Spring,Clothing,413.38
+delivered,726.96,cash on delivery,577.21,Female,United States,30,12,2094,3,Wednesday,26,Spring,Clothing,192.81
+shipped,209.82,PayPal,3891.52,Female,Sweden,23,9,1993,3,Thursday,19,Spring,Clothing,273.42
+processing,798.62,PayPal,1899.14,Male,China,27,3,2050,2,Tuesday,24,Fall,Home Goods,477.17
+shipped,697.29,credit card,7259.3,Female,Netherlands,22,11,2097,2,Saturday,21,Spring,Electronics,88.85
+pending,432.26,PayPal,4007.31,Male,Greece,20,4,2018,2,Tuesday,24,Summer,Electronics,182.22
+delivered,86.01,cash on delivery,8585.96,Female,Indonesia,23,11,1998,3,Sunday,15,Summer,Home Goods,948.61
+processing,119.45,PayPal,9565.73,Male,Cyprus,28,4,1940,4,Wednesday,12,Fall,Clothing,977.58
+delivered,320.89,cash on delivery,2753.72,Female,Ukraine,12,4,1962,3,Friday,20,Summer,Home Goods,181.86
+processing,601.57,credit card,6800.6,Male,Canada,16,1,1931,1,Tuesday,14,Spring,Electronics,458.86
+delivered,132.49,cash on delivery,4169.96,Female,Philippines,12,12,2018,2,Tuesday,22,Summer,Home Goods,79.83
+shipped,972.32,cash on delivery,2794.06,Female,Philippines,25,6,2013,4,Monday,20,Summer,Clothing,872.47
+processing,635.8,credit card,4713.57,Female,Sri Lanka,25,8,2009,2,Saturday,21,Summer,Home Goods,585.97
+delivered,495.45,cash on delivery,3217.83,Female,Philippines,24,9,1929,2,Friday,49,Fall,Clothing,923.05
+pending,738.86,cash on delivery,2792.23,Female,Indonesia,10,5,2032,3,Thursday,33,Summer,Electronics,635.58
+shipped,366.03,PayPal,2598.96,Male,Micronesia,18,8,2080,4,Wednesday,46,Spring,Clothing,433.65
+pending,483.51,PayPal,8363.68,Genderfluid,China,30,7,1947,2,Monday,18,Summer,Electronics,909.68
+delivered,494.29,credit card,6299.13,Male,Indonesia,27,12,2047,1,Saturday,20,Spring,Electronics,359.12
+delivered,571.03,cash on delivery,2863.74,Male,Belarus,23,7,2043,1,Friday,17,Spring,Clothing,23.02
+pending,282.29,PayPal,8112.83,Male,Brazil,25,2,1931,4,Saturday,46,Summer,Home Goods,100.08
+delivered,554.71,PayPal,4614.54,Female,Philippines,22,6,2073,2,Thursday,48,Summer,Electronics,716.79
+pending,373.15,PayPal,1133.83,Bigender,Palestinian Territory,19,6,2078,3,Saturday,8,Spring,Electronics,964.18
+processing,37.75,credit card,3084.93,Genderqueer,Japan,13,6,2054,3,Sunday,8,Spring,Clothing,647.44
+pending,496.97,cash on delivery,9368.89,Female,China,10,12,2093,1,Sunday,23,Summer,Clothing,6.31
+shipped,48.57,credit card,5305.28,Female,United States,10,12,2094,3,Wednesday,12,Summer,Home Goods,172.14
+shipped,314.03,PayPal,5812.44,Female,Czech Republic,4,9,1954,2,Friday,21,Spring,Electronics,161.37
+shipped,565.26,credit card,3404.69,Male,Kuwait,27,12,2069,2,Wednesday,25,Summer,Home Goods,90.6
+delivered,465.1,PayPal,7748.02,Female,Lithuania,5,12,1979,2,Saturday,49,Fall,Electronics,795.85
+shipped,395.36,cash on delivery,7006.2,Female,Philippines,20,10,1981,4,Tuesday,16,Spring,Home Goods,613.18
+shipped,470.54,cash on delivery,2213.45,Polygender,China,5,8,1935,1,Friday,9,Winter,Clothing,5.92
+processing,918.6,PayPal,6110.58,Genderfluid,Vietnam,3,11,2042,1,Friday,45,Fall,Clothing,150.96
+pending,61.11,PayPal,1982.73,Male,Thailand,29,3,1996,2,Tuesday,40,Winter,Home Goods,368.74
+pending,290.17,PayPal,6823.1,Male,Latvia,5,2,1965,3,Monday,25,Spring,Clothing,565.38
+shipped,385.79,PayPal,9592.8,Male,United States,20,2,2018,2,Sunday,18,Spring,Clothing,104.61
+processing,42.94,credit card,4809.18,Male,Indonesia,7,1,2039,4,Monday,30,Winter,Electronics,535.74
+processing,287.51,PayPal,6758.97,Female,Spain,12,7,1950,2,Monday,15,Spring,Home Goods,176.04
+shipped,981.51,cash on delivery,7855.97,Female,Argentina,4,4,1942,3,Tuesday,40,Winter,Electronics,227.91
+processing,616.22,cash on delivery,6101.49,Male,Russia,26,4,1930,1,Sunday,48,Spring,Electronics,938.65
+processing,395.33,cash on delivery,5757.25,Female,Indonesia,16,10,2064,2,Tuesday,14,Winter,Home Goods,922.07
+processing,671.43,PayPal,3485.69,Female,Poland,8,9,1900,3,Tuesday,30,Winter,Home Goods,835.0
+shipped,630.36,PayPal,9507.47,Female,Philippines,21,4,2064,1,Wednesday,27,Spring,Clothing,128.51
+shipped,358.1,PayPal,4101.59,Female,France,12,2,1915,4,Monday,44,Summer,Clothing,825.69
+delivered,106.79,cash on delivery,1344.85,Agender,Mexico,16,8,2016,4,Thursday,12,Summer,Clothing,223.37
+processing,14.27,PayPal,1092.81,Male,Colombia,14,8,2001,2,Wednesday,47,Fall,Electronics,876.41
+shipped,737.24,credit card,7638.73,Male,Morocco,25,1,1934,4,Tuesday,52,Winter,Home Goods,565.89
+delivered,676.96,PayPal,3489.4,Male,Mexico,4,8,2084,4,Tuesday,45,Fall,Clothing,91.93
+shipped,109.69,credit card,2055.74,Male,South Africa,4,5,1909,3,Friday,44,Fall,Clothing,156.73
+delivered,575.56,PayPal,9968.57,Male,Latvia,28,12,2097,2,Monday,50,Fall,Electronics,709.23
+processing,196.5,credit card,1430.75,Female,Faroe Islands,20,8,1977,2,Thursday,12,Spring,Clothing,268.0
+processing,156.65,PayPal,8839.65,Female,Israel,17,4,1991,3,Sunday,2,Winter,Clothing,899.6
+pending,932.02,PayPal,2638.0,Male,Philippines,1,7,1913,4,Tuesday,43,Fall,Clothing,413.4
+shipped,530.3,credit card,5138.51,Male,Portugal,6,1,1976,2,Saturday,49,Winter,Home Goods,333.99
+delivered,213.79,cash on delivery,804.4,Polygender,Uzbekistan,27,11,2034,2,Saturday,20,Fall,Clothing,471.61
+processing,792.14,cash on delivery,9380.0,Male,China,22,4,1966,3,Monday,1,Fall,Electronics,978.17
+processing,959.96,PayPal,2709.49,Male,Portugal,5,9,1924,1,Friday,39,Fall,Electronics,400.2
+pending,222.71,PayPal,1366.14,Female,Portugal,1,11,1964,2,Monday,47,Fall,Home Goods,627.93
+shipped,675.74,cash on delivery,9658.5,Female,Kazakhstan,16,12,2019,3,Thursday,22,Winter,Electronics,815.07
+processing,940.19,cash on delivery,1879.92,Agender,Argentina,25,1,1959,4,Monday,1,Spring,Clothing,127.54
+processing,556.63,PayPal,7164.38,Female,Indonesia,29,8,2020,1,Wednesday,6,Fall,Electronics,63.74
+processing,108.23,cash on delivery,1131.74,Female,Indonesia,21,11,1974,1,Sunday,39,Fall,Home Goods,617.6
+pending,794.06,PayPal,6662.16,Female,Philippines,14,9,2079,3,Monday,21,Spring,Clothing,475.99
+processing,181.28,PayPal,7342.9,Genderfluid,Argentina,4,12,2016,1,Friday,31,Winter,Clothing,814.45
+delivered,162.48,credit card,3442.9,Male,Cuba,11,5,1931,1,Tuesday,39,Summer,Electronics,911.95
+delivered,475.91,PayPal,3528.92,Female,Portugal,22,1,1914,4,Friday,21,Summer,Clothing,670.62
+delivered,478.03,PayPal,6613.26,Female,Panama,10,3,2013,3,Tuesday,25,Spring,Clothing,751.24
+shipped,651.07,PayPal,8580.66,Male,Indonesia,25,1,2090,2,Monday,31,Winter,Home Goods,654.32
+shipped,250.34,PayPal,5117.43,Female,Niger,23,9,2072,2,Saturday,23,Fall,Electronics,1.84
+pending,428.58,cash on delivery,3489.32,Female,Portugal,23,12,2070,3,Wednesday,13,Fall,Home Goods,956.22
+delivered,451.97,PayPal,4423.09,Agender,Cuba,10,1,1952,1,Wednesday,19,Fall,Home Goods,79.18
+processing,621.95,credit card,3798.85,Male,China,31,3,1904,3,Sunday,4,Winter,Home Goods,317.11
+pending,882.27,cash on delivery,2666.04,Female,Belarus,11,6,2023,4,Saturday,32,Summer,Electronics,806.8
+delivered,878.0,PayPal,8372.4,Female,Indonesia,1,10,1988,4,Saturday,3,Fall,Home Goods,121.04
+processing,690.25,PayPal,8533.94,Female,Indonesia,10,10,1937,4,Wednesday,31,Fall,Clothing,2.78
+processing,87.39,cash on delivery,5935.22,Male,Russia,31,6,1982,4,Tuesday,18,Summer,Electronics,768.79
+processing,127.43,cash on delivery,4834.98,Male,Indonesia,25,6,2003,2,Wednesday,25,Spring,Clothing,19.61
+pending,474.09,PayPal,13.66,Female,Tanzania,12,8,1989,4,Wednesday,50,Summer,Clothing,968.05
+shipped,533.7,credit card,604.16,Male,Indonesia,1,9,1937,4,Wednesday,44,Winter,Electronics,914.77
+delivered,471.13,credit card,7941.23,Genderqueer,Colombia,15,5,2004,4,Monday,34,Winter,Home Goods,854.88
+delivered,94.34,PayPal,3284.44,Female,United States,1,6,2048,3,Friday,12,Summer,Clothing,879.65
+pending,956.89,credit card,436.52,Male,Indonesia,13,7,1981,1,Monday,22,Summer,Clothing,274.87
+processing,970.77,PayPal,9304.93,Male,Uzbekistan,22,5,2034,4,Saturday,14,Summer,Clothing,886.64
+delivered,303.91,PayPal,1364.76,Female,Poland,15,4,1995,2,Thursday,9,Winter,Electronics,856.13
+shipped,872.65,credit card,7910.29,Male,Greece,3,6,1946,3,Thursday,49,Fall,Clothing,618.71
+shipped,963.46,PayPal,795.28,Male,Peru,13,10,2060,2,Friday,28,Winter,Home Goods,72.63
+processing,714.86,PayPal,4317.44,Female,Greece,20,8,1944,3,Saturday,51,Fall,Home Goods,898.89
+processing,927.96,credit card,5890.3,Female,Greece,2,5,2071,3,Tuesday,2,Winter,Clothing,857.36
+delivered,340.9,cash on delivery,4486.45,Male,Estonia,30,3,1977,2,Thursday,35,Winter,Clothing,469.34
+pending,973.45,cash on delivery,3069.13,Female,Guinea,5,10,2032,1,Monday,9,Spring,Electronics,608.74
+processing,826.0,credit card,1508.86,Male,Tunisia,31,3,1976,2,Monday,1,Spring,Home Goods,376.33
+shipped,926.07,cash on delivery,2805.44,Female,Kazakhstan,4,9,2045,1,Saturday,44,Summer,Clothing,885.01
+processing,672.29,PayPal,7897.49,Female,Iran,7,8,1978,2,Wednesday,25,Winter,Home Goods,544.41
+processing,588.59,PayPal,1188.91,Male,Philippines,17,11,2034,3,Sunday,45,Summer,Clothing,890.18
+shipped,280.56,PayPal,2939.29,Male,Comoros,16,8,1911,1,Thursday,5,Winter,Electronics,859.92
+shipped,348.44,credit card,5329.3,Female,Brazil,17,8,2038,3,Monday,21,Fall,Clothing,486.23
+delivered,435.87,credit card,5642.55,Female,Japan,16,12,2037,2,Tuesday,16,Winter,Home Goods,184.49
+pending,680.33,PayPal,8911.63,Male,Ethiopia,14,9,2098,4,Friday,25,Fall,Electronics,73.72
+processing,590.62,cash on delivery,7842.94,Male,Portugal,9,1,1920,1,Friday,7,Fall,Home Goods,128.22
+delivered,549.44,PayPal,8382.32,Male,Peru,20,6,2060,1,Monday,8,Fall,Clothing,728.45
+processing,21.28,PayPal,9140.87,Female,Russia,27,2,1974,2,Tuesday,35,Winter,Home Goods,512.23
+pending,547.21,credit card,5173.63,Male,Suriname,8,11,2063,1,Monday,34,Fall,Electronics,330.22
+shipped,801.53,cash on delivery,7929.34,Male,Colombia,14,6,1940,3,Tuesday,3,Summer,Clothing,169.43
+pending,153.66,cash on delivery,260.42,Male,Venezuela,18,9,1915,4,Friday,18,Summer,Clothing,123.26
+shipped,852.95,credit card,2571.32,Male,Mali,14,12,1930,2,Monday,22,Fall,Electronics,515.04
+processing,867.06,credit card,7985.7,Female,Brazil,15,7,2004,1,Wednesday,6,Summer,Electronics,560.71
+processing,654.43,cash on delivery,1016.65,Genderfluid,Indonesia,26,9,1915,4,Monday,26,Spring,Home Goods,828.08
+shipped,657.81,credit card,3665.46,Female,France,23,1,2015,4,Friday,10,Fall,Home Goods,957.0
+processing,139.08,cash on delivery,5212.31,Female,Afghanistan,29,4,1904,2,Monday,44,Fall,Home Goods,488.51
+processing,591.36,cash on delivery,661.7,Male,United States,13,10,2069,1,Friday,35,Spring,Electronics,746.15
+processing,951.33,credit card,3201.13,Female,United States,21,1,2052,1,Monday,40,Winter,Electronics,555.83
+delivered,643.03,PayPal,5620.7,Male,China,7,8,2013,1,Wednesday,7,Fall,Clothing,613.4
+delivered,307.06,cash on delivery,5286.25,Genderfluid,Portugal,31,2,1963,2,Saturday,34,Summer,Home Goods,900.13
+delivered,743.37,cash on delivery,4476.94,Female,Spain,26,2,2094,1,Sunday,18,Spring,Electronics,251.33
+pending,303.65,cash on delivery,5438.82,Male,China,23,1,2030,4,Saturday,46,Summer,Clothing,627.45
+shipped,734.21,PayPal,7946.63,Female,Malaysia,25,4,1946,2,Monday,35,Fall,Electronics,717.44
+pending,239.35,PayPal,2136.14,Male,France,4,12,1971,3,Saturday,11,Summer,Home Goods,150.27
+pending,41.23,cash on delivery,3096.67,Male,Finland,3,8,1942,4,Sunday,48,Summer,Clothing,113.59
+pending,39.58,PayPal,2825.87,Male,Indonesia,6,12,2015,4,Friday,12,Fall,Home Goods,890.32
+delivered,109.5,cash on delivery,7303.62,Female,China,8,5,2022,2,Sunday,2,Summer,Home Goods,624.72
+pending,3.34,PayPal,7485.06,Female,Thailand,5,7,1940,4,Monday,25,Fall,Home Goods,17.86
+delivered,52.5,credit card,729.93,Male,Slovakia,28,12,1925,4,Thursday,24,Fall,Home Goods,672.07
+pending,288.51,credit card,2348.82,Female,Portugal,19,9,2037,4,Wednesday,24,Winter,Home Goods,496.85
+shipped,105.57,PayPal,6799.89,Female,Russia,8,5,2065,1,Saturday,5,Fall,Electronics,217.6
+shipped,711.59,credit card,2704.58,Female,Iraq,22,10,2028,4,Thursday,18,Fall,Home Goods,980.66
+shipped,154.85,credit card,9137.25,Male,China,17,10,1990,4,Sunday,27,Winter,Electronics,427.64
+shipped,383.32,PayPal,761.01,Female,Slovenia,23,5,1949,1,Tuesday,4,Summer,Clothing,770.7
+pending,65.2,credit card,4604.19,Male,Croatia,30,6,2077,1,Wednesday,7,Spring,Home Goods,266.04
+pending,643.31,credit card,6926.13,Male,Senegal,20,4,1955,2,Friday,11,Summer,Electronics,172.94
+processing,880.47,credit card,4585.47,Agender,China,7,9,1909,4,Thursday,30,Summer,Home Goods,454.39
+pending,446.78,credit card,1957.38,Female,Brazil,13,11,2005,4,Wednesday,46,Fall,Electronics,949.69
+pending,377.32,cash on delivery,9250.26,Non-binary,Panama,24,11,2054,2,Monday,8,Fall,Electronics,751.66
+delivered,425.16,PayPal,8376.7,Female,Japan,5,12,1971,3,Monday,18,Spring,Electronics,421.02
+shipped,492.56,credit card,343.63,Male,Spain,14,8,2059,3,Friday,21,Summer,Electronics,925.55
+processing,613.27,PayPal,3029.53,Female,Bosnia and Herzegovina,24,4,1915,3,Tuesday,17,Spring,Electronics,343.57
+shipped,625.01,credit card,9386.85,Male,Colombia,17,8,1992,4,Saturday,20,Summer,Home Goods,30.59
+shipped,822.02,PayPal,9664.58,Non-binary,China,6,5,1959,3,Friday,29,Fall,Electronics,637.23
+processing,920.03,PayPal,6687.42,Female,Canada,14,3,2016,2,Sunday,41,Spring,Clothing,612.3
+processing,527.7,PayPal,4057.49,Female,Indonesia,16,6,1924,2,Friday,7,Summer,Home Goods,156.77
+processing,66.62,cash on delivery,221.45,Male,France,11,5,1904,4,Saturday,31,Spring,Clothing,915.82
+processing,859.77,credit card,1461.71,Female,Thailand,4,8,2069,2,Monday,43,Spring,Electronics,42.07
+shipped,907.14,credit card,1332.46,Male,China,28,8,2085,2,Friday,45,Spring,Clothing,321.91
+delivered,173.95,credit card,1787.74,Female,Hungary,3,6,2012,4,Thursday,21,Fall,Clothing,190.8
+shipped,466.25,PayPal,2888.6,Male,Jordan,27,5,2050,2,Tuesday,39,Summer,Home Goods,989.79
+pending,563.93,PayPal,9057.44,Male,France,31,1,2014,2,Tuesday,27,Winter,Home Goods,996.86
+pending,92.87,PayPal,9230.32,Female,France,12,10,1972,3,Saturday,27,Winter,Electronics,62.07
+shipped,709.76,credit card,607.51,Female,Estonia,22,7,1946,1,Sunday,49,Fall,Electronics,971.61
+processing,457.46,credit card,2858.32,Female,Japan,16,6,2094,2,Thursday,6,Winter,Home Goods,159.17
+delivered,50.37,PayPal,7421.76,Female,Greece,28,11,2056,1,Wednesday,7,Winter,Electronics,523.71
+delivered,686.28,PayPal,6849.59,Male,Peru,1,5,1916,4,Thursday,5,Spring,Clothing,365.27
+pending,524.87,cash on delivery,1248.52,Male,Brazil,8,4,1939,4,Friday,27,Fall,Clothing,786.86
+delivered,293.34,PayPal,2202.52,Female,Colombia,22,3,2012,2,Tuesday,25,Spring,Clothing,669.61
+delivered,183.12,cash on delivery,2462.11,Female,Indonesia,31,12,1978,4,Friday,18,Summer,Electronics,382.27
+processing,866.92,credit card,1795.55,Female,Sweden,27,4,1900,4,Wednesday,39,Summer,Clothing,305.56
+pending,192.47,PayPal,6056.27,Male,Palestinian Territory,19,3,2004,1,Wednesday,5,Fall,Home Goods,954.2
+pending,112.07,PayPal,4021.89,Male,France,6,7,2016,4,Thursday,12,Fall,Electronics,351.28
+processing,215.02,cash on delivery,543.52,Male,Philippines,18,6,2043,4,Wednesday,13,Spring,Home Goods,190.59
+delivered,882.38,PayPal,3202.99,Male,China,13,3,2025,4,Friday,46,Spring,Clothing,952.26
+processing,815.2,cash on delivery,8912.91,Male,Netherlands,28,9,2098,1,Friday,21,Fall,Electronics,142.98
+pending,688.71,cash on delivery,531.1,Male,China,4,2,1957,1,Monday,6,Spring,Home Goods,913.35
+processing,807.94,PayPal,1285.69,Female,France,13,12,1937,2,Monday,23,Fall,Clothing,97.89
+shipped,669.86,PayPal,354.08,Non-binary,China,20,1,2036,2,Sunday,8,Winter,Home Goods,631.76
+delivered,344.36,credit card,604.72,Female,Jamaica,27,2,2079,3,Wednesday,1,Summer,Electronics,315.08
+delivered,622.08,cash on delivery,5888.22,Female,Morocco,26,5,2063,2,Thursday,43,Winter,Electronics,73.93
+shipped,794.95,PayPal,6640.87,Male,Sweden,23,5,2048,2,Friday,29,Spring,Electronics,582.94
+processing,432.13,cash on delivery,9531.77,Female,Indonesia,11,5,2070,2,Saturday,34,Summer,Clothing,846.65
+pending,822.62,credit card,5799.4,Female,Brazil,29,11,1946,2,Monday,12,Spring,Clothing,270.82
+pending,525.35,credit card,296.0,Female,Mongolia,11,4,2092,4,Thursday,12,Fall,Electronics,361.1
+processing,953.24,credit card,2097.61,Non-binary,Indonesia,3,1,1939,1,Wednesday,51,Fall,Clothing,183.18
+pending,303.6,credit card,9619.8,Male,Vietnam,19,5,1918,2,Friday,12,Spring,Home Goods,990.3
+delivered,732.29,credit card,3176.85,Male,Nigeria,14,9,2051,3,Friday,8,Winter,Clothing,449.72
+pending,287.67,PayPal,3868.22,Male,Benin,9,5,1921,4,Saturday,38,Winter,Electronics,865.49
+delivered,976.62,PayPal,2783.51,Male,Afghanistan,9,5,1981,3,Friday,51,Fall,Clothing,660.23
+delivered,630.9,PayPal,5792.69,Male,China,22,12,1967,4,Monday,8,Winter,Clothing,862.8
+shipped,432.45,PayPal,5284.99,Male,Philippines,27,3,2068,4,Sunday,40,Winter,Home Goods,312.79
+pending,772.33,cash on delivery,9211.5,Female,Indonesia,18,2,2028,1,Monday,46,Winter,Home Goods,188.71
+shipped,925.27,cash on delivery,6159.65,Male,Mexico,6,9,1958,2,Saturday,44,Fall,Electronics,298.34
+pending,917.64,cash on delivery,4683.45,Male,Ukraine,15,8,2027,1,Friday,1,Fall,Home Goods,744.88
+processing,834.18,credit card,1267.92,Female,China,23,11,2020,4,Monday,25,Fall,Clothing,864.7
+shipped,525.28,credit card,584.35,Male,Indonesia,25,8,2096,4,Wednesday,18,Fall,Clothing,993.57
+pending,859.66,PayPal,9334.88,Female,Netherlands,9,3,2099,3,Sunday,34,Fall,Clothing,737.64
+shipped,685.13,PayPal,9.93,Male,Armenia,15,10,1993,2,Tuesday,34,Spring,Electronics,526.52
+delivered,636.22,credit card,4596.22,Non-binary,North Korea,17,10,1933,2,Wednesday,1,Summer,Electronics,222.62
+pending,327.4,cash on delivery,9910.45,Male,Indonesia,27,5,2036,3,Wednesday,36,Summer,Home Goods,782.37
+shipped,615.82,cash on delivery,3067.02,Female,China,27,7,2049,3,Wednesday,29,Summer,Clothing,542.73
+delivered,263.13,credit card,8700.04,Genderqueer,Russia,19,9,2049,2,Sunday,20,Spring,Home Goods,368.67
+shipped,853.17,cash on delivery,4091.4,Male,Indonesia,16,8,1942,3,Wednesday,24,Summer,Clothing,733.74
+pending,43.93,cash on delivery,2981.03,Female,Indonesia,21,3,1913,1,Sunday,28,Summer,Home Goods,138.51
+pending,226.05,cash on delivery,5930.76,Male,Czech Republic,29,9,2046,1,Monday,21,Winter,Home Goods,579.09
+processing,690.39,PayPal,1847.49,Female,China,17,10,2096,4,Wednesday,25,Summer,Clothing,123.0
+shipped,347.32,cash on delivery,7077.14,Male,China,15,8,1968,2,Wednesday,3,Spring,Home Goods,630.22
+delivered,989.65,PayPal,5844.96,Female,China,5,3,1986,3,Friday,15,Winter,Home Goods,536.33
+shipped,382.84,PayPal,7180.57,Male,Belarus,17,12,1923,2,Sunday,17,Summer,Clothing,796.06
+delivered,895.0,credit card,1920.2,Female,Brazil,29,4,2100,2,Thursday,43,Spring,Clothing,826.86
+pending,631.81,PayPal,8168.6,Male,Russia,12,4,2001,2,Tuesday,1,Spring,Electronics,48.53
+processing,65.26,credit card,995.51,Female,Brazil,7,2,2053,1,Sunday,42,Winter,Home Goods,603.08
+processing,819.59,credit card,9424.96,Male,Portugal,15,4,1997,2,Sunday,35,Winter,Home Goods,209.56
+delivered,971.77,PayPal,5208.33,Female,China,24,2,1970,3,Wednesday,46,Fall,Electronics,661.52
+pending,3.22,cash on delivery,3582.71,Female,China,14,7,1904,3,Saturday,12,Summer,Home Goods,113.01
+shipped,606.6,PayPal,7820.31,Female,Brazil,17,1,1926,3,Saturday,1,Winter,Home Goods,837.17
+shipped,649.15,PayPal,2196.48,Male,China,18,1,2052,1,Thursday,7,Summer,Home Goods,353.95
+shipped,839.99,cash on delivery,6975.8,Female,China,29,7,1961,3,Wednesday,29,Winter,Home Goods,26.27
+processing,637.86,cash on delivery,7468.04,Female,Philippines,28,11,2014,4,Tuesday,40,Winter,Electronics,139.14
+pending,411.94,cash on delivery,9633.66,Female,Azerbaijan,11,4,1948,2,Sunday,6,Fall,Home Goods,928.98
+shipped,223.24,PayPal,7781.25,Female,Sweden,11,12,1969,1,Monday,32,Spring,Electronics,120.64
+processing,384.15,PayPal,9100.11,Male,Papua New Guinea,21,4,2076,2,Monday,6,Winter,Clothing,707.09
+pending,962.73,credit card,7864.13,Male,Indonesia,1,2,1923,2,Saturday,4,Winter,Electronics,930.92
+pending,44.82,credit card,1116.62,Male,Malaysia,19,10,2026,3,Tuesday,46,Summer,Clothing,952.38
+processing,708.64,credit card,5715.78,Male,Tanzania,24,6,2043,2,Monday,37,Winter,Clothing,420.52
+shipped,704.06,credit card,8924.85,Female,France,20,10,1981,1,Tuesday,14,Spring,Home Goods,988.77
+pending,970.98,PayPal,3805.86,Male,Croatia,1,6,1944,1,Tuesday,43,Spring,Home Goods,367.13
+shipped,502.64,PayPal,2854.51,Female,Sweden,29,6,1995,2,Monday,6,Winter,Clothing,476.41
+delivered,199.44,credit card,406.64,Male,Mexico,11,9,2082,2,Friday,12,Summer,Home Goods,392.07
+pending,179.05,PayPal,2267.25,Polygender,China,12,12,1959,3,Saturday,10,Summer,Home Goods,828.6
+delivered,19.37,credit card,7166.23,Female,China,20,5,1984,2,Thursday,21,Fall,Electronics,43.85
+delivered,839.2,PayPal,9428.55,Female,China,18,6,1909,2,Sunday,28,Fall,Electronics,340.85
+processing,726.83,credit card,6842.67,Female,China,2,11,1921,2,Sunday,48,Summer,Electronics,805.29
+shipped,205.0,cash on delivery,5957.43,Male,Montenegro,17,10,1937,3,Sunday,41,Fall,Home Goods,108.73
+processing,825.22,PayPal,4655.63,Male,China,28,6,1939,1,Wednesday,10,Spring,Home Goods,437.63
+delivered,467.24,credit card,4831.24,Male,Argentina,5,12,2042,4,Friday,45,Winter,Clothing,471.67
+shipped,312.03,credit card,1559.09,Male,United States,5,7,1996,3,Sunday,32,Spring,Home Goods,849.26
+delivered,362.89,cash on delivery,3463.33,Female,Russia,25,8,1923,2,Wednesday,7,Summer,Electronics,506.61
+processing,667.39,cash on delivery,5793.44,Female,Palestinian Territory,24,10,1993,2,Thursday,17,Summer,Clothing,589.93
+delivered,708.53,credit card,3329.61,Male,Paraguay,24,5,2068,2,Monday,13,Summer,Clothing,337.37
+shipped,560.55,credit card,7304.79,Female,Indonesia,26,1,1912,2,Monday,13,Fall,Home Goods,966.96
+pending,244.45,PayPal,9448.97,Non-binary,Ukraine,20,9,2057,1,Wednesday,17,Winter,Home Goods,196.46
+delivered,977.81,credit card,7821.96,Male,Sweden,1,10,1925,3,Wednesday,39,Winter,Home Goods,741.58
+shipped,75.67,PayPal,346.73,Male,United States,9,1,1944,4,Tuesday,12,Spring,Clothing,153.83
+shipped,80.55,credit card,7797.3,Male,Germany,16,8,2070,2,Monday,23,Summer,Home Goods,564.39
+pending,895.95,PayPal,1167.09,Agender,Colombia,29,7,1932,3,Wednesday,7,Winter,Clothing,830.37
+shipped,811.58,cash on delivery,7274.38,Female,Peru,3,1,2077,2,Wednesday,41,Summer,Electronics,375.42
+delivered,236.01,cash on delivery,1418.97,Male,China,22,11,2090,4,Saturday,51,Winter,Home Goods,443.83
+pending,741.65,cash on delivery,3550.05,Male,Brazil,16,10,1952,2,Friday,17,Fall,Home Goods,333.15
+processing,997.29,cash on delivery,7194.03,Male,Canada,25,1,1951,4,Friday,15,Winter,Clothing,812.11
+pending,847.34,PayPal,1777.88,Male,Russia,19,9,2086,2,Sunday,10,Winter,Clothing,95.65
+pending,657.7,PayPal,6045.36,Bigender,Portugal,9,9,1943,4,Tuesday,9,Spring,Clothing,185.77
+processing,712.06,cash on delivery,5819.6,Female,Poland,26,11,1906,1,Tuesday,39,Spring,Home Goods,872.52
+processing,447.9,PayPal,7703.16,Male,South Korea,21,5,2093,2,Friday,9,Fall,Clothing,995.21
+delivered,193.52,PayPal,3625.12,Female,China,8,7,1989,4,Friday,29,Spring,Clothing,945.79
+shipped,935.16,credit card,3511.65,Female,Sri Lanka,2,3,1979,1,Wednesday,4,Winter,Clothing,467.22
+processing,918.7,PayPal,3840.15,Male,Russia,6,4,1929,1,Wednesday,40,Fall,Electronics,111.59
+processing,674.1,credit card,4284.9,Male,Burkina Faso,24,4,2057,4,Friday,3,Fall,Clothing,602.19
+delivered,694.19,PayPal,9891.42,Male,Philippines,13,3,2019,1,Monday,46,Summer,Home Goods,31.23
+processing,352.56,cash on delivery,4076.17,Female,El Salvador,17,1,2063,1,Thursday,29,Spring,Home Goods,224.51
+pending,143.73,credit card,4680.05,Male,Sri Lanka,31,8,2038,3,Thursday,16,Spring,Electronics,727.38
+pending,962.22,credit card,1376.0,Male,Vietnam,7,6,2083,3,Thursday,19,Spring,Clothing,113.84
+pending,508.69,credit card,246.32,Male,Indonesia,27,12,1968,4,Saturday,18,Fall,Clothing,445.64
+shipped,118.56,cash on delivery,224.0,Polygender,Bosnia and Herzegovina,4,4,2022,3,Thursday,6,Winter,Clothing,922.87
+processing,26.19,PayPal,1732.01,Female,China,15,4,2025,4,Tuesday,1,Fall,Electronics,475.95
+shipped,351.3,PayPal,5086.89,Female,Philippines,17,1,2071,2,Saturday,46,Fall,Home Goods,296.45
+shipped,940.95,cash on delivery,5582.94,Female,Greece,22,2,1912,2,Friday,40,Fall,Clothing,347.02
+pending,831.17,PayPal,8639.93,Female,Poland,9,11,1948,2,Monday,42,Summer,Clothing,597.21
+processing,431.79,PayPal,6601.4,Male,China,15,9,1979,4,Thursday,48,Winter,Clothing,431.62
+pending,807.02,credit card,7185.13,Female,Poland,15,3,1920,4,Wednesday,14,Fall,Clothing,834.64
+pending,850.22,credit card,8747.21,Female,China,27,8,1992,1,Tuesday,42,Summer,Home Goods,929.22
+pending,209.24,PayPal,1800.84,Male,Czech Republic,2,11,2060,4,Friday,20,Spring,Home Goods,660.5
+delivered,642.88,PayPal,4274.11,Female,Sweden,22,12,1981,4,Tuesday,50,Summer,Electronics,397.62
+shipped,43.08,cash on delivery,86.33,Male,Japan,26,8,2008,4,Monday,5,Fall,Electronics,110.97
+shipped,503.1,cash on delivery,7087.7,Male,Japan,31,9,1974,4,Saturday,39,Spring,Clothing,573.1
+pending,193.72,cash on delivery,1305.08,Female,Poland,26,5,2050,1,Monday,1,Winter,Clothing,268.33
+processing,597.75,credit card,5810.53,Male,China,7,10,1935,1,Friday,29,Spring,Electronics,848.5
+shipped,935.39,credit card,2092.01,Male,Albania,16,4,1933,4,Monday,47,Summer,Electronics,536.4
+delivered,108.67,credit card,9693.52,Female,Colombia,8,9,1994,3,Sunday,19,Fall,Home Goods,578.44
+processing,811.88,credit card,6609.67,Female,Indonesia,9,1,1982,3,Saturday,34,Summer,Home Goods,402.66
+shipped,827.05,cash on delivery,7602.03,Female,China,29,3,2042,3,Saturday,14,Summer,Electronics,515.83
+pending,713.49,cash on delivery,810.61,Female,Japan,9,7,2033,2,Thursday,16,Fall,Electronics,755.21
+delivered,870.77,PayPal,862.61,Polygender,Mongolia,31,11,1983,2,Tuesday,40,Fall,Electronics,510.6
+pending,198.52,PayPal,733.34,Female,Brazil,17,7,1987,4,Monday,31,Fall,Clothing,496.06
+processing,173.98,credit card,2858.32,Female,Indonesia,24,8,2055,4,Sunday,28,Winter,Home Goods,876.19
+pending,209.46,PayPal,4948.23,Genderfluid,Indonesia,20,12,2092,3,Monday,13,Fall,Home Goods,247.72
+pending,412.95,cash on delivery,203.45,Bigender,Poland,14,4,1923,1,Thursday,36,Fall,Electronics,584.15
+pending,823.39,credit card,2459.42,Male,China,29,7,2018,2,Saturday,31,Fall,Home Goods,201.97
+processing,6.84,PayPal,7536.21,Male,France,8,4,1947,1,Tuesday,4,Spring,Electronics,814.51
+pending,220.0,cash on delivery,2776.18,Agender,Vietnam,8,9,2035,4,Tuesday,8,Winter,Electronics,115.9
+pending,406.72,credit card,4948.12,Male,Afghanistan,3,11,1957,1,Wednesday,34,Spring,Home Goods,588.42
+delivered,825.79,credit card,1740.12,Female,Uruguay,20,2,1985,3,Sunday,43,Spring,Clothing,487.6
+delivered,456.91,PayPal,1398.14,Female,Philippines,11,2,2006,4,Sunday,35,Summer,Electronics,18.9
+shipped,536.13,PayPal,6822.87,Female,China,7,1,2065,2,Tuesday,20,Summer,Home Goods,580.8
+shipped,627.59,credit card,1193.72,Male,Portugal,27,7,1962,2,Thursday,6,Spring,Clothing,448.5
+pending,558.99,PayPal,9100.29,Genderfluid,Syria,2,4,1993,2,Wednesday,4,Spring,Clothing,713.42
+pending,734.1,PayPal,3490.41,Male,China,18,8,1993,3,Wednesday,37,Fall,Home Goods,353.39
+shipped,382.74,credit card,2737.47,Female,Venezuela,17,3,2086,4,Wednesday,40,Summer,Home Goods,594.45
+pending,659.46,PayPal,6718.55,Male,Indonesia,22,4,2018,3,Wednesday,28,Summer,Clothing,658.46
+shipped,863.26,PayPal,5444.41,Female,France,19,4,2001,3,Thursday,4,Summer,Home Goods,557.66
+shipped,542.2,PayPal,177.03,Male,Netherlands,7,3,1927,2,Wednesday,17,Winter,Clothing,250.29
+processing,903.33,cash on delivery,1198.96,Female,Honduras,7,7,2004,3,Sunday,23,Winter,Electronics,79.02
+shipped,877.83,PayPal,2067.11,Female,China,6,4,1991,1,Tuesday,3,Summer,Clothing,397.24
+pending,301.91,PayPal,5243.21,Female,China,12,3,2098,1,Thursday,49,Winter,Home Goods,709.19
+processing,121.63,cash on delivery,1124.12,Male,Croatia,26,9,2099,1,Monday,16,Spring,Home Goods,19.17
+pending,331.9,PayPal,2307.6,Female,Indonesia,17,8,2087,1,Friday,52,Spring,Clothing,492.24
+shipped,376.26,credit card,7973.38,Male,Japan,21,8,2048,1,Friday,23,Fall,Home Goods,62.96
+pending,842.88,PayPal,8186.51,Male,China,13,7,2064,1,Monday,23,Summer,Home Goods,758.07
+processing,22.41,credit card,3966.54,Genderfluid,Australia,8,3,2068,2,Friday,31,Fall,Home Goods,477.8
+pending,203.4,credit card,4943.81,Female,Guatemala,27,4,1902,4,Sunday,49,Fall,Clothing,661.66
+pending,914.67,credit card,3912.31,Male,France,30,12,1946,1,Friday,31,Summer,Clothing,844.79
+delivered,489.39,cash on delivery,3349.12,Female,Poland,22,10,1968,2,Thursday,22,Spring,Home Goods,316.82
+shipped,703.39,credit card,9930.55,Male,Canada,9,3,2095,2,Thursday,48,Summer,Clothing,775.99
+processing,71.39,credit card,8560.4,Male,Slovenia,1,8,2072,3,Tuesday,26,Summer,Home Goods,897.86
+pending,473.26,cash on delivery,7087.41,Male,Canada,9,8,2098,4,Saturday,8,Spring,Electronics,261.41
+delivered,443.91,credit card,4586.78,Female,Indonesia,25,11,2073,4,Friday,21,Fall,Electronics,800.91
+shipped,541.25,PayPal,2047.34,Non-binary,Peru,28,3,2052,4,Wednesday,48,Fall,Clothing,585.22
+delivered,398.12,credit card,8307.14,Male,Macedonia,7,10,2042,2,Thursday,32,Fall,Electronics,441.02
+delivered,108.3,PayPal,6832.29,Female,Nigeria,20,12,2089,3,Thursday,39,Winter,Electronics,792.6
+processing,308.3,PayPal,3485.94,Female,Peru,27,10,1991,4,Monday,19,Summer,Clothing,733.52
+shipped,916.67,cash on delivery,1160.35,Genderqueer,Croatia,13,1,1979,4,Sunday,16,Fall,Electronics,247.18
+pending,7.79,credit card,7833.05,Male,Colombia,7,3,2023,3,Friday,12,Winter,Home Goods,209.0
+delivered,708.33,PayPal,6662.55,Female,Indonesia,17,2,2001,4,Saturday,36,Winter,Electronics,533.62
+processing,319.1,PayPal,6877.73,Male,France,10,10,2061,1,Sunday,30,Summer,Home Goods,629.22
+processing,981.27,credit card,8880.65,Female,Netherlands,16,7,2005,4,Wednesday,30,Spring,Home Goods,322.16
+pending,36.79,PayPal,575.95,Male,France,10,1,1914,3,Monday,41,Spring,Clothing,370.67
+shipped,336.94,credit card,5814.24,Male,China,9,9,1911,2,Thursday,35,Fall,Electronics,936.46
+delivered,217.46,PayPal,9444.32,Female,Brazil,16,10,1976,4,Wednesday,19,Spring,Clothing,670.93
+shipped,251.73,cash on delivery,8445.69,Male,Sierra Leone,21,3,1914,2,Wednesday,2,Fall,Clothing,394.61
+shipped,610.55,credit card,2154.23,Male,Brazil,18,8,2032,3,Friday,22,Spring,Home Goods,140.51
+pending,928.86,credit card,7125.71,Male,Uganda,8,7,2063,2,Wednesday,21,Fall,Home Goods,308.64
+processing,311.61,cash on delivery,1275.31,Male,Tunisia,21,7,1915,1,Tuesday,21,Winter,Electronics,989.07
+shipped,210.04,credit card,3429.82,Female,China,29,11,1902,2,Thursday,26,Winter,Home Goods,57.82
+shipped,296.01,credit card,8463.08,Male,China,18,2,2018,3,Monday,47,Spring,Clothing,13.42
+processing,771.62,credit card,5810.63,Female,China,30,12,2055,4,Monday,27,Summer,Clothing,371.26
+pending,209.12,PayPal,140.12,Female,Bangladesh,4,10,1929,1,Saturday,46,Fall,Home Goods,798.46
+delivered,624.58,credit card,3397.38,Male,France,24,3,1943,3,Friday,11,Summer,Clothing,942.74
+shipped,549.73,credit card,527.51,Female,Indonesia,16,11,1923,2,Wednesday,16,Winter,Electronics,852.03
+pending,306.28,credit card,6540.94,Female,Poland,11,11,1937,2,Thursday,4,Fall,Electronics,134.05
+processing,839.68,PayPal,4968.81,Female,Poland,21,6,1902,4,Tuesday,48,Winter,Clothing,38.88
+delivered,665.55,cash on delivery,8291.58,Female,Mexico,22,10,1921,2,Wednesday,20,Winter,Clothing,831.07
+processing,890.78,credit card,2554.63,Female,China,17,2,2007,1,Tuesday,51,Summer,Electronics,752.49
+delivered,451.07,PayPal,1800.64,Female,Sweden,26,3,2012,3,Friday,12,Winter,Clothing,821.04
+processing,960.96,credit card,8088.53,Female,Armenia,20,2,2094,4,Saturday,35,Winter,Electronics,359.88
+delivered,491.89,PayPal,9107.06,Female,Brazil,2,11,2031,3,Saturday,7,Fall,Clothing,332.45
+delivered,407.43,PayPal,1270.1,Female,Bangladesh,25,2,1976,2,Friday,47,Summer,Clothing,358.31
+processing,367.56,cash on delivery,3256.57,Male,Russia,1,2,1900,2,Friday,41,Fall,Clothing,398.44
+processing,808.58,credit card,9320.77,Genderfluid,Japan,24,6,1943,3,Sunday,26,Spring,Clothing,510.03
+processing,129.89,cash on delivery,1666.45,Female,Brazil,1,3,1994,3,Friday,48,Fall,Electronics,143.91
+shipped,697.21,PayPal,6944.4,Male,Uruguay,26,4,1910,4,Wednesday,11,Spring,Electronics,277.83
+processing,365.3,PayPal,4843.69,Genderfluid,Indonesia,2,7,2092,2,Saturday,7,Summer,Clothing,499.84
+pending,212.67,cash on delivery,5413.26,Male,Brazil,30,7,1926,4,Monday,14,Spring,Clothing,172.45
+pending,845.39,PayPal,527.16,Male,Sweden,15,8,2001,4,Tuesday,13,Fall,Home Goods,472.64
+shipped,718.54,PayPal,5018.96,Male,Greece,18,4,2094,3,Friday,43,Spring,Home Goods,288.7
+shipped,392.52,cash on delivery,7746.55,Female,China,26,3,1947,2,Saturday,20,Summer,Home Goods,369.3
+pending,515.93,credit card,7672.55,Male,Canada,23,12,2036,1,Sunday,26,Fall,Clothing,685.64
+pending,741.72,credit card,8350.08,Female,Albania,31,7,2033,4,Friday,5,Fall,Electronics,593.47
+delivered,940.31,PayPal,7965.57,Female,Saudi Arabia,14,2,1957,4,Thursday,29,Fall,Home Goods,518.58
+delivered,461.81,credit card,2556.33,Male,China,31,6,2096,4,Monday,50,Spring,Electronics,787.16
+processing,613.11,cash on delivery,8546.2,Female,China,6,4,1928,2,Friday,1,Winter,Clothing,715.82
+delivered,309.09,cash on delivery,5501.24,Female,Portugal,1,1,1935,4,Wednesday,9,Fall,Clothing,746.47
+delivered,434.01,PayPal,8878.05,Female,Croatia,23,2,2089,4,Saturday,48,Spring,Clothing,131.75
+delivered,857.01,cash on delivery,8094.81,Male,Germany,7,7,2045,1,Saturday,47,Spring,Clothing,756.04
+delivered,764.54,PayPal,5822.96,Male,China,22,12,1928,3,Monday,14,Summer,Clothing,912.1
+pending,532.9,cash on delivery,9865.0,Female,Croatia,19,6,1927,2,Tuesday,48,Winter,Electronics,840.52
+pending,395.41,PayPal,2146.95,Female,Thailand,7,11,1982,1,Wednesday,28,Fall,Electronics,561.71
+pending,952.84,cash on delivery,1712.58,Male,Indonesia,11,12,1940,3,Saturday,18,Summer,Electronics,564.9
+shipped,769.51,credit card,2241.56,Female,Bulgaria,27,12,1978,1,Sunday,29,Spring,Clothing,649.24
+pending,990.47,PayPal,2611.42,Polygender,China,6,5,2068,2,Sunday,48,Winter,Clothing,525.55
+shipped,321.04,credit card,2231.74,Male,Pakistan,9,2,2014,2,Thursday,6,Fall,Electronics,243.75
+shipped,290.43,credit card,6414.98,Male,United States,21,9,2090,1,Friday,40,Spring,Home Goods,552.18
+shipped,593.92,cash on delivery,7669.93,Female,China,8,9,1991,1,Thursday,5,Fall,Electronics,862.37
+processing,267.36,credit card,2369.69,Male,Kenya,5,1,2048,4,Monday,35,Summer,Home Goods,617.75
+shipped,190.27,credit card,3149.22,Male,China,17,12,2003,2,Monday,24,Fall,Clothing,256.29
+pending,239.41,cash on delivery,2118.51,Male,China,24,2,2062,4,Thursday,51,Summer,Clothing,208.51
+delivered,509.15,PayPal,1529.32,Agender,China,9,8,1942,2,Friday,13,Summer,Electronics,618.15
+processing,367.63,cash on delivery,4746.96,Female,Portugal,14,12,1917,3,Wednesday,38,Fall,Clothing,215.18
+pending,786.14,credit card,1380.85,Genderqueer,China,16,12,1905,3,Thursday,20,Summer,Electronics,771.1
+pending,411.4,credit card,7722.59,Female,Morocco,12,5,2091,2,Wednesday,30,Summer,Electronics,26.87
+pending,813.63,cash on delivery,2607.95,Female,Honduras,28,12,2005,3,Monday,5,Fall,Home Goods,178.56
+delivered,905.68,PayPal,2401.88,Male,Indonesia,21,7,2050,2,Saturday,12,Summer,Clothing,890.3
+shipped,914.5,PayPal,6640.63,Male,China,10,6,1933,2,Thursday,38,Summer,Home Goods,768.03
+processing,324.16,cash on delivery,6618.95,Female,Peru,12,6,1945,4,Thursday,10,Spring,Electronics,105.25
+delivered,752.47,PayPal,5830.28,Female,China,22,11,1976,2,Wednesday,11,Fall,Home Goods,614.11
+pending,964.34,credit card,2015.91,Female,Mauritania,6,9,2062,3,Tuesday,10,Fall,Electronics,528.42
+pending,526.74,PayPal,8824.1,Female,Armenia,19,8,2042,3,Tuesday,5,Spring,Electronics,980.25
+processing,182.75,PayPal,6676.84,Male,Indonesia,5,9,2098,4,Tuesday,50,Summer,Electronics,204.72
+processing,265.46,PayPal,757.72,Female,China,16,1,1986,2,Saturday,41,Spring,Clothing,206.75
+delivered,667.9,credit card,4808.07,Female,Indonesia,26,12,2012,3,Friday,22,Winter,Electronics,700.4
+delivered,155.67,PayPal,3920.25,Male,Sweden,1,10,1985,2,Wednesday,4,Summer,Clothing,435.22
+pending,906.07,PayPal,3809.07,Female,Russia,29,10,1949,3,Sunday,49,Fall,Clothing,214.63
+pending,391.12,PayPal,9832.91,Female,China,10,10,2042,1,Saturday,4,Summer,Home Goods,299.71
+processing,29.41,credit card,2106.62,Male,Indonesia,20,9,2031,1,Tuesday,52,Winter,Home Goods,939.42
+shipped,942.47,PayPal,8787.89,Female,Ireland,4,9,1971,2,Monday,2,Summer,Clothing,387.08
+delivered,901.24,credit card,7021.1,Genderfluid,China,16,3,2090,2,Saturday,33,Winter,Clothing,677.03
+pending,699.7,credit card,6342.48,Female,Nepal,30,11,2050,1,Tuesday,5,Spring,Electronics,950.82
+processing,567.06,PayPal,970.46,Genderfluid,Ecuador,4,4,2043,3,Monday,43,Summer,Home Goods,491.93
+shipped,533.94,cash on delivery,66.19,Bigender,Sweden,17,9,2044,4,Thursday,13,Fall,Electronics,226.01
+shipped,65.09,cash on delivery,2238.38,Male,Indonesia,6,11,1994,2,Friday,1,Spring,Clothing,757.4
+processing,521.44,credit card,1251.14,Male,Israel,11,9,2091,2,Sunday,18,Winter,Clothing,785.91
+processing,658.79,credit card,6483.74,Female,China,14,6,1927,3,Saturday,22,Winter,Home Goods,244.46
+pending,675.19,credit card,5770.85,Female,Macedonia,11,12,2031,1,Sunday,6,Fall,Home Goods,669.72
+pending,252.88,credit card,1260.43,Female,China,1,12,2089,4,Sunday,12,Winter,Electronics,92.71
+delivered,75.35,credit card,2351.84,Male,Portugal,3,9,2077,4,Wednesday,15,Summer,Clothing,13.6
+pending,380.85,credit card,1979.77,Female,China,24,9,1900,1,Friday,24,Fall,Home Goods,747.52
+pending,409.63,cash on delivery,4944.52,Female,China,17,7,2063,3,Monday,41,Winter,Clothing,119.01
+delivered,775.52,credit card,5039.02,Male,Thailand,15,8,2069,3,Thursday,32,Summer,Clothing,372.63
+processing,463.03,PayPal,6878.82,Male,Spain,14,1,2077,3,Monday,8,Summer,Clothing,798.38
+processing,393.78,credit card,9979.46,Female,China,4,5,2096,1,Tuesday,8,Summer,Electronics,164.01
+processing,522.84,credit card,4860.84,Male,China,9,11,2056,2,Friday,21,Fall,Electronics,692.64
+pending,552.03,cash on delivery,7664.22,Female,Russia,12,1,2022,2,Tuesday,41,Summer,Clothing,453.6
+processing,857.7,PayPal,3981.07,Male,Latvia,31,9,1960,1,Saturday,25,Winter,Clothing,398.58
+processing,249.23,cash on delivery,4502.33,Female,Indonesia,15,10,2033,3,Saturday,52,Fall,Electronics,238.52
+shipped,209.12,PayPal,1872.76,Non-binary,China,20,1,2006,1,Thursday,21,Fall,Home Goods,268.08
+pending,753.59,PayPal,5563.64,Female,United States,24,12,1972,4,Thursday,44,Summer,Home Goods,414.25
+processing,97.14,PayPal,3154.07,Male,Finland,28,2,1989,1,Monday,6,Fall,Home Goods,833.46
+delivered,396.61,PayPal,2568.28,Female,Czech Republic,25,12,1994,1,Friday,35,Summer,Electronics,306.96
+delivered,429.03,cash on delivery,8019.55,Female,Philippines,5,6,1930,4,Monday,6,Summer,Electronics,759.96
+delivered,209.22,credit card,544.23,Male,France,19,12,2019,1,Thursday,4,Winter,Electronics,423.9
+pending,372.22,PayPal,896.63,Female,Ukraine,21,6,2050,3,Monday,15,Summer,Clothing,44.12
+shipped,177.9,cash on delivery,3710.37,Female,Uganda,20,2,2013,4,Friday,6,Summer,Home Goods,646.52
+processing,841.92,cash on delivery,1901.0,Male,Indonesia,8,5,2033,3,Monday,40,Winter,Clothing,250.61
+shipped,487.43,credit card,5544.23,Male,Venezuela,26,9,2034,2,Wednesday,38,Spring,Clothing,968.9
+shipped,642.04,credit card,1944.64,Female,Sweden,26,12,2019,3,Monday,52,Fall,Home Goods,280.52
+processing,810.84,credit card,7616.12,Agender,Poland,13,1,1963,3,Wednesday,44,Winter,Home Goods,815.33
+processing,266.21,cash on delivery,573.11,Female,China,1,5,2038,3,Saturday,24,Winter,Home Goods,905.19
+shipped,377.22,credit card,3802.64,Female,Indonesia,20,4,2048,1,Friday,47,Summer,Clothing,638.35
+delivered,529.72,cash on delivery,3410.96,Male,Indonesia,29,3,2090,2,Friday,31,Spring,Clothing,962.61
+processing,428.35,cash on delivery,1041.63,Female,China,10,4,1969,2,Saturday,23,Summer,Home Goods,900.28
+shipped,139.46,credit card,7662.96,Male,Poland,30,5,1971,4,Sunday,2,Summer,Home Goods,574.02
+processing,271.6,credit card,4008.76,Female,China,27,2,1996,2,Wednesday,47,Winter,Home Goods,674.66
+pending,180.98,PayPal,6605.34,Male,China,11,7,1905,3,Sunday,31,Fall,Electronics,478.26
+shipped,485.58,credit card,2631.04,Male,South Africa,24,4,1909,1,Saturday,22,Winter,Home Goods,150.76
+shipped,162.6,credit card,6515.34,Polygender,Czech Republic,23,6,1927,3,Sunday,34,Fall,Clothing,913.55
+shipped,676.42,credit card,9676.46,Female,Colombia,21,10,2020,3,Saturday,41,Spring,Home Goods,837.44
+delivered,513.57,credit card,8216.71,Male,Indonesia,20,12,1929,1,Friday,39,Fall,Home Goods,141.76
+processing,483.54,cash on delivery,6580.43,Female,China,23,7,2071,3,Wednesday,9,Summer,Electronics,120.16
+delivered,16.79,PayPal,1424.94,Genderfluid,Nigeria,8,2,1948,2,Wednesday,12,Fall,Home Goods,283.78
+pending,251.64,PayPal,5968.01,Female,Honduras,3,12,1987,2,Sunday,30,Spring,Electronics,347.15
+pending,898.09,PayPal,7695.25,Male,United States,20,8,1908,4,Thursday,45,Fall,Clothing,651.77
+processing,468.61,cash on delivery,111.51,Female,China,20,5,2071,1,Monday,22,Winter,Electronics,573.52
+shipped,954.52,PayPal,6933.48,Male,Poland,29,1,1908,2,Sunday,45,Winter,Electronics,981.87
+shipped,573.05,cash on delivery,4710.18,Female,Indonesia,1,11,2017,4,Monday,23,Winter,Home Goods,469.36
+shipped,34.3,cash on delivery,1872.26,Female,Philippines,1,6,2009,2,Saturday,37,Summer,Clothing,204.59
+delivered,491.89,PayPal,2266.03,Male,Luxembourg,13,4,1974,4,Sunday,13,Spring,Electronics,554.54
+pending,660.28,PayPal,9731.2,Female,Peru,28,6,1978,1,Tuesday,19,Summer,Electronics,550.57
+pending,52.51,PayPal,6017.95,Female,Indonesia,24,12,2025,2,Saturday,11,Summer,Home Goods,671.84
+pending,491.02,PayPal,2021.8,Male,France,29,5,2051,3,Wednesday,25,Spring,Electronics,348.49
+pending,154.89,cash on delivery,3031.49,Female,Philippines,28,3,2047,1,Sunday,17,Spring,Electronics,654.97
+pending,831.36,PayPal,6885.94,Female,Russia,25,3,1909,1,Saturday,3,Fall,Home Goods,11.49
+processing,394.16,PayPal,2254.11,Male,France,27,6,2033,4,Saturday,28,Fall,Electronics,191.46
+pending,527.02,PayPal,5432.95,Male,Indonesia,23,9,2022,1,Thursday,16,Summer,Electronics,487.52
+shipped,645.56,credit card,8614.79,Female,China,29,12,2067,3,Saturday,51,Summer,Home Goods,320.05
+processing,735.13,cash on delivery,7052.38,Male,Panama,26,7,2021,3,Wednesday,33,Summer,Clothing,94.48
+shipped,432.1,PayPal,838.21,Female,Russia,31,2,2070,2,Friday,26,Winter,Clothing,721.59
+processing,800.15,cash on delivery,240.81,Male,Japan,10,12,1935,1,Monday,34,Winter,Clothing,665.0
+delivered,11.75,credit card,3065.07,Genderfluid,Angola,5,8,2035,2,Wednesday,18,Winter,Electronics,82.29
+shipped,656.85,PayPal,3254.19,Female,France,7,11,2043,3,Sunday,12,Summer,Clothing,524.04
+pending,735.13,cash on delivery,2165.66,Female,Russia,20,1,2020,2,Sunday,18,Winter,Home Goods,533.6
+shipped,760.36,credit card,2872.56,Male,Poland,19,7,1906,2,Tuesday,6,Fall,Electronics,200.67
+pending,125.77,PayPal,1595.54,Genderqueer,Thailand,14,1,2097,2,Thursday,49,Fall,Clothing,659.06
+processing,512.05,credit card,5389.09,Male,Greenland,27,7,2031,3,Saturday,15,Spring,Home Goods,526.09
+delivered,306.1,credit card,4510.25,Male,Indonesia,15,6,2075,2,Thursday,18,Summer,Home Goods,184.85
+delivered,773.03,cash on delivery,7878.09,Female,Philippines,5,8,2038,4,Thursday,15,Fall,Clothing,788.63
+shipped,679.4,cash on delivery,1342.19,Female,France,25,8,1969,3,Friday,18,Summer,Home Goods,420.51
+shipped,392.04,PayPal,566.67,Female,Indonesia,31,9,1911,1,Tuesday,48,Fall,Clothing,829.07
+pending,840.21,credit card,5064.96,Male,Portugal,6,8,2032,1,Wednesday,12,Spring,Home Goods,324.75
+shipped,698.42,cash on delivery,6625.19,Female,China,7,8,2081,2,Sunday,32,Summer,Electronics,600.66
+shipped,360.86,cash on delivery,3578.45,Female,Burkina Faso,27,11,2019,4,Saturday,26,Summer,Home Goods,638.18
+processing,940.64,cash on delivery,7798.6,Female,Afghanistan,17,12,1914,3,Friday,45,Summer,Clothing,924.34
+processing,393.91,PayPal,682.63,Non-binary,Haiti,18,9,1913,1,Saturday,45,Fall,Home Goods,572.59
+shipped,316.95,PayPal,6080.76,Female,Portugal,26,8,2014,1,Wednesday,16,Fall,Clothing,911.21
+pending,484.28,cash on delivery,1221.66,Female,Thailand,9,5,1925,3,Monday,37,Summer,Electronics,417.23
+shipped,937.02,cash on delivery,331.7,Female,Pakistan,16,4,1960,3,Saturday,38,Winter,Clothing,125.54
+pending,531.86,credit card,4066.19,Male,Armenia,7,9,2076,1,Thursday,4,Winter,Home Goods,931.2
+pending,951.02,credit card,4667.38,Male,Russia,21,6,1960,1,Friday,5,Fall,Electronics,951.63
+pending,361.73,PayPal,4380.1,Male,China,22,3,1973,4,Monday,17,Fall,Electronics,102.19
+processing,708.13,cash on delivery,173.69,Male,Russia,15,11,1954,1,Sunday,1,Spring,Electronics,60.5
+pending,98.44,cash on delivery,5509.88,Female,China,6,10,1918,4,Wednesday,27,Summer,Clothing,419.37
+shipped,634.19,credit card,5683.9,Female,Liberia,30,7,2059,2,Sunday,4,Winter,Home Goods,753.13
+delivered,155.06,PayPal,5599.57,Male,Indonesia,3,12,2015,1,Wednesday,17,Fall,Clothing,412.95
+shipped,388.14,PayPal,7627.49,Male,Indonesia,20,5,2024,2,Wednesday,8,Winter,Electronics,938.38
+processing,173.59,PayPal,8188.08,Female,Indonesia,3,3,1948,1,Wednesday,19,Fall,Home Goods,511.99
+pending,407.6,cash on delivery,8509.92,Male,United States,14,10,2059,4,Wednesday,49,Spring,Electronics,118.86
+processing,450.4,cash on delivery,8164.8,Male,China,5,4,1969,4,Tuesday,31,Summer,Home Goods,299.67
+pending,188.49,credit card,8751.33,Female,China,1,10,2063,1,Tuesday,1,Fall,Home Goods,424.3
+delivered,113.77,PayPal,7357.68,Female,Philippines,16,7,2086,1,Tuesday,48,Summer,Home Goods,559.7
+pending,923.55,credit card,1343.22,Male,Indonesia,14,3,1943,4,Tuesday,1,Winter,Home Goods,445.68
+delivered,936.41,cash on delivery,2440.41,Female,Mexico,3,3,2018,3,Thursday,43,Spring,Electronics,262.25
+delivered,755.3,PayPal,8902.2,Male,Mexico,18,5,1966,4,Tuesday,50,Spring,Electronics,58.65
+delivered,910.49,PayPal,4454.82,Male,Russia,20,11,2072,3,Monday,46,Winter,Home Goods,59.43
+shipped,601.29,credit card,7230.11,Male,Portugal,4,5,1961,2,Saturday,30,Summer,Clothing,463.55
+pending,159.89,cash on delivery,9029.36,Female,France,16,6,1966,1,Friday,13,Winter,Home Goods,967.35
+delivered,43.53,credit card,6298.86,Female,Peru,16,1,1957,1,Saturday,19,Summer,Clothing,464.91
+delivered,537.59,credit card,148.15,Male,Egypt,29,12,1975,2,Wednesday,8,Summer,Home Goods,656.81
+processing,303.39,PayPal,5588.85,Female,Philippines,14,6,1928,2,Wednesday,29,Summer,Clothing,848.03
+delivered,889.36,credit card,9175.33,Agender,Ivory Coast,29,8,2014,1,Thursday,14,Summer,Clothing,215.81
+shipped,428.3,PayPal,5094.62,Male,China,2,6,2020,1,Monday,40,Spring,Clothing,438.51
+processing,744.79,cash on delivery,4340.95,Female,Dominican Republic,3,3,1936,1,Thursday,7,Spring,Electronics,109.78
+pending,858.55,credit card,4308.78,Male,China,9,8,2040,1,Wednesday,45,Winter,Clothing,888.8
+shipped,659.69,credit card,8778.69,Male,China,12,10,2001,1,Wednesday,33,Fall,Electronics,210.23
+processing,944.65,credit card,4880.8,Female,Argentina,6,9,2033,3,Thursday,38,Winter,Electronics,623.47
+pending,128.9,cash on delivery,6293.06,Female,Indonesia,30,10,1971,3,Friday,11,Winter,Home Goods,590.96
+delivered,422.89,PayPal,1310.63,Female,Palestinian Territory,28,8,2021,1,Friday,50,Spring,Electronics,64.57
+processing,951.34,cash on delivery,712.98,Male,Poland,18,11,2006,4,Friday,18,Winter,Clothing,405.1
+shipped,92.38,PayPal,7285.94,Female,Russia,7,6,2099,4,Monday,39,Spring,Clothing,266.18
+processing,870.91,PayPal,2321.93,Male,Indonesia,26,5,2093,1,Monday,30,Spring,Clothing,20.46
+pending,188.96,cash on delivery,4995.21,Genderfluid,China,27,8,2026,1,Thursday,31,Summer,Electronics,315.8
+processing,265.1,credit card,8846.0,Male,Macedonia,26,11,1970,3,Saturday,22,Winter,Home Goods,888.07
+pending,287.61,credit card,1219.15,Genderqueer,France,11,6,1950,3,Tuesday,3,Spring,Home Goods,276.32
+processing,112.29,credit card,8921.15,Female,Ecuador,4,6,2030,3,Monday,26,Fall,Clothing,791.92
+pending,501.62,PayPal,4112.53,Female,China,31,6,2070,2,Tuesday,48,Summer,Clothing,604.16
+shipped,543.03,cash on delivery,6786.72,Male,Sweden,26,2,1958,4,Thursday,2,Fall,Electronics,372.45
+shipped,28.72,cash on delivery,8404.25,Polygender,Nicaragua,19,10,2006,1,Sunday,22,Summer,Clothing,71.25
+delivered,984.97,cash on delivery,931.97,Male,Japan,13,1,2071,1,Tuesday,3,Fall,Home Goods,109.2
+delivered,120.81,PayPal,2630.99,Male,Japan,27,3,2059,4,Tuesday,2,Summer,Home Goods,851.22
+pending,560.11,PayPal,777.19,Male,Iran,13,8,1916,3,Sunday,24,Winter,Electronics,579.05
+delivered,136.94,PayPal,2733.67,Female,Czech Republic,7,11,1980,2,Wednesday,48,Fall,Home Goods,137.43
+pending,207.56,PayPal,194.74,Male,Peru,15,8,1968,3,Saturday,22,Fall,Clothing,304.79
+shipped,879.89,PayPal,921.83,Male,Ireland,20,7,1968,4,Tuesday,12,Winter,Clothing,602.66
+shipped,202.48,PayPal,2465.49,Male,Croatia,24,8,2019,2,Thursday,31,Spring,Clothing,820.14
+pending,954.98,PayPal,1948.19,Female,Poland,23,9,1912,4,Sunday,23,Summer,Home Goods,93.8
+processing,720.02,cash on delivery,9685.69,Male,China,13,6,2084,2,Wednesday,3,Summer,Clothing,945.13
+delivered,75.79,PayPal,4308.27,Female,Morocco,26,1,1970,1,Saturday,32,Fall,Clothing,596.78
+delivered,424.35,credit card,2238.45,Female,China,7,9,2038,3,Thursday,41,Spring,Electronics,764.9
+delivered,282.01,PayPal,8328.73,Male,Russia,10,12,1900,4,Thursday,21,Winter,Clothing,1.98
+processing,728.45,cash on delivery,4189.13,Female,Indonesia,4,2,2097,4,Wednesday,23,Fall,Clothing,693.47
+pending,824.16,cash on delivery,7330.61,Male,France,5,7,1901,3,Tuesday,20,Spring,Home Goods,412.45
+shipped,969.25,cash on delivery,5957.32,Female,Thailand,30,6,2003,2,Monday,10,Fall,Electronics,213.02
+pending,247.8,cash on delivery,9835.66,Male,Greece,1,2,2001,1,Sunday,17,Spring,Electronics,497.8
+processing,597.62,PayPal,994.05,Male,Egypt,22,10,1978,1,Sunday,6,Spring,Home Goods,290.0
+pending,427.85,PayPal,9946.0,Male,Panama,11,2,2066,2,Friday,8,Fall,Electronics,805.81
+delivered,164.87,credit card,701.52,Male,Belarus,13,8,2062,3,Tuesday,3,Winter,Clothing,967.49
+delivered,227.65,credit card,950.7,Male,Rwanda,24,10,1995,1,Thursday,21,Winter,Clothing,529.66
+delivered,452.35,cash on delivery,4396.21,Male,China,2,7,2059,4,Saturday,44,Spring,Home Goods,678.31
+pending,80.47,PayPal,7477.21,Male,China,14,10,2003,2,Tuesday,29,Spring,Electronics,472.86
+delivered,233.24,PayPal,6831.17,Female,China,10,4,1949,2,Saturday,3,Summer,Electronics,857.4
+shipped,953.11,cash on delivery,5343.06,Female,Russia,25,3,1978,1,Saturday,11,Fall,Electronics,543.54
+pending,274.56,cash on delivery,1571.07,Female,Croatia,3,6,1923,3,Friday,16,Spring,Home Goods,369.13
+delivered,400.07,cash on delivery,5662.92,Male,Philippines,29,4,1966,4,Monday,46,Winter,Home Goods,685.35
+pending,748.16,cash on delivery,9310.82,Male,Afghanistan,2,2,2038,2,Thursday,33,Summer,Clothing,18.05
+pending,394.98,credit card,9900.03,Female,Poland,5,10,1937,1,Saturday,36,Spring,Clothing,520.95
+pending,738.52,credit card,740.09,Female,China,30,1,2039,2,Wednesday,28,Fall,Home Goods,915.55
+delivered,233.06,credit card,4380.36,Female,Sierra Leone,22,3,1978,4,Wednesday,30,Summer,Clothing,999.34
+shipped,846.73,credit card,3207.44,Female,Canada,13,6,2034,1,Monday,13,Spring,Clothing,576.23
+pending,650.21,cash on delivery,2109.29,Male,China,14,12,2016,3,Wednesday,22,Winter,Clothing,483.6
+processing,353.55,cash on delivery,8083.66,Male,Albania,5,6,2095,4,Saturday,4,Summer,Electronics,82.01
+delivered,69.05,cash on delivery,794.36,Genderqueer,Vietnam,9,9,1926,4,Tuesday,26,Spring,Electronics,342.89
+delivered,391.13,cash on delivery,9773.72,Female,Philippines,8,9,1998,3,Tuesday,17,Winter,Clothing,891.74
+delivered,352.05,PayPal,1744.2,Male,Tunisia,29,6,1961,1,Monday,13,Fall,Clothing,455.87
+shipped,780.01,PayPal,4231.92,Female,Bulgaria,21,11,1924,1,Monday,6,Summer,Clothing,847.51
+delivered,100.95,PayPal,2414.15,Female,Portugal,26,10,2086,3,Sunday,37,Summer,Clothing,825.73
+delivered,2.26,credit card,740.58,Male,Brazil,13,11,1918,2,Wednesday,52,Fall,Electronics,829.45
+shipped,558.05,PayPal,4273.79,Male,Ukraine,25,9,2100,2,Saturday,15,Spring,Clothing,533.72
+processing,55.05,PayPal,492.42,Genderfluid,China,22,12,1996,3,Tuesday,33,Winter,Clothing,490.67
+processing,638.23,PayPal,7471.85,Female,Nepal,8,12,1908,4,Monday,35,Fall,Clothing,903.3
+shipped,308.01,PayPal,1659.88,Male,China,8,8,1961,2,Friday,34,Fall,Home Goods,631.44
+pending,188.99,PayPal,9500.55,Female,Morocco,26,5,1909,2,Saturday,52,Winter,Clothing,932.02
+delivered,350.28,credit card,4738.96,Male,Russia,6,8,2099,3,Friday,52,Winter,Electronics,154.07
+delivered,643.35,cash on delivery,2813.01,Female,Yemen,22,8,1966,2,Sunday,29,Summer,Clothing,348.65
+pending,100.85,cash on delivery,365.35,Male,Cameroon,17,2,1930,2,Monday,27,Summer,Home Goods,780.29
+pending,853.0,cash on delivery,9413.1,Female,Egypt,14,9,2060,3,Wednesday,42,Winter,Electronics,877.35
+shipped,86.82,PayPal,1256.6,Male,Russia,3,11,1935,3,Tuesday,33,Fall,Clothing,638.17
+shipped,375.76,cash on delivery,8326.28,Male,Morocco,5,11,1934,1,Saturday,36,Fall,Home Goods,401.04
+pending,125.48,credit card,1927.42,Female,Philippines,17,11,2030,4,Thursday,7,Fall,Clothing,201.9
+pending,482.71,PayPal,9824.83,Male,Indonesia,18,9,1914,3,Friday,22,Summer,Clothing,766.52
+delivered,82.67,PayPal,417.14,Male,Indonesia,25,2,1958,4,Friday,50,Summer,Electronics,546.05
+pending,979.77,cash on delivery,5699.75,Female,China,10,1,2055,4,Thursday,23,Spring,Home Goods,128.03
+shipped,337.42,PayPal,776.92,Male,Russia,27,4,1967,1,Tuesday,28,Spring,Home Goods,207.51
+pending,645.93,PayPal,9530.74,Male,Germany,20,4,2031,1,Thursday,12,Fall,Home Goods,784.35
+processing,626.5,PayPal,1630.7,Male,Greece,5,2,2054,3,Tuesday,11,Spring,Clothing,77.46
+delivered,43.22,cash on delivery,3959.62,Female,Philippines,22,3,2019,4,Friday,7,Spring,Clothing,219.03
+delivered,368.75,PayPal,3213.37,Male,China,24,5,2097,4,Sunday,50,Summer,Clothing,210.47
+shipped,972.9,PayPal,1287.9,Male,Ukraine,23,5,1996,3,Saturday,43,Fall,Home Goods,450.37
+shipped,101.76,cash on delivery,4764.11,Female,Argentina,26,3,2082,3,Sunday,11,Fall,Electronics,687.05
+pending,91.59,credit card,3254.22,Male,Cameroon,5,6,1954,4,Thursday,34,Winter,Home Goods,136.52
+delivered,578.47,PayPal,915.61,Polygender,Indonesia,25,8,2057,1,Tuesday,4,Summer,Electronics,813.7
+processing,198.22,cash on delivery,3826.5,Female,Macedonia,10,8,2018,3,Sunday,6,Summer,Clothing,186.7
+delivered,536.22,cash on delivery,6315.44,Genderfluid,China,11,11,1931,2,Tuesday,13,Summer,Home Goods,208.56
+delivered,463.22,credit card,2636.54,Male,Argentina,16,11,1909,4,Wednesday,46,Summer,Home Goods,768.86
+delivered,371.63,credit card,4151.37,Bigender,Czech Republic,12,6,1954,2,Friday,16,Winter,Clothing,360.23
+delivered,329.35,cash on delivery,4784.2,Agender,Thailand,14,1,2025,4,Wednesday,33,Spring,Home Goods,900.26
+processing,745.81,cash on delivery,5179.31,Female,Thailand,25,3,2069,3,Tuesday,36,Summer,Home Goods,460.0
+pending,985.08,credit card,2092.03,Female,China,30,9,2038,4,Sunday,32,Summer,Home Goods,532.79
+pending,993.16,cash on delivery,6734.26,Male,China,12,10,1972,1,Friday,26,Summer,Electronics,493.55
+delivered,828.18,cash on delivery,2817.0,Male,Portugal,15,1,1980,3,Tuesday,21,Spring,Electronics,827.58
+processing,496.67,PayPal,9355.07,Female,Indonesia,18,7,2097,2,Sunday,47,Spring,Electronics,312.22
+processing,211.08,cash on delivery,575.6,Female,Ethiopia,28,3,2085,1,Saturday,38,Winter,Home Goods,506.93
+delivered,806.49,cash on delivery,1463.58,Female,Colombia,2,1,2009,1,Wednesday,27,Spring,Clothing,14.16
+delivered,687.19,PayPal,370.92,Female,Dominican Republic,11,10,1951,2,Thursday,6,Winter,Electronics,320.47
+processing,539.21,cash on delivery,3474.95,Female,Portugal,16,5,1951,1,Thursday,14,Fall,Electronics,971.3
+shipped,913.88,PayPal,5383.17,Male,Uganda,9,5,2003,4,Monday,23,Winter,Home Goods,121.21
+processing,628.91,credit card,5515.84,Female,Iceland,9,1,2097,3,Wednesday,29,Spring,Home Goods,482.87
+processing,95.24,cash on delivery,3738.94,Female,Canada,3,11,2002,4,Thursday,32,Spring,Electronics,948.71
+processing,89.79,PayPal,6697.32,Polygender,Ukraine,13,4,1992,3,Monday,31,Fall,Home Goods,304.55
+shipped,621.71,PayPal,88.35,Male,Indonesia,13,5,1996,2,Friday,32,Fall,Home Goods,529.47
+pending,353.8,credit card,6535.26,Male,Russia,23,11,1998,3,Friday,12,Spring,Clothing,108.12
+pending,217.51,credit card,2165.04,Male,China,3,2,1901,4,Friday,7,Fall,Home Goods,352.98
+shipped,471.83,cash on delivery,2212.35,Male,Portugal,16,12,2029,3,Wednesday,15,Fall,Clothing,12.34
+shipped,840.92,cash on delivery,2992.45,Male,Philippines,13,9,2089,2,Wednesday,34,Summer,Electronics,907.61
+processing,686.91,PayPal,2531.77,Male,New Zealand,31,3,1953,2,Monday,45,Spring,Home Goods,228.65
+pending,4.77,PayPal,7130.48,Female,Philippines,3,3,2056,2,Monday,9,Spring,Clothing,240.17
+delivered,337.48,cash on delivery,3214.86,Genderfluid,Pakistan,1,11,2020,4,Friday,25,Winter,Electronics,866.94
+pending,87.11,credit card,9816.33,Genderfluid,Brazil,27,2,2006,3,Wednesday,2,Winter,Home Goods,342.03
+processing,244.65,cash on delivery,2159.87,Genderqueer,France,29,3,2020,3,Monday,46,Winter,Electronics,120.22
+delivered,443.43,PayPal,848.72,Female,Mauritius,9,8,1976,2,Monday,13,Spring,Clothing,698.58
+processing,80.17,cash on delivery,5092.18,Male,Macedonia,30,4,2012,2,Sunday,2,Summer,Electronics,464.67
+shipped,832.04,PayPal,3640.06,Male,China,27,7,1918,3,Saturday,40,Winter,Home Goods,175.67
+shipped,629.77,PayPal,6129.25,Female,Morocco,26,5,2026,1,Monday,22,Fall,Clothing,70.07
+shipped,530.28,credit card,5105.85,Agender,Sweden,12,5,1901,3,Tuesday,11,Spring,Electronics,484.97
+shipped,824.97,cash on delivery,7846.14,Female,Indonesia,27,11,1951,4,Thursday,29,Summer,Clothing,949.52
+shipped,931.12,PayPal,8510.11,Female,Russia,31,2,2094,3,Wednesday,36,Fall,Electronics,949.26
+shipped,672.74,credit card,5051.69,Female,Jordan,10,10,2075,4,Tuesday,38,Summer,Clothing,741.23
+shipped,640.76,credit card,3706.13,Male,Indonesia,11,3,1990,1,Tuesday,23,Summer,Clothing,666.74
+pending,594.92,cash on delivery,6614.9,Male,Sweden,10,3,1999,2,Thursday,44,Winter,Home Goods,982.7
+pending,193.46,cash on delivery,8100.45,Male,Argentina,11,3,1908,4,Friday,11,Winter,Clothing,474.15
+pending,938.7,credit card,3851.17,Female,Indonesia,21,4,1911,1,Tuesday,19,Fall,Electronics,702.43
+processing,132.92,PayPal,3474.64,Male,China,2,8,1999,3,Tuesday,18,Spring,Home Goods,831.49
+processing,991.86,PayPal,8109.65,Male,Indonesia,15,11,2085,4,Thursday,7,Spring,Clothing,925.31
+delivered,343.0,credit card,3327.79,Male,Russia,26,6,2022,3,Monday,11,Summer,Clothing,525.13
+shipped,823.35,PayPal,149.15,Female,Indonesia,10,7,1950,2,Sunday,26,Summer,Home Goods,406.79
+pending,918.11,credit card,771.44,Female,Russia,1,2,2002,3,Wednesday,11,Summer,Electronics,63.74
+pending,426.95,PayPal,5876.39,Female,China,14,3,2080,4,Monday,20,Summer,Clothing,807.0
+delivered,582.46,credit card,6850.4,Agender,China,7,10,2069,1,Tuesday,6,Winter,Electronics,448.48
+shipped,488.62,PayPal,8376.76,Male,Philippines,21,7,2079,1,Tuesday,13,Spring,Home Goods,648.61
+pending,999.93,cash on delivery,7106.25,Female,Indonesia,22,7,2099,4,Sunday,37,Summer,Electronics,176.41
+shipped,48.29,cash on delivery,7120.72,Female,China,18,4,2091,4,Saturday,11,Spring,Clothing,836.23
+processing,839.41,PayPal,1910.12,Male,Philippines,23,2,1968,2,Sunday,14,Summer,Electronics,442.62
+delivered,470.38,cash on delivery,8880.61,Male,Indonesia,18,11,2030,2,Sunday,29,Spring,Clothing,849.76
+processing,78.1,credit card,3585.33,Female,China,22,11,1921,1,Friday,40,Spring,Clothing,777.62
+shipped,860.86,credit card,2521.01,Male,Thailand,24,3,2019,3,Friday,36,Winter,Home Goods,599.73
+processing,250.95,cash on delivery,3864.54,Bigender,China,31,2,2073,2,Wednesday,11,Winter,Home Goods,78.88
+shipped,222.2,credit card,6480.96,Male,China,7,6,1933,2,Sunday,36,Fall,Electronics,246.37
+shipped,76.95,credit card,1319.55,Male,Nigeria,28,5,1966,4,Tuesday,19,Winter,Home Goods,266.59
+processing,956.78,PayPal,5189.66,Non-binary,China,28,5,2044,3,Tuesday,3,Spring,Electronics,421.41
+pending,474.65,PayPal,2564.85,Male,Japan,15,11,1961,4,Wednesday,10,Winter,Home Goods,790.19
+shipped,727.94,credit card,6256.87,Female,China,25,6,2046,1,Thursday,23,Summer,Clothing,179.88
+processing,918.61,cash on delivery,8072.33,Male,United States,7,3,1928,3,Thursday,47,Winter,Clothing,621.96
+pending,236.03,cash on delivery,3243.97,Female,Czech Republic,1,10,1974,1,Saturday,43,Summer,Electronics,534.86
+shipped,461.25,PayPal,1294.07,Male,Brazil,2,8,2000,3,Friday,43,Fall,Electronics,24.82
+pending,266.33,credit card,7483.16,Male,China,24,12,2001,2,Thursday,50,Spring,Electronics,989.43
+pending,207.01,cash on delivery,1764.95,Male,Russia,6,11,2082,2,Sunday,8,Summer,Clothing,728.45
+delivered,86.25,cash on delivery,1680.49,Female,Indonesia,28,2,1971,3,Thursday,16,Winter,Home Goods,859.26
+processing,631.62,credit card,1050.14,Female,Mauritius,27,7,2018,1,Friday,43,Winter,Clothing,74.73
+pending,857.3,cash on delivery,1662.06,Genderfluid,Brazil,14,12,1904,2,Tuesday,15,Spring,Electronics,334.39
+delivered,542.43,PayPal,8444.04,Male,Israel,11,3,2028,2,Sunday,2,Winter,Home Goods,886.86
+shipped,963.73,cash on delivery,6948.51,Female,France,12,7,1944,4,Tuesday,17,Spring,Home Goods,968.71
+pending,215.34,cash on delivery,375.04,Female,Yemen,6,9,2057,4,Tuesday,21,Fall,Electronics,582.71
+shipped,134.66,credit card,6714.88,Male,China,5,5,1903,4,Thursday,49,Winter,Home Goods,313.84
+processing,476.18,cash on delivery,8560.56,Female,Dominican Republic,19,5,1909,3,Thursday,21,Summer,Electronics,224.9
+pending,268.75,credit card,1472.19,Male,Guatemala,30,10,1954,1,Saturday,52,Summer,Home Goods,208.7
+shipped,844.34,cash on delivery,5386.81,Male,Philippines,16,4,2015,1,Wednesday,6,Winter,Electronics,882.62
+delivered,938.04,credit card,6329.07,Female,Kazakhstan,1,3,2090,3,Wednesday,12,Spring,Electronics,138.52
+delivered,447.32,PayPal,2138.63,Female,Cameroon,12,3,2055,2,Tuesday,17,Winter,Clothing,57.37
+shipped,750.06,PayPal,3389.69,Male,Egypt,8,10,2074,1,Wednesday,12,Spring,Electronics,569.34
+shipped,233.68,PayPal,4703.19,Female,Brazil,15,12,1933,3,Sunday,17,Summer,Clothing,233.63
+pending,501.79,cash on delivery,1402.62,Female,China,4,12,1947,3,Monday,30,Summer,Electronics,372.36
+delivered,501.55,cash on delivery,5646.74,Female,Indonesia,28,11,2039,4,Friday,33,Spring,Clothing,14.91
+delivered,496.57,PayPal,2286.22,Female,New Zealand,16,8,2091,4,Tuesday,15,Summer,Home Goods,529.23
+delivered,758.27,credit card,818.79,Female,China,23,11,2078,3,Monday,44,Summer,Electronics,832.94
+shipped,853.03,credit card,9376.04,Male,Nigeria,25,2,2072,1,Tuesday,49,Winter,Electronics,281.45
+processing,392.46,PayPal,7242.24,Bigender,Philippines,19,8,2097,3,Wednesday,7,Summer,Electronics,858.95
+pending,339.43,PayPal,1283.08,Female,China,17,11,1921,2,Friday,21,Fall,Home Goods,975.62
+delivered,558.75,credit card,7070.24,Male,Indonesia,22,2,2086,2,Monday,32,Fall,Home Goods,675.82
+delivered,727.75,cash on delivery,8838.01,Male,Indonesia,31,3,1986,2,Saturday,29,Summer,Electronics,345.21
+pending,103.33,credit card,8516.08,Female,South Africa,7,1,2022,1,Saturday,7,Fall,Home Goods,739.4
+shipped,513.43,PayPal,7560.93,Bigender,Sweden,8,3,2004,4,Tuesday,9,Summer,Clothing,95.57
+processing,127.17,cash on delivery,6342.45,Female,Sweden,30,9,2011,4,Wednesday,6,Summer,Electronics,831.24
+pending,990.63,PayPal,9538.5,Female,Mexico,24,9,2087,4,Tuesday,22,Winter,Clothing,443.72
+pending,751.31,PayPal,447.74,Male,Poland,8,9,1989,4,Monday,16,Summer,Home Goods,460.3
+pending,795.59,credit card,8500.38,Female,Burkina Faso,31,2,2024,1,Friday,31,Winter,Clothing,352.37
+processing,31.25,cash on delivery,5322.45,Female,China,17,4,2100,1,Sunday,5,Spring,Electronics,807.26
+shipped,518.62,PayPal,4452.91,Female,China,28,4,2064,1,Monday,6,Fall,Electronics,832.87
+shipped,558.05,PayPal,7984.5,Male,Brazil,9,11,2036,1,Thursday,20,Summer,Clothing,477.45
+processing,976.37,credit card,8776.67,Female,Portugal,6,4,1950,2,Friday,38,Fall,Electronics,646.76
+delivered,249.29,credit card,5543.64,Male,Brazil,20,5,2037,2,Friday,36,Fall,Electronics,119.51
+delivered,879.02,PayPal,9197.24,Male,Indonesia,19,4,1967,1,Wednesday,20,Summer,Electronics,961.27
+processing,532.44,PayPal,2970.77,Male,China,9,4,1936,2,Wednesday,13,Winter,Electronics,323.16
+shipped,21.47,credit card,7554.4,Male,Serbia,12,5,1957,2,Monday,19,Spring,Clothing,409.2
+processing,832.85,PayPal,59.11,Female,Jamaica,1,10,1959,4,Monday,43,Winter,Electronics,585.64
+shipped,185.16,PayPal,4029.53,Male,Uzbekistan,4,2,1931,1,Monday,47,Spring,Clothing,333.17
+pending,925.36,credit card,4679.85,Male,Philippines,17,8,2051,2,Monday,30,Summer,Electronics,398.86
+shipped,370.32,cash on delivery,286.05,Genderqueer,China,16,10,2058,1,Friday,47,Summer,Electronics,206.11
+processing,599.57,cash on delivery,3543.71,Male,Nigeria,10,12,1938,2,Thursday,51,Spring,Electronics,237.4
+processing,305.28,credit card,1664.08,Female,Indonesia,18,2,2011,4,Monday,8,Spring,Home Goods,739.2
+delivered,816.31,PayPal,1.31,Female,Vietnam,13,1,1935,2,Thursday,33,Summer,Home Goods,56.42
+pending,795.93,PayPal,2553.11,Bigender,Portugal,18,12,1925,4,Monday,12,Spring,Home Goods,134.37

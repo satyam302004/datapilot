@@ -66,7 +66,7 @@ class AutoMLEngine:
         return df.columns[-1]
 
     def _classify_problem(self, series: pd.Series) -> str:
-        if pd.api.types.is_string_dtype(series) or pd.api.types.is_categorical_dtype(series):
+        if pd.api.types.is_string_dtype(series) or isinstance(series.dtype, pd.CategoricalDtype):
             return "classification"
         if series.nunique() <= self.CLASSIFICATION_THRESHOLD_UNIQUE:
             return "classification"

@@ -205,6 +205,7 @@ async function startBattle() {
       test_size: testSize
     });
 
+    renderPreflightWarnings(result.warnings, result.suggestions);
     renderBattleResults(result.results, problemType);
     showToast(`Battle complete! ${result.results.length} models trained.`, 'success');
   } catch (e) {
@@ -219,6 +220,27 @@ async function startBattle() {
     btn.classList.remove('loading');
     btn.disabled = false;
   }
+}
+
+function renderPreflightWarnings(warnings, suggestions) {
+  if (!warnings || warnings.length === 0) return;
+
+  const resultsEl = document.getElementById('arena-results');
+  const warningHtml = `
+    <div class="glass-card no-hover mb-6 mt-6 animate-fade-in-up" style="border-color:var(--warning); background:linear-gradient(135deg, rgba(245,158,11,0.05), rgba(239,68,68,0.03))">
+      <h3 class="heading-4 mb-3" style="color:var(--warning)">Dataset Health Warnings</h3>
+      <div style="margin-bottom:12px">
+        ${warnings.map(w => `<p style="font-size:var(--text-sm); margin-bottom:6px; color:var(--text)">${w}</p>`).join('')}
+      </div>
+      ${suggestions && suggestions.length > 0 ? `
+        <div style="padding-top:8px; border-top:1px solid rgba(245,158,11,0.2)">
+          <p class="text-muted" style="font-size:var(--text-xs); margin-bottom:6px; font-weight:600">SUGGESTIONS</p>
+          ${suggestions.map(s => `<p style="font-size:var(--text-sm); margin-bottom:4px; color:var(--text-secondary)">${s}</p>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+  resultsEl.insertAdjacentHTML('afterbegin', warningHtml);
 }
 
 function renderBattleResults(results, problemType) {

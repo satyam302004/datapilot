@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from backend.db.session import get_db
 from backend.services import decision_service
+from backend.core.serialization import json_safe
 
 router = APIRouter()
 
@@ -16,7 +17,7 @@ async def get_decision_summary(model_id: str, dataset_id: str, sample_index: int
                                db: Session = Depends(get_db)):
     try:
         result = decision_service.decision_summary(dataset_id, model_id, sample_index)
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
@@ -34,7 +35,7 @@ async def prediction_insights(model_id: str, config: dict, db: Session = Depends
             sample_index=config.get("sample_index", 0),
             feature_columns=config.get("feature_columns"),
         )
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
@@ -56,7 +57,7 @@ async def what_if_analysis(model_id: str, config: dict, db: Session = Depends(ge
             sample_index=config.get("sample_index", 0),
             modified_features=modified_features,
         )
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
@@ -78,7 +79,7 @@ async def scenario_comparison(model_id: str, config: dict, db: Session = Depends
             baseline_index=config.get("baseline_index", 0),
             scenarios=scenarios,
         )
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
@@ -97,7 +98,7 @@ async def get_recommendations(model_id: str, config: dict, db: Session = Depends
             sample_index=config.get("sample_index", 0),
             business_thresholds=config.get("business_thresholds"),
         )
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
@@ -109,7 +110,7 @@ async def risk_assessment(model_id: str, dataset_id: str, sample_index: int = 0,
                           db: Session = Depends(get_db)):
     try:
         result = decision_service.risk_assessment(dataset_id, model_id, sample_index)
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:

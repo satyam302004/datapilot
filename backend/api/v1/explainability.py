@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from backend.db.session import get_db
 from backend.services import xai_service
+from backend.core.serialization import json_safe
 
 router = APIRouter()
 
@@ -21,7 +22,7 @@ async def global_explanation(model_id: str, config: dict, db: Session = Depends(
         result = xai_service.global_explanation(db, dataset_id, model_id)
         if result["status"] in ("unsupported", "unavailable", "error"):
             raise HTTPException(status_code=400, detail=result.get("reason", "Explanation not available"))
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except HTTPException:
@@ -41,7 +42,7 @@ async def local_explanation(model_id: str, config: dict, db: Session = Depends(g
         result = xai_service.local_explanation(db, dataset_id, model_id, sample_index)
         if result["status"] in ("unsupported", "unavailable", "error"):
             raise HTTPException(status_code=400, detail=result.get("reason", "Explanation not available"))
-        return result
+        return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except HTTPException:

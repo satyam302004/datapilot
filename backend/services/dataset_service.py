@@ -20,6 +20,9 @@ def register_dataset(
     description: str | None = None,
 ) -> dict:
     """Create DB record + in-memory DataFrame, return the dict the frontend expects."""
+    # Auto-clean: drop 100% null and constant columns
+    df, dropped_cols = data_processor.auto_clean(df)
+
     stats = data_processor.get_quick_stats(df)
 
     row_count = len(df)
@@ -49,11 +52,16 @@ def register_dataset(
         "db_id": ds.id,
     }
 
+    msg = f"Dataset uploaded successfully! {row_count} rows x {col_count} columns"
+    if dropped_cols:
+        msg += f" (auto-cleaned: {len(dropped_cols)} column(s) removed: {dropped_cols})"
+
     return {
         "id": dataset_id,
         "name": name,
         "stats": stats,
-        "message": f"Dataset uploaded successfully! {row_count} rows x {col_count} columns",
+        "dropped_columns": dropped_cols,
+        "message": msg,
     }
 
 
