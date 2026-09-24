@@ -251,6 +251,10 @@ function renderBattleResults(results, problemType) {
   }
 
   const winner = results[0];
+  // Track active model so the Copilot can receive model_id (XAI/model context)
+  AppState.activeModelId = winner.model_id || null;
+  AppState.activeModelName = winner.model_name || winner.model_type || null;
+  AppState.activeModelType = winner.model_type || null;
   const primaryMetric = problemType === 'classification' ? 'accuracy' : 'r2';
   const metricLabel = problemType === 'classification' ? 'Accuracy' : 'R² Score';
 

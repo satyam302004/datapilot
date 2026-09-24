@@ -60,8 +60,14 @@ const API = {
 
   // Copilot endpoints
   chatCopilot(message, context = {}) {
-    return this.request('POST', '/api/copilot/chat', { message, context });
+    // History is sent both top-level (legacy contract) and inside context.
+    return this.request('POST', '/api/copilot/chat', {
+      message,
+      context,
+      messages: context.messages || [],
+    });
   },
+  getDocuments() { return this.request('GET', '/api/copilot/documents'); },
 
   // Dashboard
   getDashboardStats() { return this.request('GET', '/api/dashboard/stats'); },

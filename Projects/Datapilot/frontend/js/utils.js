@@ -9,6 +9,10 @@ const AppState = {
   currentDatasetName: null,
   datasets: {},
   experiments: [],
+  // Active model for Copilot context (not persisted — gracefully null after refresh)
+  activeModelId: null,
+  activeModelName: null,
+  activeModelType: null,
 };
 
 // Toast notifications

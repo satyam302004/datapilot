@@ -4,10 +4,10 @@ DataPilot AI — AI Copilot API Routes
 Integrated copilot combining RAG, DataPilot context, and Ollama generation.
 """
 
-import os
+import logging
+
 import numpy as np
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Query
-from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
 from backend.db.session import get_db
@@ -16,6 +16,8 @@ from backend.stores import datasets, data_processor
 from backend.core.ai_copilot import AICopilot
 from backend.config import settings
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter()
 
 
@@ -23,19 +25,28 @@ router = APIRouter()
 async def copilot_chat(request: dict, db: Session = Depends(get_db)):
     """AI Copilot chat — RAG + DataPilot context + Ollama"""
     message = request.get("message", "")
-    context = request.get("context", {})
-    messages = request.get("messages", [])
+    context = request.get("context", {}) or {}
+    # History may arrive top-level (legacy contract) or inside context.
+    messages = request.get("messages") or context.get("messages") or []
 
     dataset_id = context.get("dataset_id")
     model_id = context.get("model_id")
 
     formatted_messages = []
-    for m in messages:
-        if isinstance(m, dict):
-            formatted_messages.append({"role": m.get("role", "user"), "content": m.get("content", "")})
+    for m in messages[-settings.COPILOT_HISTORY_LIMIT:]:
+        if not isinstance(m, dict):
+            continue
+        role = str(m.get("role", "user"))
+        role = "assistant" if role in ("assistant", "bot") else "user"
+        content = str(m.get("content", ""))[:1000]
+        if content:
+            formatted_messages.append({"role": role, "content": content})
 
-    ollama_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/api/generate")
-    ollama_model = os.getenv("OLLAMA_MODEL", "gemma3:4b-it-q4_K_M")
+    try:
+        experiments = experiment_service.list_experiments(db)[:8]
+    except Exception as e:
+        logger.warning("Failed to load experiments for copilot: %s", e)
+        experiments = []
 
     try:
         result = await rag_service.chat(
@@ -43,18 +54,20 @@ async def copilot_chat(request: dict, db: Session = Depends(get_db)):
             messages=formatted_messages,
             dataset_id=dataset_id,
             model_id=model_id,
-            ollama_url=ollama_url,
-            ollama_model=ollama_model,
+            experiments=experiments,
+            ollama_url=settings.OLLAMA_BASE_URL,
+            ollama_model=settings.OLLAMA_MODEL,
         )
         return {
             "response": result["answer"],
             "sources": result.get("sources", []),
             "categories": result.get("categories", []),
             "method": result.get("method", "unknown"),
+            "mode": result.get("mode", "unknown"),
+            "hints": result.get("hints", []),
         }
     except Exception as e:
-        import logging
-        logging.getLogger(__name__).warning(f"RAG chat failed, falling back to rules: {e}")
+        logger.warning("RAG chat failed, falling back to rules: %s", e)
 
     try:
         dataset_info = None
@@ -78,8 +91,7 @@ async def copilot_chat(request: dict, db: Session = Depends(get_db)):
                         elif isinstance(v, np.bool_):
                             row[k] = bool(v)
             except Exception as ex:
-                import logging
-                logging.getLogger(__name__).debug(f"Failed to build sample rows: {ex}")
+                logger.debug("Failed to build sample rows: %s", ex)
                 sample_rows = None
 
         recent_experiments = experiment_service.list_experiments(db)[:5]
@@ -91,11 +103,24 @@ async def copilot_chat(request: dict, db: Session = Depends(get_db)):
             sample_rows=sample_rows,
             experiments=recent_experiments,
         )
-        return {"response": response, "sources": [], "categories": [], "method": "rule_based"}
+        return {
+            "response": response,
+            "sources": [],
+            "categories": [],
+            "method": "rule_based",
+            "mode": "unknown",
+            "hints": [],
+        }
     except Exception as e:
-        import logging
-        logging.getLogger(__name__).error(f"Copilot error: {e}")
-        return {"response": "I encountered an internal error. Please try again later.", "sources": [], "categories": [], "method": "error"}
+        logger.error("Copilot error: %s", e)
+        return {
+            "response": "I encountered an internal error. Please try again later.",
+            "sources": [],
+            "categories": [],
+            "method": "error",
+            "mode": "error",
+            "hints": [],
+        }
 
 
 @router.post("/documents")
@@ -106,9 +131,9 @@ async def upload_document(file: UploadFile = File(...), dataset_id: str = Query(
         raise HTTPException(status_code=400, detail="Only PDF files are supported")
 
     content = await file.read()
-    max_size = 10 * 1024 * 1024
+    max_size = settings.MAX_DOCUMENT_SIZE_MB * 1024 * 1024
     if len(content) > max_size:
-        raise HTTPException(status_code=400, detail="File size exceeds 10MB limit")
+        raise HTTPException(status_code=400, detail=f"File size exceeds {settings.MAX_DOCUMENT_SIZE_MB}MB limit")
 
     try:
         result = rag_service.ingest_document(content, file.filename, dataset_id)
@@ -121,8 +146,7 @@ async def upload_document(file: UploadFile = File(...), dataset_id: str = Query(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        import logging
-        logging.getLogger(__name__).error(f"Document upload failed: {e}")
+        logger.error("Document upload failed: %s", e)
         raise HTTPException(status_code=500, detail="Failed to process document")
 
 
