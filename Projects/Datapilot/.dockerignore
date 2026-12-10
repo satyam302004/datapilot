@@ -1,0 +1,17 @@
+.venv/
+.venv-wsl/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.git/
+.gitignore
+uploads/
+storage/
+*.db
+*.log
+.env
+node_modules/
+.idea/
+.vscode/
