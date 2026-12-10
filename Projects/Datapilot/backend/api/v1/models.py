@@ -8,11 +8,13 @@ from fastapi import APIRouter, HTTPException, Depends, Query
 from sqlalchemy.orm import Session
 
 from backend.db.session import get_db
-from backend.services import experiment_service
+from backend.services import experiment_service, dataset_service
 from backend.stores import datasets, trained_models, ml_engine
 from backend.core.preflight import preflight_checks
 from backend.core.automl_engine import AutoMLEngine
 from backend.core.evaluation_engine import EvaluationEngine
+from backend.core.model_storage import save_model
+from backend.db.repositories import model_metadata_repo
 
 router = APIRouter()
 
@@ -35,14 +37,15 @@ async def available_models(problem_type: str = Query(default="classification")):
 async def detect_problem(
     dataset_id: str = Query(...),
     target_column: str | None = Query(default=None),
+    db: Session = Depends(get_db),
 ):
     """Detect the problem type (and optionally suggest a target) for a dataset.
 
     Reuses the existing AutoML detection logic — no new detection rules.
     """
-    if dataset_id not in datasets:
+    df = dataset_service.get_df(db, dataset_id)
+    if df is None:
         raise HTTPException(status_code=404, detail="Dataset not found")
-    df = datasets[dataset_id]["df"]
     try:
         result = AutoMLEngine().detect_problem(df, target_column=target_column)
     except ValueError as e:
@@ -60,12 +63,14 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
     """Train a model with given configuration"""
     try:
         dataset_id = config.get("dataset_id")
-        if dataset_id not in datasets:
+        df = dataset_service.get_df(db, dataset_id)
+        if df is None:
             raise HTTPException(status_code=404, detail="Dataset not found")
 
-        df = datasets[dataset_id]["df"]
         target_column = config.get("target_column")
         feature_columns = config.get("feature_columns")
+        model_type = config.get("model_type", "random_forest")
+        problem_type = config.get("problem_type", "classification")
 
         # Run pre-flight checks
         checks = preflight_checks(df, target_column, feature_columns)
@@ -74,8 +79,8 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
             df=df,
             target_column=target_column,
             feature_columns=feature_columns,
-            model_type=config.get("model_type", "random_forest"),
-            problem_type=config.get("problem_type", "classification"),
+            model_type=model_type,
+            problem_type=problem_type,
             test_size=config.get("test_size", 0.2),
             hyperparams=config.get("hyperparams", {}),
         )
@@ -87,13 +92,27 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
             db=db,
             model_id=model_id,
             dataset_name=datasets[dataset_id]["name"],
-            model_type=config.get("model_type", "random_forest"),
-            problem_type=config.get("problem_type", "classification"),
+            model_type=model_type,
+            problem_type=problem_type,
             metrics=result["metrics"],
             params=config.get("hyperparams", {}),
             feature_columns=feature_columns or [],
             target_column=target_column or "",
             dataset_id=dataset_id,
+        )
+
+        # Persist the artifact to disk + DB so it survives a restart,
+        # matching how AutoML already persists its best model.
+        artifact_path = save_model(result["model_obj"], dataset_id, model_id)
+        model_metadata_repo.create_model_metadata(
+            db,
+            experiment_id=model_id,
+            dataset_id=dataset_id,
+            model_name=model_type,
+            problem_type=problem_type,
+            target_column=target_column or "",
+            metrics=result["metrics"],
+            artifact_path=artifact_path,
         )
 
         return {
@@ -120,10 +139,10 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
     """Train and compare multiple models"""
     try:
         dataset_id = config.get("dataset_id")
-        if dataset_id not in datasets:
+        df = dataset_service.get_df(db, dataset_id)
+        if df is None:
             raise HTTPException(status_code=404, detail="Dataset not found")
 
-        df = datasets[dataset_id]["df"]
         target_column = config.get("target_column")
         feature_columns = config.get("feature_columns")
         model_types = config.get("model_types", ["random_forest", "logistic_regression"])
@@ -143,7 +162,8 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
 
         for r in results:
             model_id = str(uuid.uuid4())[:8]
-            trained_models[model_id] = r.pop("model_obj", None)
+            model_obj = r.pop("model_obj", None)
+            trained_models[model_id] = model_obj
             r["model_id"] = model_id
             experiment_service.log_experiment(
                 db=db,
@@ -157,6 +177,21 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
                 target_column=target_column or "",
                 dataset_id=dataset_id,
             )
+
+            if model_obj is not None:
+                # Persist the artifact to disk + DB so it survives a
+                # restart, matching how AutoML already persists its model.
+                artifact_path = save_model(model_obj, dataset_id, model_id)
+                model_metadata_repo.create_model_metadata(
+                    db,
+                    experiment_id=model_id,
+                    dataset_id=dataset_id,
+                    model_name=r["model_type"],
+                    problem_type=problem_type,
+                    target_column=target_column or "",
+                    metrics=r["metrics"],
+                    artifact_path=artifact_path,
+                )
 
         successful = [r for r in results if not r.get("error")]
         return {

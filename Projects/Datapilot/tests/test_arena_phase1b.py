@@ -58,6 +58,9 @@ def client():
     from fastapi.testclient import TestClient
 
     mock_session = MagicMock(spec=Session)
+    # DB lookups (e.g. dataset_service.get_df's restart-recovery fallback)
+    # must see "not found" by default, not an auto-generated truthy Mock.
+    mock_session.query.return_value.filter.return_value.first.return_value = None
     app.dependency_overrides[get_db] = lambda: mock_session
     yield TestClient(app)
     app.dependency_overrides.pop(get_db, None)

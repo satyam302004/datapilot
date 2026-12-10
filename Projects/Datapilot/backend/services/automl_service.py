@@ -3,10 +3,9 @@ AutoML Service — Orchestration layer for AutoML runs.
 """
 
 import uuid
-import os
-import joblib
 
-from backend.stores import datasets
+from backend.stores import datasets, trained_models
+from backend.services import dataset_service
 from backend.core.automl_engine import AutoMLEngine
 from backend.core.model_storage import save_model
 from backend.db.repositories import experiment_repo, model_metadata_repo
@@ -16,10 +15,10 @@ def run_automl(db, dataset_id: str, target_column: str | None = None,
                problem_type: str | None = None, primary_metric: str | None = None,
                test_size: float = 0.2) -> dict:
 
-    if dataset_id not in datasets:
-        raise ValueError(f"Dataset '{dataset_id}' not found in memory")
+    df = dataset_service.get_df(db, dataset_id)
+    if df is None:
+        raise ValueError(f"Dataset '{dataset_id}' not found")
 
-    df = datasets[dataset_id]["df"]
     engine = AutoMLEngine()
     result = engine.run(df, target_column, problem_type, primary_metric, test_size)
 
@@ -32,6 +31,7 @@ def run_automl(db, dataset_id: str, target_column: str | None = None,
     if best_model_obj:
         exp = experiment_repo.create_experiment(
             db,
+            id=run_id,
             model_id=run_id,
             dataset_id=dataset_id,
             dataset_name=datasets[dataset_id]["name"],
@@ -43,6 +43,7 @@ def run_automl(db, dataset_id: str, target_column: str | None = None,
             target_column=result["target"],
         )
         experiment_id = exp.id
+        trained_models[run_id] = best_model_obj
 
         artifact_path = save_model(best_model_obj, dataset_id, experiment_id)
         model_metadata_repo.create_model_metadata(

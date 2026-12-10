@@ -19,9 +19,16 @@ def log_experiment(
     target_column: str,
     dataset_id: str | None = None,
 ) -> dict:
-    """Create a persistent experiment record."""
+    """Create a persistent experiment record.
+
+    Sets the Experiment's primary key to model_id (not just the separate
+    model_id column) so a model_id can always be used to look the
+    experiment back up directly by id — needed for XAI, decision
+    intelligence and ModelMetadata lookups that are keyed by model_id.
+    """
     exp = experiment_repo.create_experiment(
         db,
+        id=model_id,
         model_id=model_id,
         dataset_id=dataset_id,
         dataset_name=dataset_name,

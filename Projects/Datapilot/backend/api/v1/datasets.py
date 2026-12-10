@@ -17,36 +17,57 @@ from backend.stores import datasets, data_processor
 
 router = APIRouter()
 
+ALLOWED_EXTENSIONS = {".csv", ".xlsx", ".xls"}
+MAX_UPLOAD_BYTES = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
+
 
 @router.post("/upload")
 async def upload_dataset(file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Upload and parse a CSV/Excel dataset"""
     try:
-        content = await file.read()
+        # Strip any directory components (Windows or POSIX separators) so a
+        # crafted filename like "../../x.csv" can't write outside UPLOAD_DIR.
+        raw_name = file.filename or "upload"
+        safe_name = os.path.basename(raw_name.replace("\\", "/")) or "upload"
+        ext = Path(safe_name).suffix.lower()
+        if ext not in ALLOWED_EXTENSIONS:
+            raise HTTPException(status_code=400, detail="Unsupported file format. Use CSV or Excel.")
 
-        # Save file to disk
+        # Read in bounded chunks so an oversized body can't exhaust memory.
+        chunks = []
+        total = 0
+        while True:
+            chunk = await file.read(1024 * 1024)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > MAX_UPLOAD_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail=f"File too large. Maximum size is {settings.MAX_UPLOAD_SIZE_MB}MB.",
+                )
+            chunks.append(chunk)
+        content = b"".join(chunks)
+
         dataset_id = uuid.uuid4().hex[:12]
-        file_path = settings.UPLOAD_DIR / f"{dataset_id}_{file.filename}"
+        file_path = settings.UPLOAD_DIR / f"{dataset_id}_{safe_name}"
         with open(file_path, "wb") as f:
             f.write(content)
 
-        # Parse dataset
-        if file.filename.endswith(".csv"):
+        if ext == ".csv":
             df = pd.read_csv(file_path)
-        elif file.filename.endswith((".xlsx", ".xls")):
-            df = pd.read_excel(file_path)
         else:
-            raise HTTPException(status_code=400, detail="Unsupported file format. Use CSV or Excel.")
+            df = pd.read_excel(file_path)
 
         return dataset_service.register_dataset(
             db=db,
             dataset_id=dataset_id,
-            name=file.filename,
+            name=safe_name,
             df=df,
             file_path=str(file_path),
-            file_name=file.filename,
+            file_name=safe_name,
             file_size=len(content),
-            file_type=file.filename.rsplit(".", 1)[-1] if "." in file.filename else None,
+            file_type=ext.lstrip("."),
         )
     except HTTPException:
         raise
@@ -115,12 +136,9 @@ async def load_sample_dataset(name: str, db: Session = Depends(get_db)):
 @router.get("/{dataset_id}/eda")
 async def get_eda(dataset_id: str, db: Session = Depends(get_db)):
     """Get full auto-EDA for a dataset"""
-    if dataset_id not in datasets:
-        ds = dataset_service.get_dataset_db(db, dataset_id)
-        if not ds:
-            raise HTTPException(status_code=404, detail="Dataset not found")
-
-    df = datasets[dataset_id]["df"]
+    df = dataset_service.get_df(db, dataset_id)
+    if df is None:
+        raise HTTPException(status_code=404, detail="Dataset not found")
     eda = data_processor.full_eda(df)
     return eda
 
@@ -128,12 +146,9 @@ async def get_eda(dataset_id: str, db: Session = Depends(get_db)):
 @router.get("/{dataset_id}/columns")
 async def get_columns(dataset_id: str, db: Session = Depends(get_db)):
     """Get column information for a dataset"""
-    if dataset_id not in datasets:
-        ds = dataset_service.get_dataset_db(db, dataset_id)
-        if not ds:
-            raise HTTPException(status_code=404, detail="Dataset not found")
-
-    df = datasets[dataset_id]["df"]
+    df = dataset_service.get_df(db, dataset_id)
+    if df is None:
+        raise HTTPException(status_code=404, detail="Dataset not found")
     columns = data_processor.get_column_info(df)
     return {"columns": columns}
 
@@ -141,12 +156,9 @@ async def get_columns(dataset_id: str, db: Session = Depends(get_db)):
 @router.get("/{dataset_id}/preview")
 async def preview_data(dataset_id: str, rows: int = Query(default=20, le=100), db: Session = Depends(get_db)):
     """Get a preview of the dataset rows"""
-    if dataset_id not in datasets:
-        ds = dataset_service.get_dataset_db(db, dataset_id)
-        if not ds:
-            raise HTTPException(status_code=404, detail="Dataset not found")
-
-    df = datasets[dataset_id]["df"]
+    df = dataset_service.get_df(db, dataset_id)
+    if df is None:
+        raise HTTPException(status_code=404, detail="Dataset not found")
     preview = df.head(rows).fillna("null")
     return {
         "columns": list(df.columns),

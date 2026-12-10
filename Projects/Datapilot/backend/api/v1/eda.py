@@ -16,12 +16,9 @@ router = APIRouter()
 @router.post("/dataset/{dataset_id}")
 async def run_eda(dataset_id: str, db: Session = Depends(get_db)):
     """Run full EDA on an uploaded dataset."""
-    if dataset_id not in datasets:
-        ds = dataset_service.get_dataset_db(db, dataset_id)
-        if not ds:
-            raise HTTPException(status_code=404, detail="Dataset not found")
-
-    df = datasets[dataset_id]["df"]
+    df = dataset_service.get_df(db, dataset_id)
+    if df is None:
+        raise HTTPException(status_code=404, detail="Dataset not found")
     result = eda_service.run_eda(df)
     result["dataset_id"] = dataset_id
     result["name"] = datasets[dataset_id].get("name", "")

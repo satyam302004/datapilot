@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     DOCUMENT_STORAGE_DIR: str = ""
     MAX_DOCUMENT_SIZE_MB: int = 10
 
+    # Dataset uploads
+    MAX_UPLOAD_SIZE_MB: int = 50
+
     # Paths
     BASE_DIR: Path = Path(__file__).parent.parent
     FRONTEND_DIR: Path = Path(__file__).parent.parent / "frontend"

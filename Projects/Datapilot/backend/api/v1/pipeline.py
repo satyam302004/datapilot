@@ -17,10 +17,10 @@ async def execute_pipeline(config: dict, db: Session = Depends(get_db)):
     """Execute a complete preprocessing pipeline"""
     try:
         dataset_id = config.get("dataset_id")
-        if dataset_id not in datasets:
+        df = dataset_service.get_df(db, dataset_id)
+        if df is None:
             raise HTTPException(status_code=404, detail="Dataset not found")
-
-        df = datasets[dataset_id]["df"].copy()
+        df = df.copy()
         steps = config.get("steps", [])
 
         for step in steps:

@@ -2,6 +2,7 @@
 Dataset Service — bridges API layer, DB, and in-memory DataFrames.
 """
 
+import pandas as pd
 from sqlalchemy.orm import Session
 
 from backend.db.repositories import dataset_repo
@@ -63,6 +64,40 @@ def register_dataset(
         "dropped_columns": dropped_cols,
         "message": msg,
     }
+
+
+def get_df(db: Session, dataset_id: str):
+    """Return the dataset's DataFrame, reloading it from disk (or
+    regenerating it, for a built-in sample) if the process restarted
+    and the in-memory store no longer has it. Returns None if the
+    dataset doesn't exist at all.
+    """
+    entry = datasets.get(dataset_id)
+    if entry is not None:
+        return entry["df"]
+
+    ds = dataset_repo.get_dataset(db, dataset_id)
+    if not ds:
+        return None
+
+    import os
+    if ds.file_path and os.path.exists(ds.file_path):
+        if ds.file_path.lower().endswith((".xlsx", ".xls")):
+            df = pd.read_excel(ds.file_path)
+        else:
+            df = pd.read_csv(ds.file_path)
+    else:
+        # No file on disk (e.g. a built-in sample) — regenerate by name.
+        df, _ = data_processor.load_sample_dataset(ds.name)
+
+    datasets[dataset_id] = {
+        "id": dataset_id,
+        "name": ds.name,
+        "df": df,
+        "file_path": ds.file_path,
+        "db_id": ds.id,
+    }
+    return df
 
 
 def get_dataset_db(db: Session, dataset_id: str):

@@ -3,6 +3,7 @@ Report Service — Generates JSON and PDF reports from business intelligence.
 """
 
 import os
+import re
 import json
 from datetime import datetime, timezone
 from backend.config import settings
@@ -15,10 +16,13 @@ def _ensure_reports_dir():
     os.makedirs(REPORTS_DIR, exist_ok=True)
 
 
+def _safe_id(dataset_id: str) -> str:
+    return "".join(c if c.isalnum() else "_" for c in dataset_id)
+
+
 def _safe_filename(dataset_id: str) -> str:
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    safe_id = "".join(c if c.isalnum() else "_" for c in dataset_id)
-    return f"datapilot_report_{safe_id}_{ts}"
+    return f"datapilot_report_{_safe_id(dataset_id)}_{ts}"
 
 
 # ------------------------------------------------------------------
@@ -255,8 +259,13 @@ def generate_pdf_report(dataset_id: str, model_id: str = None, db=None) -> str:
 
 def get_report_path(dataset_id: str, model_id: str = None) -> str | None:
     _ensure_reports_dir()
-    prefix = f"datapilot_report_{dataset_id}"
+    # Match the exact sanitized dataset_id segment (not just a string prefix,
+    # which would also match e.g. dataset_id "abc" against a report for
+    # "abc123"), and sanitize the same way _safe_filename does.
+    pattern = re.compile(
+        rf"^datapilot_report_{re.escape(_safe_id(dataset_id))}_\d{{8}}_\d{{6}}\.pdf$"
+    )
     for f in sorted(os.listdir(REPORTS_DIR), reverse=True):
-        if f.startswith(prefix) and f.endswith(".pdf"):
+        if pattern.match(f):
             return os.path.join(REPORTS_DIR, f)
     return None
