@@ -28,6 +28,7 @@ async def run_automl(config: dict, db: Session = Depends(get_db)):
             problem_type=config.get("problem_type"),
             primary_metric=config.get("primary_metric"),
             test_size=config.get("test_size", 0.2),
+            auto_tune=config.get("auto_tune", False),
         )
         return result
     except ValueError as e:

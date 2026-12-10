@@ -6,7 +6,6 @@ Converts raw model predictions into actionable intelligence.
 
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
 
 
 class DecisionEngine:
@@ -139,7 +138,7 @@ class DecisionEngine:
 
     @staticmethod
     def what_if(model, original_row: dict, modified_features: dict,
-                feature_columns: list, problem_type: str, label_encoders: dict | None = None) -> dict:
+                feature_columns: list, problem_type: str) -> dict:
         for f in modified_features:
             if f not in feature_columns:
                 raise ValueError(f"Feature '{f}' not found. Available: {feature_columns}")
@@ -147,8 +146,8 @@ class DecisionEngine:
         original_input = {f: original_row.get(f, 0) for f in feature_columns}
         new_input = {**original_input, **modified_features}
 
-        original_pred = DecisionEngine._single_predict(model, original_input, feature_columns, problem_type, label_encoders)
-        new_pred = DecisionEngine._single_predict(model, new_input, feature_columns, problem_type, label_encoders)
+        original_pred = DecisionEngine._single_predict(model, original_input, feature_columns, problem_type)
+        new_pred = DecisionEngine._single_predict(model, new_input, feature_columns, problem_type)
 
         changed = []
         for f in modified_features:
@@ -175,19 +174,11 @@ class DecisionEngine:
 
     @staticmethod
     def _single_predict(model, row_dict: dict, feature_columns: list,
-                        problem_type: str, label_encoders: dict | None = None) -> dict:
+                        problem_type: str) -> dict:
+        # Categorical columns are left as-is: a Pipeline-wrapped model
+        # encodes them itself; a bare model (as in tests) here only ever
+        # sees purely numeric columns.
         X = pd.DataFrame([{f: row_dict.get(f, 0) for f in feature_columns}])
-
-        for col in X.select_dtypes(include=["object", "category", "string"]).columns:
-            if label_encoders and col in label_encoders:
-                le = label_encoders[col]
-                val = str(X[col].iloc[0])
-                if val in le.classes_:
-                    X[col] = le.transform([val])[0]
-                else:
-                    X[col] = 0
-            else:
-                X[col] = 0
 
         for col in X.select_dtypes(include=[np.number]).columns:
             X[col] = pd.to_numeric(X[col], errors='coerce').fillna(0)
@@ -228,10 +219,9 @@ class DecisionEngine:
 
     @staticmethod
     def compare_scenarios(model, baseline_row: dict, scenarios: list[dict],
-                          feature_columns: list, problem_type: str,
-                          label_encoders: dict | None = None) -> dict:
+                          feature_columns: list, problem_type: str) -> dict:
         baseline = DecisionEngine._single_predict(
-            model, baseline_row, feature_columns, problem_type, label_encoders
+            model, baseline_row, feature_columns, problem_type
         )
 
         results = []
@@ -239,7 +229,7 @@ class DecisionEngine:
             name = scenario.get("name", "Unnamed")
             changes = scenario.get("changes", {})
             what_if = DecisionEngine.what_if(
-                model, baseline_row, changes, feature_columns, problem_type, label_encoders
+                model, baseline_row, changes, feature_columns, problem_type
             )
 
             diff_from_baseline = None

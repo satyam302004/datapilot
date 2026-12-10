@@ -6,6 +6,7 @@ from backend.stores import trained_models
 from backend.services import dataset_service, experiment_service
 from backend.core.xai_engine import XAIEngine
 from backend.core.model_storage import load_model
+from backend.core.model_pipeline import unwrap_pipeline, transform_features
 from backend.db.repositories import model_metadata_repo
 
 
@@ -37,9 +38,11 @@ def global_explanation(db, dataset_id: str, model_id: str, model_obj=None) -> di
 
     target_column = _resolve_target_column(db, model_id)
     feature_cols = [c for c in df.columns if c != target_column]
-    X = df[feature_cols].select_dtypes(include=["number"]).fillna(0)
+    raw_X = df[feature_cols]
+    estimator, _ = unwrap_pipeline(model_obj)
+    X = transform_features(model_obj, raw_X)
 
-    result = XAIEngine.global_explanation(model_obj, X, list(X.columns), dataset_id, model_id)
+    result = XAIEngine.global_explanation(estimator, X, list(X.columns), dataset_id, model_id)
 
     if result["status"] == "success":
         model_metadata_repo.update_shap_path(db, model_id, result.get("artifact_path"))
@@ -57,6 +60,8 @@ def local_explanation(db, dataset_id: str, model_id: str, sample_index: int,
 
     target_column = _resolve_target_column(db, model_id)
     feature_cols = [c for c in df.columns if c != target_column]
-    X = df[feature_cols].select_dtypes(include=["number"]).fillna(0)
+    raw_X = df[feature_cols]
+    estimator, _ = unwrap_pipeline(model_obj)
+    X = transform_features(model_obj, raw_X)
 
-    return XAIEngine.local_explanation(model_obj, X, sample_index, list(X.columns), model_id, dataset_id, target_names)
+    return XAIEngine.local_explanation(estimator, X, sample_index, list(X.columns), model_id, dataset_id, target_names, display_df=raw_X)

@@ -110,7 +110,7 @@ class AutoMLEngine:
 
     def run(self, df: pd.DataFrame, target_column: str | None = None,
             problem_type: str | None = None, primary_metric: str | None = None,
-            test_size: float = 0.2) -> dict:
+            test_size: float = 0.2, auto_tune: bool = False) -> dict:
 
         if len(df) < self.MIN_ROWS_FOR_TRAINING:
             raise ValueError(f"Dataset too small for training: {len(df)} rows (min {self.MIN_ROWS_FOR_TRAINING})")
@@ -145,6 +145,21 @@ class AutoMLEngine:
                 results.append({"model_type": model_type, "error": str(e), "metrics": {}})
 
         ranked = EvaluationEngine.rank_models(results, pt, primary)
+
+        # Re-tune only the winning candidate's hyperparameters — tuning
+        # every screened model would multiply runtime by the search size.
+        if auto_tune and ranked and not ranked[0].get("error"):
+            winner_type = ranked[0]["model_type"]
+            try:
+                tuned = self.ml_engine.train_model(
+                    df=df, target_column=target, feature_columns=feature_columns,
+                    model_type=winner_type, problem_type=pt, test_size=test_size,
+                    auto_tune=True,
+                )
+                ranked[0] = tuned
+                ranked = EvaluationEngine.rank_models(ranked, pt, primary)
+            except Exception:
+                pass
 
         return {
             "problem_type": pt,

@@ -85,6 +85,7 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
             problem_type=problem_type,
             test_size=config.get("test_size", 0.2),
             hyperparams=config.get("hyperparams", {}),
+            auto_tune=config.get("auto_tune", False),
         )
 
         model_id = uuid.uuid4().hex[:12]
@@ -125,6 +126,7 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
             "confusion_matrix": result.get("confusion_matrix"),
             "classification_report": result.get("classification_report"),
             "predictions_sample": result.get("predictions_sample", []),
+            "best_params": result.get("best_params"),
             "warnings": checks["warnings"],
             "suggestions": checks["suggestions"],
             "preflight_info": checks["info"],

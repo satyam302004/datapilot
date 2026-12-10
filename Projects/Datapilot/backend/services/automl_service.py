@@ -13,14 +13,14 @@ from backend.db.repositories import experiment_repo, model_metadata_repo
 
 def run_automl(db, dataset_id: str, target_column: str | None = None,
                problem_type: str | None = None, primary_metric: str | None = None,
-               test_size: float = 0.2) -> dict:
+               test_size: float = 0.2, auto_tune: bool = False) -> dict:
 
     df = dataset_service.get_df(db, dataset_id)
     if df is None:
         raise ValueError(f"Dataset '{dataset_id}' not found")
 
     engine = AutoMLEngine()
-    result = engine.run(df, target_column, problem_type, primary_metric, test_size)
+    result = engine.run(df, target_column, problem_type, primary_metric, test_size, auto_tune)
 
     best_result = result["results"][0] if result["results"] and not result["results"][0].get("error") else None
     best_model_obj = best_result.get("model_obj") if best_result else None
@@ -38,7 +38,7 @@ def run_automl(db, dataset_id: str, target_column: str | None = None,
             model_type=best_result.get("model_type", "unknown"),
             problem_type=result["problem_type"],
             metrics=best_result.get("metrics", {}),
-            params={},
+            params=best_result.get("best_params") or {},
             feature_columns=result["features_used"],
             target_column=result["target"],
         )

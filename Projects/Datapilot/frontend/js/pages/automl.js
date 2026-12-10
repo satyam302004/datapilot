@@ -46,6 +46,10 @@ async function renderAutoML(container) {
               <input type="number" id="automl-test-size" class="form-input" value="0.2" min="0.1" max="0.5" step="0.05">
             </div>
           </div>
+          <label class="flex items-center gap-2 mb-4" style="font-size:var(--text-sm)">
+            <input type="checkbox" id="automl-auto-tune">
+            Tune hyperparameters for the winning model (slower, often more accurate)
+          </label>
           <button class="btn btn-gradient btn-lg" onclick="runAutoMLJob()" id="automl-run-btn">Run AutoML</button>
         </div>
 
@@ -76,13 +80,14 @@ async function runAutoMLJob() {
   const target = document.getElementById('automl-target')?.value || null;
   const problemType = document.getElementById('automl-problem-type')?.value || null;
   const testSize = parseFloat(document.getElementById('automl-test-size')?.value) || 0.2;
+  const autoTune = document.getElementById('automl-auto-tune')?.checked || false;
 
   btn.classList.add('loading');
   btn.disabled = true;
   resultsEl.innerHTML = `
     <div class="text-center p-6">
       <div class="loading-dots"><span></span><span></span><span></span></div>
-      <p class="text-secondary mt-3" style="font-size:var(--text-sm)">Training every candidate model — this can take a moment…</p>
+      <p class="text-secondary mt-3" style="font-size:var(--text-sm)">Training every candidate model${autoTune ? ', then tuning the winner' : ''} — this can take a moment…</p>
     </div>
   `;
 
@@ -92,6 +97,7 @@ async function runAutoMLJob() {
       target_column: target,
       problem_type: problemType,
       test_size: testSize,
+      auto_tune: autoTune,
     });
     renderAutoMLResult(result);
     showToast(`AutoML complete — best model: ${result.best_model || 'none'}`, 'success');
@@ -115,6 +121,8 @@ function renderAutoMLResult(result) {
   const successResults = allResults.filter(r => !r.error);
   const failedResults = allResults.filter(r => r.error);
   const primary = result.primary_metric;
+  const winner = successResults.find(r => r.model_type === result.best_model);
+  const bestParams = winner && winner.best_params;
 
   el.innerHTML = `
     <div class="glass-card no-hover mb-6 animate-fade-in-up" style="border-color:var(--success)">
@@ -125,6 +133,7 @@ function renderAutoMLResult(result) {
         <div class="stat-card"><div class="stat-card-label">Models Tested</div><div class="stat-card-value gradient">${result.models_tested ?? 0}</div></div>
         <div class="stat-card"><div class="stat-card-label">Primary Metric</div><div class="stat-card-value">${_escapeHtmlForMarkdown(String(primary ?? ''))}</div></div>
       </div>
+      ${bestParams ? `<p class="text-secondary mt-3" style="font-size:var(--text-sm)">Tuned hyperparameters: ${_escapeHtmlForMarkdown(JSON.stringify(bestParams))}</p>` : ''}
     </div>
 
     <div class="glass-card no-hover mb-6">

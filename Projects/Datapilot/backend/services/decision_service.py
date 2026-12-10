@@ -9,6 +9,7 @@ from backend.stores import datasets, trained_models
 from backend.core.decision_engine import DecisionEngine
 from backend.core.recommendation_engine import RecommendationEngine
 from backend.core.model_storage import load_model
+from backend.core.model_pipeline import unwrap_pipeline, transform_features
 from backend.db.repositories import experiment_repo, model_metadata_repo
 
 
@@ -229,9 +230,10 @@ def get_recommendations(dataset_id: str, model_id: str, sample_index: int = 0,
     else:
         risk = DecisionEngine.risk_score(0.5)
 
+    estimator, _ = unwrap_pipeline(model)
     feature_importance = []
-    if hasattr(model, "feature_importances_"):
-        importances = model.feature_importances_
+    if hasattr(estimator, "feature_importances_"):
+        importances = estimator.feature_importances_
         for fname, imp in zip(feature_cols, importances):
             feature_importance.append({"feature": fname, "importance": round(float(imp), 6)})
         feature_importance.sort(key=lambda x: x["importance"], reverse=True)
@@ -239,8 +241,8 @@ def get_recommendations(dataset_id: str, model_id: str, sample_index: int = 0,
     shap_contributions = None
     try:
         from backend.core.xai_engine import XAIEngine
-        if XAIEngine.is_supported(model):
-            shap_result = XAIEngine.global_explanation(model, X, feature_cols, dataset_id, model_id)
+        if XAIEngine.is_supported(estimator):
+            shap_result = XAIEngine.global_explanation(estimator, transform_features(model, X), feature_cols, dataset_id, model_id)
             if shap_result["status"] == "success":
                 shap_contributions = shap_result["feature_importance"]
     except Exception:
@@ -294,9 +296,10 @@ def decision_summary(dataset_id: str, model_id: str, sample_index: int = 0) -> d
         risk = DecisionEngine.risk_score(0.5)
         pred_result = {"prediction": prediction}
 
+    estimator, _ = unwrap_pipeline(model)
     feature_importance = []
-    if hasattr(model, "feature_importances_"):
-        importances = model.feature_importances_
+    if hasattr(estimator, "feature_importances_"):
+        importances = estimator.feature_importances_
         for fname, imp in zip(feature_cols, importances):
             feature_importance.append({"feature": fname, "importance": round(float(imp), 6)})
         feature_importance.sort(key=lambda x: x["importance"], reverse=True)
@@ -304,8 +307,8 @@ def decision_summary(dataset_id: str, model_id: str, sample_index: int = 0) -> d
     shap_contributions = None
     try:
         from backend.core.xai_engine import XAIEngine
-        if XAIEngine.is_supported(model):
-            shap_result = XAIEngine.global_explanation(model, X, feature_cols, dataset_id, model_id)
+        if XAIEngine.is_supported(estimator):
+            shap_result = XAIEngine.global_explanation(estimator, transform_features(model, X), feature_cols, dataset_id, model_id)
             if shap_result["status"] == "success":
                 shap_contributions = shap_result["feature_importance"]
     except Exception:

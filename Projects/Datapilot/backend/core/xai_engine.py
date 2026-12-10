@@ -107,7 +107,8 @@ class XAIEngine:
 
     @staticmethod
     def local_explanation(model, X: pd.DataFrame, sample_index: int, feature_names: list[str],
-                          model_id: str, dataset_id: str, target_names: list[str] | None = None) -> dict:
+                          model_id: str, dataset_id: str, target_names: list[str] | None = None,
+                          display_df: pd.DataFrame | None = None) -> dict:
         if not HAS_SHAP:
             return {"status": "unavailable", "reason": "SHAP not installed"}
         if not XAIEngine.is_supported(model):
@@ -127,11 +128,12 @@ class XAIEngine:
             else:
                 sv = shap_values[0]
 
+            display = display_df if display_df is not None else X
             contributions = []
             for name, val in zip(feature_names, sv):
                 contributions.append({
                     "feature": name,
-                    "value": round(float(X.iloc[sample_index][name]), 6) if pd.api.types.is_numeric_dtype(X[name]) else str(X.iloc[sample_index][name]),
+                    "value": round(float(display.iloc[sample_index][name]), 6) if pd.api.types.is_numeric_dtype(display[name]) else str(display.iloc[sample_index][name]),
                     "shap_value": round(float(val), 6),
                     "direction": "positive" if val > 0 else "negative",
                 })

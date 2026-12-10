@@ -4,8 +4,9 @@ ML Engine — Handles model training, evaluation, and comparison
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.preprocessing import LabelEncoder, StandardScaler
+from sklearn.model_selection import train_test_split, cross_val_score, RandomizedSearchCV
+from sklearn.preprocessing import LabelEncoder
+from sklearn.pipeline import Pipeline
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     confusion_matrix, classification_report, roc_auc_score,
@@ -22,6 +23,8 @@ from sklearn.svm import SVC, SVR
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.naive_bayes import GaussianNB
 import time
+
+from backend.core.model_pipeline import TabularPreprocessor
 
 try:
     from xgboost import XGBClassifier, XGBRegressor
@@ -60,31 +63,45 @@ class MLEngine:
         "svr": ("Support Vector Regressor", SVR, {}),
         "knn": ("K-Nearest Neighbors", KNeighborsRegressor, {"n_neighbors": 5}),
     }
-    
+
+    # Small, bounded search spaces for optional RandomizedSearchCV tuning.
+    # Kept intentionally tiny so a tuned run stays fast in CI and in AutoML's
+    # single-candidate re-tune pass.
+    PARAM_GRIDS = {
+        "random_forest": {"model__n_estimators": [50, 100, 200], "model__max_depth": [None, 5, 10, 20]},
+        "gradient_boosting": {"model__n_estimators": [50, 100, 200], "model__learning_rate": [0.01, 0.1, 0.2], "model__max_depth": [2, 3, 5]},
+        "decision_tree": {"model__max_depth": [None, 5, 10, 20], "model__min_samples_split": [2, 5, 10]},
+        "adaboost": {"model__n_estimators": [50, 100, 200], "model__learning_rate": [0.5, 1.0, 1.5]},
+        "logistic_regression": {"model__C": [0.01, 0.1, 1.0, 10.0]},
+        "ridge": {"model__alpha": [0.1, 1.0, 10.0, 100.0]},
+        "lasso": {"model__alpha": [0.001, 0.01, 0.1, 1.0]},
+        "knn": {"model__n_neighbors": [3, 5, 7, 11]},
+        "svm": {"model__C": [0.1, 1.0, 10.0], "model__kernel": ["rbf", "linear"]},
+        "svr": {"model__C": [0.1, 1.0, 10.0], "model__kernel": ["rbf", "linear"]},
+    }
+
     def __init__(self):
         if HAS_XGBOOST:
             self.CLASSIFIERS["xgboost"] = ("XGBoost", XGBClassifier, {"n_estimators": 100, "random_state": 42, "eval_metric": "logloss"})
             self.REGRESSORS["xgboost"] = ("XGBoost", XGBRegressor, {"n_estimators": 100, "random_state": 42})
+            self.PARAM_GRIDS["xgboost"] = {"model__n_estimators": [50, 100, 200], "model__max_depth": [3, 5, 7], "model__learning_rate": [0.01, 0.1, 0.2]}
         if HAS_LIGHTGBM:
             self.CLASSIFIERS["lightgbm"] = ("LightGBM", LGBMClassifier, {"n_estimators": 100, "random_state": 42, "verbose": -1})
             self.REGRESSORS["lightgbm"] = ("LightGBM", LGBMRegressor, {"n_estimators": 100, "random_state": 42, "verbose": -1})
-    
-    def _prepare_data(self, df, target_column, feature_columns, problem_type):
-        """Prepare data for training"""
+            self.PARAM_GRIDS["lightgbm"] = {"model__n_estimators": [50, 100, 200], "model__max_depth": [-1, 5, 10], "model__learning_rate": [0.01, 0.1, 0.2]}
+
+    def _prepare_target(self, df, target_column, feature_columns, problem_type):
+        """Split out raw X/y. No imputation, encoding, or scaling here —
+        those are fit inside the Pipeline on the train fold only, so they
+        never leak test-set statistics into training (and cross_val_score/
+        RandomizedSearchCV refit them per-fold automatically)."""
         if feature_columns:
             X = df[feature_columns].copy()
         else:
             X = df.drop(columns=[target_column]).copy()
-        
+
         y = df[target_column].copy()
-        
-        # Encode categorical features
-        label_encoders = {}
-        for col in X.select_dtypes(include=["object", "category", "string"]).columns:
-            le = LabelEncoder()
-            X[col] = le.fit_transform(X[col].astype(str))
-            label_encoders[col] = le
-        
+
         # Encode target if classification
         target_le = None
         if problem_type == "classification":
@@ -99,56 +116,69 @@ class MLEngine:
                     # Truly continuous — bin it or raise a helpful error
                     target_le = LabelEncoder()
                     y = pd.Series(target_le.fit_transform(y.astype(str)))
-        
-        # Handle missing values
-        X = X.fillna(X.median(numeric_only=True))
-        for col in X.select_dtypes(include=["object", "string"]).columns:
-            X[col] = X[col].fillna(X[col].mode().iloc[0] if len(X[col].mode()) > 0 else "Unknown")
-        
-        # Scale numeric features
-        scaler = StandardScaler()
-        numeric_cols = X.select_dtypes(include=[np.number]).columns
-        if len(numeric_cols) > 0:
-            X[numeric_cols] = scaler.fit_transform(X[numeric_cols])
-        
-        return X, y, target_le, list(X.columns)
-    
-    def train_model(self, df, target_column, feature_columns, model_type, problem_type, test_size=0.2, hyperparams=None):
+
+        return X, y, target_le
+
+    def train_model(self, df, target_column, feature_columns, model_type, problem_type, test_size=0.2, hyperparams=None, auto_tune=False):
         """Train a single model and return results"""
-        X, y, target_le, used_features = self._prepare_data(df, target_column, feature_columns, problem_type)
-        
+        X, y, target_le = self._prepare_target(df, target_column, feature_columns, problem_type)
+        used_features = list(X.columns)
+
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)
-        
+
         # Get model class and default params
         if problem_type == "classification":
             model_info = self.CLASSIFIERS.get(model_type)
         else:
             model_info = self.REGRESSORS.get(model_type)
-        
+
         if not model_info:
             raise ValueError(f"Unknown model type: {model_type}")
-        
+
         model_name, model_class, default_params = model_info
-        
+
         # Merge default params with user hyperparams
         params = {**default_params}
         if hyperparams:
             params.update(hyperparams)
-        
-        # Train
+
+        pipeline = Pipeline([
+            ("preprocess", TabularPreprocessor()),
+            ("model", model_class(**params)),
+        ])
+
+        # Train (optionally tuning hyperparameters via RandomizedSearchCV,
+        # searched on the train fold only — the preprocessor still refits
+        # per inner-CV-fold, so tuning never leaks test-set data either)
+        best_params = None
         start_time = time.time()
-        model = model_class(**params)
-        model.fit(X_train, y_train)
+        grid = self.PARAM_GRIDS.get(model_type) if auto_tune else None
+        if grid:
+            n_candidates = 1
+            for values in grid.values():
+                n_candidates *= len(values)
+            search = RandomizedSearchCV(
+                pipeline, param_distributions=grid,
+                n_iter=min(8, n_candidates), cv=min(3, len(X_train)),
+                scoring="accuracy" if problem_type == "classification" else "r2",
+                random_state=42, n_jobs=1,
+            )
+            search.fit(X_train, y_train)
+            pipeline = search.best_estimator_
+            best_params = {k.replace("model__", ""): v for k, v in search.best_params_.items()}
+        else:
+            pipeline.fit(X_train, y_train)
         training_time = round(time.time() - start_time, 3)
-        
+        model = pipeline
+
         # Predict
         y_pred = model.predict(X_test)
-        
+
         # Calculate metrics
         if problem_type == "classification":
             metrics = self._classification_metrics(y_test, y_pred, model, X_test)
             cm = confusion_matrix(y_test, y_pred).tolist()
-            
+
             # Classification report
             try:
                 target_names = list(target_le.classes_) if target_le else [str(c) for c in sorted(y.unique())]
@@ -166,12 +196,13 @@ class MLEngine:
             metrics = self._regression_metrics(y_test, y_pred)
             cm = None
             cr_clean = None
-        
+
         metrics["training_time"] = training_time
-        
-        # Feature importance
-        feature_importance = self._get_feature_importance(model, used_features)
-        
+
+        # Feature importance (unwrap the pipeline to reach the estimator —
+        # coefficients/importances aren't proxied through Pipeline)
+        feature_importance = self._get_feature_importance(model.named_steps["model"], used_features)
+
         # Predictions sample
         pred_sample = []
         for i in range(min(10, len(y_test))):
@@ -181,17 +212,17 @@ class MLEngine:
                 actual = str(target_le.inverse_transform([int(actual)])[0])
                 predicted = str(target_le.inverse_transform([int(predicted)])[0])
             pred_sample.append({"actual": actual, "predicted": predicted})
-        
-        # Cross-validation score
+
+        # Cross-validation score (the pipeline is cloned and its
+        # preprocessing refit per-fold, so this stays leakage-free too)
         try:
-            cv_model = model_class(**params)
-            cv_scores = cross_val_score(cv_model, X, y, cv=min(5, len(X)), scoring="accuracy" if problem_type == "classification" else "r2")
+            cv_scores = cross_val_score(model, X, y, cv=min(5, len(X)), scoring="accuracy" if problem_type == "classification" else "r2")
             metrics["cv_mean"] = round(float(cv_scores.mean()), 4)
             metrics["cv_std"] = round(float(cv_scores.std()), 4)
         except Exception:
             metrics["cv_mean"] = None
             metrics["cv_std"] = None
-        
+
         return {
             "model_name": model_name,
             "model_type": model_type,
@@ -201,7 +232,8 @@ class MLEngine:
             "confusion_matrix": cm,
             "classification_report": cr_clean,
             "predictions_sample": pred_sample,
-            "features_used": used_features
+            "features_used": used_features,
+            "best_params": best_params,
         }
     
     def compare_models(self, df, target_column, feature_columns, model_types, problem_type, test_size=0.2):

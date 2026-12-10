@@ -10,6 +10,7 @@ from backend.stores import datasets, trained_models
 from backend.core.quality import assess_quality
 from backend.core.decision_engine import DecisionEngine
 from backend.core.recommendation_engine import RecommendationEngine
+from backend.core.model_pipeline import unwrap_pipeline
 from backend.services import experiment_service, profiling_service, eda_service
 
 
@@ -274,10 +275,11 @@ def get_top_drivers(dataset_id: str, model_id: str) -> list:
         return []
 
     model = trained_models[model_id]
+    estimator, _ = unwrap_pipeline(model)
     feature_importance = []
 
-    if hasattr(model, "feature_importances_"):
-        importances = model.feature_importances_
+    if hasattr(estimator, "feature_importances_"):
+        importances = estimator.feature_importances_
         df = datasets.get(dataset_id, {}).get("df")
         if df is not None:
             target = _get_target_column(dataset_id)
