@@ -64,7 +64,7 @@ async function renderDashboard(container) {
             Upload Dataset
           </button>
           <button class="btn btn-outline btn-lg" onclick="navigateTo('arena')">
-            Model Arena
+            Compare Models
           </button>
           <button class="btn btn-outline btn-lg" onclick="navigateTo('copilot')">
             Ask AI Copilot
@@ -82,7 +82,7 @@ async function renderDashboard(container) {
           <div class="empty-state" style="padding:var(--space-8)">
             <div class="empty-state-icon">◇</div>
             <div class="empty-state-title">No experiments yet</div>
-            <div class="empty-state-description">Train your first model in the Model Arena to see results here!</div>
+            <div class="empty-state-description">Train your first model in Compare Models to see results here!</div>
           </div>
         </div>
       </div>

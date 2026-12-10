@@ -40,8 +40,8 @@ async function loadExperiments() {
         <div class="empty-state">
           <div class="empty-state-icon">◇</div>
           <div class="empty-state-title">No experiments yet</div>
-          <div class="empty-state-description">Every model you train in the Model Arena gets tracked here automatically. Go start your first battle!</div>
-          <button class="btn btn-gradient mt-4" onclick="navigateTo('arena')">Go to Model Arena</button>
+          <div class="empty-state-description">Every model you train in Compare Models gets tracked here automatically. Start your first comparison!</div>
+          <button class="btn btn-gradient mt-4" onclick="navigateTo('arena')">Go to Compare Models</button>
         </div>
       `;
       return;

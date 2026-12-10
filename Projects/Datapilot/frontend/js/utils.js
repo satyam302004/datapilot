@@ -158,6 +158,7 @@ function formatDate(isoString) {
 }
 
 // Generate a simple bar chart with CSS
+// Optional `d.display` overrides the value text; negative values get a 0-width bar.
 function generateBarChart(data, maxValue, color = 'var(--primary)') {
   if (!data || data.length === 0) return '<div class="text-muted text-center p-4">No data</div>';
   
@@ -165,15 +166,22 @@ function generateBarChart(data, maxValue, color = 'var(--primary)') {
   
   return `
     <div style="display:flex; flex-direction:column; gap:8px;">
-      ${data.slice(0, 10).map((d, i) => `
+      ${data.slice(0, 10).map((d, i) => {
+        // Labels come from user data (column names) — escape before HTML insertion.
+        const safeLabel = _escapeHtmlForMarkdown(String(d.label ?? ''));
+        const safeValue = d.display !== undefined
+          ? _escapeHtmlForMarkdown(String(d.display))
+          : (typeof d.value === 'number' ? (d.value < 1 ? d.value.toFixed(4) : d.value.toFixed(2)) : _escapeHtmlForMarkdown(String(d.value)));
+        return `
         <div class="metric-bar" style="animation-delay:${i * 50}ms">
-          <span class="metric-bar-label" title="${d.label}">${d.label.length > 12 ? d.label.slice(0, 12) + '…' : d.label}</span>
+          <span class="metric-bar-label" title="${safeLabel}">${safeLabel.length > 12 ? safeLabel.slice(0, 12) + '…' : safeLabel}</span>
           <div class="metric-bar-track">
-            <div class="metric-bar-fill chart-bar" style="width:${max > 0 ? (d.value / max * 100) : 0}%; background:${color}; animation-delay:${i * 80}ms"></div>
+            <div class="metric-bar-fill chart-bar" style="width:${max > 0 ? Math.max(0, d.value) / max * 100 : 0}%; background:${color}; animation-delay:${i * 80}ms"></div>
           </div>
-          <span class="metric-bar-value">${typeof d.value === 'number' ? (d.value < 1 ? d.value.toFixed(4) : d.value.toFixed(2)) : d.value}</span>
+          <span class="metric-bar-value">${safeValue}</span>
         </div>
-      `).join('')}
+      `;
+      }).join('')}
     </div>
   `;
 }

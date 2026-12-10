@@ -310,19 +310,28 @@ class MLEngine:
     def _model_description(self, model_type, problem_type):
         """Return a beginner-friendly description"""
         descriptions = {
-            "logistic_regression": "Simple and interpretable. Great starting point for binary classification.",
+            "logistic_regression": "Simple, fast classification model that is easy to interpret.",
             "linear_regression": "Finds linear relationships. Good baseline for regression.",
             "ridge": "Linear regression with regularization. Prevents overfitting.",
             "lasso": "Linear regression that can select important features automatically.",
-            "decision_tree": "Makes decisions like a flowchart. Easy to understand and visualize.",
-            "random_forest": "Combines many decision trees for better accuracy. Very reliable.",
+            "decision_tree": "Tree-based model that makes decisions using feature rules.",
+            "random_forest": "Ensemble of decision trees that can capture nonlinear patterns.",
             "gradient_boosting": "Builds trees sequentially, each fixing previous mistakes. Very powerful.",
-            "adaboost": "Focuses on hard-to-classify examples. Good for imbalanced data.",
+            "adaboost": "Focuses on hard-to-fit examples. Good for boosting a weak base model.",
             "svm": "Finds the best boundary between classes. Works well in high dimensions.",
             "svr": "Support vector machine for regression. Good with non-linear data.",
-            "knn": "Classifies based on nearest neighbors. Simple and intuitive.",
+            "knn": "Makes predictions from its nearest training examples. Simple and intuitive.",
             "naive_bayes": "Fast and efficient. Works surprisingly well on many problems.",
-            "xgboost": "State-of-the-art gradient boosting. Often wins competitions.",
+            "xgboost": "Gradient-boosted trees designed for strong predictive performance.",
             "lightgbm": "Fast gradient boosting for large datasets. Very efficient.",
         }
+        # Regression-specific wording where the shared text implies classification
+        if problem_type == "regression":
+            regression_overrides = {
+                "knn": "Predicts the average value of its nearest training examples.",
+                "random_forest": "Ensemble of decision trees. Reliable for nonlinear regression.",
+                "adaboost": "Boosts a simple base model, focusing on hard-to-fit examples.",
+            }
+            if model_type in regression_overrides:
+                return regression_overrides[model_type]
         return descriptions.get(model_type, "A machine learning model.")

@@ -4,15 +4,55 @@ DataPilot AI — Model Training API Routes
 
 import uuid
 
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Query
 from sqlalchemy.orm import Session
 
 from backend.db.session import get_db
 from backend.services import experiment_service
 from backend.stores import datasets, trained_models, ml_engine
 from backend.core.preflight import preflight_checks
+from backend.core.automl_engine import AutoMLEngine
+from backend.core.evaluation_engine import EvaluationEngine
 
 router = APIRouter()
+
+
+@router.get("/available")
+async def available_models(problem_type: str = Query(default="classification")):
+    """Models the ML engine can train for a problem type (single source of truth)."""
+    if problem_type not in ("classification", "regression"):
+        raise HTTPException(
+            status_code=400,
+            detail="problem_type must be 'classification' or 'regression'",
+        )
+    return {
+        "problem_type": problem_type,
+        "models": ml_engine.get_available_models(problem_type),
+    }
+
+
+@router.get("/detect")
+async def detect_problem(
+    dataset_id: str = Query(...),
+    target_column: str | None = Query(default=None),
+):
+    """Detect the problem type (and optionally suggest a target) for a dataset.
+
+    Reuses the existing AutoML detection logic — no new detection rules.
+    """
+    if dataset_id not in datasets:
+        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = datasets[dataset_id]["df"]
+    try:
+        result = AutoMLEngine().detect_problem(df, target_column=target_column)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {
+        "problem_type": result["problem_type"],
+        "target": result["target"],
+        "auto_detected": result["auto_detected"],
+        "target_provided": bool(target_column),
+    }
 
 
 @router.post("/train")
@@ -87,6 +127,7 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
         target_column = config.get("target_column")
         feature_columns = config.get("feature_columns")
         model_types = config.get("model_types", ["random_forest", "logistic_regression"])
+        problem_type = config.get("problem_type") or "classification"
 
         # Run pre-flight checks
         checks = preflight_checks(df, target_column, feature_columns)
@@ -96,7 +137,7 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
             target_column=target_column,
             feature_columns=feature_columns,
             model_types=model_types,
-            problem_type=config.get("problem_type", "classification"),
+            problem_type=problem_type,
             test_size=config.get("test_size", 0.2),
         )
 
@@ -109,7 +150,7 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
                 model_id=model_id,
                 dataset_name=datasets[dataset_id]["name"],
                 model_type=r["model_type"],
-                problem_type=config.get("problem_type", "classification"),
+                problem_type=problem_type,
                 metrics=r["metrics"],
                 params={},
                 feature_columns=feature_columns or [],
@@ -117,8 +158,16 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
                 dataset_id=dataset_id,
             )
 
+        successful = [r for r in results if not r.get("error")]
         return {
             "results": results,
+            # Comparison metadata for the UI (descriptive, no new semantics)
+            "problem_type": problem_type,
+            "target_column": target_column,
+            "primary_metric": EvaluationEngine.primary_metric_for(problem_type),
+            "primary_metric_direction": "higher",
+            "models_compared": len(successful),
+            "models_tested": len(results),
             "warnings": checks["warnings"],
             "suggestions": checks["suggestions"],
             "preflight_info": checks["info"],

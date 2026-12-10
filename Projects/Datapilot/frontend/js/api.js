@@ -46,8 +46,27 @@ const API = {
   getColumns(datasetId) { return this.request('GET', `/api/data/${datasetId}/columns`); },
   getPreview(datasetId, rows = 20) { return this.request('GET', `/api/data/${datasetId}/preview?rows=${rows}`); },
 
+  // Data quality / profiling / validation (Phase 2A — wraps existing backend endpoints)
+  getDatasetQuality(datasetId) {
+    return this.request('POST', `/api/quality/dataset/${encodeURIComponent(datasetId)}`);
+  },
+  getDatasetProfile(datasetId) {
+    return this.request('POST', `/api/profiling/dataset/${encodeURIComponent(datasetId)}`);
+  },
+  validateDataset(datasetId) {
+    return this.request('POST', `/api/validation/dataset/${encodeURIComponent(datasetId)}`);
+  },
+
   // Model endpoints
   trainModel(config) { return this.request('POST', '/api/models/train', config); },
+  getAvailableModels(problemType = 'classification') {
+    return this.request('GET', `/api/models/available?problem_type=${encodeURIComponent(problemType)}`);
+  },
+  detectProblemType(datasetId, targetColumn = null) {
+    let path = `/api/models/detect?dataset_id=${encodeURIComponent(datasetId)}`;
+    if (targetColumn) path += `&target_column=${encodeURIComponent(targetColumn)}`;
+    return this.request('GET', path);
+  },
   compareModels(config) { return this.request('POST', '/api/models/compare', config); },
 
   // Experiment endpoints
