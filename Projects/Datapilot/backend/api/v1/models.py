@@ -87,7 +87,7 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
             hyperparams=config.get("hyperparams", {}),
         )
 
-        model_id = str(uuid.uuid4())[:8]
+        model_id = uuid.uuid4().hex[:12]
         trained_models[model_id] = result["model_obj"]
 
         experiment = experiment_service.log_experiment(
@@ -164,7 +164,7 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
         )
 
         for r in results:
-            model_id = str(uuid.uuid4())[:8]
+            model_id = uuid.uuid4().hex[:12]
             model_obj = r.pop("model_obj", None)
             trained_models[model_id] = model_obj
             r["model_id"] = model_id

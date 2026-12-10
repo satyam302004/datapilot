@@ -2,11 +2,11 @@
 AI Copilot — Powered by Groq LLM (Llama 3) with intelligent fallback
 """
 
-import os
 import json
 import httpx
 
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+from backend.config import settings
+
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "llama-3.3-70b-versatile"
 
@@ -95,7 +95,7 @@ class AICopilot:
             context_parts.append("**Recent experiments:**\n" + "\n".join(exp_summary))
 
         # Try Groq LLM first
-        api_key = GROQ_API_KEY
+        api_key = settings.GROQ_API_KEY
         if api_key and len(api_key) > 10:
             try:
                 return self._call_groq(message, context_parts, api_key)

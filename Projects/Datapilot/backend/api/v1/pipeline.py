@@ -31,7 +31,7 @@ async def execute_pipeline(config: dict, db: Session = Depends(get_db)):
 
         # Register transformed dataset (DB + in-memory)
         import uuid
-        new_id = str(uuid.uuid4())[:8]
+        new_id = uuid.uuid4().hex[:12]
         parent_name = datasets[dataset_id].get("name", "dataset")
         result = dataset_service.register_dataset(
             db=db,

@@ -54,7 +54,7 @@ class TestValidateFile:
             iris_df.to_csv(f.name, index=False)
             path = f.name
         try:
-            result = validate_file(path, "test.csv")
+            result = validate_file(path)
             assert result["valid"] is True
             assert result["file_type"] == "csv"
             assert result["rows"] == 150
@@ -66,7 +66,7 @@ class TestValidateFile:
             f.write(b"fake")
             path = f.name
         try:
-            result = validate_file(path, "test.parquet")
+            result = validate_file(path)
             assert result["valid"] is False
             assert any("Unsupported" in e for e in result["errors"])
         finally:
@@ -76,7 +76,7 @@ class TestValidateFile:
         with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as f:
             path = f.name
         try:
-            result = validate_file(path, "empty.csv")
+            result = validate_file(path)
             assert result["valid"] is False
             assert any("empty" in e.lower() for e in result["errors"])
         finally:
@@ -96,7 +96,7 @@ class TestValidateFile:
             iris_df.to_excel(f.name, index=False)
             path = f.name
         try:
-            result = validate_file(path, "test.xlsx")
+            result = validate_file(path)
             assert result["valid"] is True
             assert result["file_type"] == "xlsx"
         finally:

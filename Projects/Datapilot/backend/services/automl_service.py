@@ -25,7 +25,7 @@ def run_automl(db, dataset_id: str, target_column: str | None = None,
     best_result = result["results"][0] if result["results"] and not result["results"][0].get("error") else None
     best_model_obj = best_result.get("model_obj") if best_result else None
 
-    run_id = str(uuid.uuid4())[:8]
+    run_id = uuid.uuid4().hex[:12]
     experiment_id = None
 
     if best_model_obj:

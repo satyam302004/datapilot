@@ -22,7 +22,6 @@ class AutoMLEngine:
 
     def __init__(self):
         self.ml_engine = MLEngine()
-        self.evaluation = EvaluationEngine()
 
     # ------------------------------------------------------------------
     # Problem detection

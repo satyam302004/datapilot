@@ -11,8 +11,6 @@ from sklearn.preprocessing import LabelEncoder
 
 class DecisionEngine:
 
-    RISK_THRESHOLDS = {"low": 25, "medium": 50, "high": 75}
-
     # ------------------------------------------------------------------
     # Prediction insights
     # ------------------------------------------------------------------

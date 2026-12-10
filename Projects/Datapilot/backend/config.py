@@ -4,7 +4,7 @@ Uses pydantic-settings for environment variable management.
 """
 
 from pathlib import Path
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -33,10 +33,8 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "gemma3:4b-it-q4_K_M"
 
     # RAG / Vector Store
-    CHROMA_PERSIST_DIR: str = ""
     RAG_TOP_K: int = 5
     COPILOT_HISTORY_LIMIT: int = 10
-    DOCUMENT_STORAGE_DIR: str = ""
     MAX_DOCUMENT_SIZE_MB: int = 10
 
     # Dataset uploads
@@ -49,10 +47,7 @@ class Settings(BaseSettings):
     SAMPLE_DATA_DIR: Path = Path(__file__).parent.parent / "sample_data"
     STORAGE_DIR: Path = Path(__file__).parent.parent / "storage"
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        extra = "ignore"
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
 
 settings = Settings()

@@ -23,10 +23,6 @@ def get_by_experiment(db, experiment_id: str) -> ModelMetadata | None:
     return db.query(ModelMetadata).filter(ModelMetadata.experiment_id == experiment_id).first()
 
 
-def get_by_id(db, metadata_id: str) -> ModelMetadata | None:
-    return db.query(ModelMetadata).filter(ModelMetadata.id == metadata_id).first()
-
-
 def update_shap_path(db, model_id: str, shap_path: str):
     meta = db.query(ModelMetadata).filter(ModelMetadata.experiment_id == model_id).first()
     if meta:

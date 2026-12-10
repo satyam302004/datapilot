@@ -13,7 +13,7 @@ SUPPORTED_FORMATS = {".csv", ".xlsx", ".xls"}
 MAX_FILE_SIZE_MB = 500
 
 
-def validate_file(file_path: str, file_name: str = "") -> dict:
+def validate_file(file_path: str) -> dict:
     """Validate a file on disk. Returns structured validation result."""
     errors = []
     warnings = []

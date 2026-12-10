@@ -117,7 +117,7 @@ def clean_dataset(db, dataset_id: str, operations: list[dict]) -> dict:
         })
 
     # Create new dataset entry (original preserved)
-    new_id = str(uuid.uuid4())[:8]
+    new_id = uuid.uuid4().hex[:12]
     cleaned_name = f"{original_name} (cleaned)"
     stats = data_processor.get_quick_stats(df)
 

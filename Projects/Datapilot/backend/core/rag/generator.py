@@ -18,9 +18,6 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-OLLAMA_MODEL = "gemma3:4b-it-q4_K_M"
-
 REFUSAL_TEXT = "I don't have enough information to answer that."
 LIMITATION_TEXT = (
     "I don't have enough information from the loaded dataset or documents "

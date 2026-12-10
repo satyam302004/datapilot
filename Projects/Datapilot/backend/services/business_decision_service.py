@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 from backend.stores import datasets, trained_models
 from backend.core.quality import assess_quality
-from backend.core.evaluation_engine import EvaluationEngine
 from backend.core.decision_engine import DecisionEngine
 from backend.core.recommendation_engine import RecommendationEngine
 from backend.services import experiment_service, profiling_service, eda_service

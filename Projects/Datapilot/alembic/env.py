@@ -15,7 +15,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend.config import settings
 from backend.db.session import Base
 from backend.db import models  # noqa: F401 — register all models
-from backend.db import document_model  # noqa: F401 — register Document model
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
