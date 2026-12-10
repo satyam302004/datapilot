@@ -11,6 +11,7 @@ build/
 # Environment
 .env
 .venv/
+.venv-wsl/
 env/
 venv/
 ENV/
@@ -35,3 +36,4 @@ node_modules/
 # Misc
 *.log
 .cache/
+.playwright-mcp/
