@@ -10,11 +10,14 @@ from fastapi import APIRouter, UploadFile, File, HTTPException, Query, Depends
 from sqlalchemy.orm import Session
 import pandas as pd
 
+import logging
+
 from backend.config import settings
 from backend.db.session import get_db
 from backend.services import dataset_service
 from backend.stores import datasets, data_processor
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 ALLOWED_EXTENSIONS = {".csv", ".xlsx", ".xls"}
@@ -71,8 +74,9 @@ async def upload_dataset(file: UploadFile = File(...), db: Session = Depends(get
         )
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Dataset upload failed")
+        raise HTTPException(status_code=500, detail="Could not parse the uploaded file. Make sure it's a valid CSV or Excel file.")
 
 
 @router.get("/samples")
@@ -129,8 +133,9 @@ async def load_sample_dataset(name: str, db: Session = Depends(get_db)):
         )
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Loading sample dataset failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.get("/{dataset_id}/eda")

@@ -144,9 +144,9 @@ async function renderDashboard(container) {
                   : `${(exp.metrics?.r2 || 0).toFixed(4)} R²`;
                 return `
                   <tr>
-                    <td style="color:var(--text-primary); font-family:var(--font-sans); font-weight:500">${exp.model_type}</td>
-                    <td style="font-family:var(--font-sans)">${exp.dataset_name}</td>
-                    <td><span class="badge badge-${exp.problem_type === 'classification' ? 'primary' : 'info'}">${exp.problem_type}</span></td>
+                    <td style="color:var(--text-primary); font-family:var(--font-sans); font-weight:500">${_escapeHtmlForMarkdown(String(exp.model_type ?? ''))}</td>
+                    <td style="font-family:var(--font-sans)">${_escapeHtmlForMarkdown(String(exp.dataset_name ?? ''))}</td>
+                    <td><span class="badge badge-${exp.problem_type === 'classification' ? 'primary' : 'info'}">${_escapeHtmlForMarkdown(String(exp.problem_type ?? ''))}</span></td>
                     <td style="color:${metricColor(exp.metrics?.accuracy || exp.metrics?.r2 || 0)}">${metric}</td>
                     <td style="font-family:var(--font-sans); color:var(--text-muted)">${formatDate(exp.created_at)}</td>
                   </tr>

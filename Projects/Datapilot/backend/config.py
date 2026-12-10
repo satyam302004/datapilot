@@ -16,7 +16,9 @@ class Settings(BaseSettings):
     DEBUG: bool = False
 
     # Server
-    HOST: str = "0.0.0.0"
+    # Bind to loopback by default — set HOST=0.0.0.0 explicitly in .env
+    # for an actual network-facing deployment, not as a committed default.
+    HOST: str = "127.0.0.1"
     PORT: int = 8000
 
     # CORS (comma-separated origins; use "*" for dev only)

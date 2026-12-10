@@ -2,6 +2,7 @@
 DataPilot AI — Model Training API Routes
 """
 
+import logging
 import uuid
 
 from fastapi import APIRouter, HTTPException, Depends, Query
@@ -16,6 +17,7 @@ from backend.core.evaluation_engine import EvaluationEngine
 from backend.core.model_storage import save_model
 from backend.db.repositories import model_metadata_repo
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -130,8 +132,9 @@ async def train_model(config: dict, db: Session = Depends(get_db)):
         }
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Model training failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.post("/compare")
@@ -209,5 +212,6 @@ async def compare_models(config: dict, db: Session = Depends(get_db)):
         }
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Model comparison failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")

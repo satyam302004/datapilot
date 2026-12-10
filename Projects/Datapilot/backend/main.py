@@ -18,6 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
 from backend.api.v1.router import v1_router
+from backend.core.middleware import MaxBodySizeMiddleware
 
 logger = logging.getLogger(__name__)
 
@@ -42,13 +43,25 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Request-size guard (added before CORS so CORS stays outermost and its
+# headers still attach to a 413 response — Starlette/FastAPI middleware
+# execution order is the reverse of add_middleware call order).
+app.add_middleware(
+    MaxBodySizeMiddleware,
+    max_bytes=(settings.MAX_UPLOAD_SIZE_MB + 10) * 1024 * 1024,
+)
+
 # CORS middleware
+_cors_origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
+_cors_wildcard = "*" in _cors_origins
+if _cors_wildcard:
+    logger.warning("CORS_ORIGINS includes '*' — disabling allow_credentials (browsers reject the combination anyway).")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS.split(","),
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_cors_origins,
+    allow_credentials=not _cors_wildcard,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 # Mount v1 API routes at /api (preserves existing paths)

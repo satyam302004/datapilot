@@ -2,6 +2,7 @@
 Reports API Routes — Generate and download JSON/PDF business reports.
 """
 
+import logging
 import os
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
@@ -9,6 +10,7 @@ from sqlalchemy.orm import Session
 from backend.db.session import get_db
 from backend.services import report_service
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -32,8 +34,9 @@ async def generate_pdf_report(dataset_id: str, model_id: str = Query(default=Non
         )
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"PDF generation failed: {str(e)}")
+    except Exception:
+        logger.exception("PDF report generation failed")
+        raise HTTPException(status_code=500, detail="PDF generation failed. Please try again or contact support if the issue persists.")
 
 
 @router.get("/latest/{dataset_id}")

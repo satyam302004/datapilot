@@ -101,13 +101,13 @@ async function loadExperiments() {
                                      (exp.problem_type === 'regression' && m.r2 === bestRegR2);
                 return `
                   <tr style="${isPrimaryBest ? 'background:rgba(16,185,129,0.05)' : ''}">
-                    <td style="color:var(--text-muted)">${exp.id}</td>
+                    <td style="color:var(--text-muted)">${_escapeHtmlForMarkdown(String(exp.id ?? ''))}</td>
                     <td style="font-family:var(--font-sans); font-weight:600; color:var(--text-primary)">
-                      ${exp.model_type}
+                      ${_escapeHtmlForMarkdown(String(exp.model_type ?? ''))}
                       ${isPrimaryBest ? ' <span style="font-size:14px">★</span>' : ''}
                     </td>
-                    <td style="font-family:var(--font-sans)">${exp.dataset_name}</td>
-                    <td><span class="badge badge-${exp.problem_type === 'classification' ? 'primary' : 'info'}">${exp.problem_type}</span></td>
+                    <td style="font-family:var(--font-sans)">${_escapeHtmlForMarkdown(String(exp.dataset_name ?? ''))}</td>
+                    <td><span class="badge badge-${exp.problem_type === 'classification' ? 'primary' : 'info'}">${_escapeHtmlForMarkdown(String(exp.problem_type ?? ''))}</span></td>
                     <td>
                       ${exp.problem_type === 'classification' 
                         ? `<span style="color:${metricColor(m.accuracy || 0)}; font-weight:600">${((m.accuracy || 0) * 100).toFixed(1)}%</span> acc`
@@ -153,26 +153,26 @@ async function showExperimentDetail(id) {
   overlay.innerHTML = `
     <div class="modal" style="max-width:700px">
       <div class="modal-header">
-        <h3 class="modal-title">Experiment ${exp.id}</h3>
+        <h3 class="modal-title">Experiment ${_escapeHtmlForMarkdown(String(exp.id ?? ''))}</h3>
         <button class="btn btn-ghost btn-icon" onclick="this.closest('.modal-overlay').remove()">✕</button>
       </div>
 
       <div class="grid-2 mb-6">
         <div>
           <div class="form-label">Model</div>
-          <div style="font-weight:600">${exp.model_type}</div>
+          <div style="font-weight:600">${_escapeHtmlForMarkdown(String(exp.model_type ?? ''))}</div>
         </div>
         <div>
           <div class="form-label">Dataset</div>
-          <div style="font-weight:600">${exp.dataset_name}</div>
+          <div style="font-weight:600">${_escapeHtmlForMarkdown(String(exp.dataset_name ?? ''))}</div>
         </div>
         <div>
           <div class="form-label">Problem Type</div>
-          <div><span class="badge badge-primary">${exp.problem_type}</span></div>
+          <div><span class="badge badge-primary">${_escapeHtmlForMarkdown(String(exp.problem_type ?? ''))}</span></div>
         </div>
         <div>
           <div class="form-label">Target Column</div>
-          <div style="font-weight:600">${exp.target_column || '-'}</div>
+          <div style="font-weight:600">${_escapeHtmlForMarkdown(String(exp.target_column || '-'))}</div>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ async function showExperimentDetail(id) {
         <div class="mb-6">
           <h4 class="heading-4 mb-2">Features Used</h4>
           <div class="flex gap-2 flex-wrap">
-            ${exp.feature_columns.map(f => `<span class="badge badge-primary">${f}</span>`).join('')}
+            ${exp.feature_columns.map(f => `<span class="badge badge-primary">${_escapeHtmlForMarkdown(String(f))}</span>`).join('')}
           </div>
         </div>
       ` : ''}

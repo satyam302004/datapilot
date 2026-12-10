@@ -20,7 +20,7 @@ async function renderPipeline(container) {
       ` : `
         <div class="flex items-center gap-3 mb-6">
           <span style="font-size:20px">◉</span>
-          <span style="font-weight:600">${AppState.currentDatasetName || 'Dataset'}</span>
+          <span style="font-weight:600">${_escapeHtmlForMarkdown(String(AppState.currentDatasetName || 'Dataset'))}</span>
           <span class="badge badge-primary">Active</span>
         </div>
 

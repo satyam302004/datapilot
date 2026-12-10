@@ -2,6 +2,8 @@
 Decision Intelligence API Routes
 """
 
+import logging
+
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 
@@ -9,6 +11,7 @@ from backend.db.session import get_db
 from backend.services import decision_service
 from backend.core.serialization import json_safe
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -20,8 +23,9 @@ async def get_decision_summary(model_id: str, dataset_id: str, sample_index: int
         return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Decision intelligence request failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.post("/{model_id}/predict")
@@ -38,8 +42,9 @@ async def prediction_insights(model_id: str, config: dict, db: Session = Depends
         return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Decision intelligence request failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.post("/{model_id}/what-if")
@@ -60,8 +65,9 @@ async def what_if_analysis(model_id: str, config: dict, db: Session = Depends(ge
         return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Decision intelligence request failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.post("/{model_id}/scenarios")
@@ -82,8 +88,9 @@ async def scenario_comparison(model_id: str, config: dict, db: Session = Depends
         return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Decision intelligence request failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.post("/{model_id}/recommendations")
@@ -101,8 +108,9 @@ async def get_recommendations(model_id: str, config: dict, db: Session = Depends
         return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Decision intelligence request failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
 
 
 @router.get("/{model_id}/risk")
@@ -113,5 +121,6 @@ async def risk_assessment(model_id: str, dataset_id: str, sample_index: int = 0,
         return json_safe(result)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Decision intelligence request failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")

@@ -2,6 +2,8 @@
 DataPilot AI — Pipeline API Routes
 """
 
+import logging
+
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 
@@ -9,6 +11,7 @@ from backend.db.session import get_db
 from backend.services import dataset_service
 from backend.stores import datasets, data_processor
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -46,5 +49,6 @@ async def execute_pipeline(config: dict, db: Session = Depends(get_db)):
         }
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Pipeline execution failed")
+        raise HTTPException(status_code=500, detail="An internal error occurred. Please try again or contact support if the issue persists.")
