@@ -38,7 +38,7 @@ FAMILY_PATTERNS = {
         r"\b(uploaded|ingested) (file|document|pdf|files|documents)\b",
     ],
     "DATASET": [
-        r"\b(my|our|this|the|current|loaded|active) (dataset|data|dataframe|csv|table)\b",
+        r"\b(my|our|your|this|the|current|loaded|active) (dataset|data|dataframe|csv|table)\b",
         r"\b(missing values?|null values?|nan values?|missing cells?|missing (data|entries)|duplicate rows?|quality score)\b",
         r"\b(how many|how much|count of)\b.{0,40}\b(rows?|columns?|missing|values|duplicates|entries|records|nulls?)\b",
         r"\b(rows?|columns?|entries|records)\b.{0,25}\b(count|total|number|are there|is there)\b",
@@ -51,7 +51,7 @@ FAMILY_PATTERNS = {
         r"\b(describe|summary|statistics) of (the|my|this) (dataset|data)\b",
     ],
     "MODEL": [
-        r"\b(my|our|the|this|current|active|best|trained|latest) ('s )?models?\b",
+        r"\b(my|our|your|the|this|current|active|best|trained|latest) ('s )?models?\b",
         r"\b(which|what|choose|select|compare|pick)\w* (model|algorithm|classifier|regressor)s?\b",
         r"\bmodels? (performed|perform\w*|accuracy|accurate|best|training|trained|should|predict\w*|evaluate\w*|evaluat\w*|score)\b",
         r"\b(my|the|this) model.{0,50}\b(accuracy|precision|recall|f1|auc|roc|rmse|mae|r2|score|perform\w*|accura\w*|overfit\w*|underfit\w*|improve)\b",

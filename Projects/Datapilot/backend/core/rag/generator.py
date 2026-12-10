@@ -30,6 +30,13 @@ OLLAMA_DOWN_TEXT = (
     "The AI model is currently unavailable. Please make sure Ollama is "
     "running and try again."
 )
+# Ollama is reachable but generation exceeded our read deadline (e.g. the
+# 3GB model had to load into RAM first). Distinct from OLLAMA_DOWN_TEXT so
+# users aren't told to "make sure Ollama is running" when it IS running.
+OLLAMA_SLOW_TEXT = (
+    "The AI model is taking longer than expected to respond. "
+    "Please try again in a moment."
+)
 OLLAMA_EMPTY_TEXT = "The AI model returned an empty response. Please try again."
 
 STOPWORDS = {
@@ -281,10 +288,21 @@ def apply_grounding(
 
 
 async def _call_ollama(ollama_url: str, ollama_model: str, prompt: str) -> str:
-    async with httpx.AsyncClient(timeout=60.0) as client:
+    # Split deadline: fail fast when Ollama is truly down (connect), but allow
+    # plenty of time for generation — loading gemma3:4b (3GB) from disk can
+    # take ~60s on first call, plus ~30s+ to generate on CPU.
+    timeout = httpx.Timeout(connect=10.0, read=180.0, write=10.0, pool=10.0)
+    async with httpx.AsyncClient(timeout=timeout) as client:
         response = await client.post(
             ollama_url,
-            json={"model": ollama_model, "prompt": prompt, "stream": False},
+            json={
+                "model": ollama_model,
+                "prompt": prompt,
+                "stream": False,
+                # Keep the model resident for 30 min (Ollama default is 5 min)
+                # so users don't re-pay the ~60s model load between messages.
+                "keep_alive": "30m",
+            },
         )
         response.raise_for_status()
         return (response.json().get("response") or "").strip()
@@ -350,9 +368,15 @@ async def generate_answer(
     try:
         raw_answer = await _call_ollama(ollama_url, ollama_model, prompt)
     except Exception as e:
-        logger.warning("Ollama call failed: %s", e)
+        # Log the real cause (never swallow it); show a friendly, accurate
+        # message to the user: timeout ≠ Ollama being down.
+        logger.warning("Ollama call failed (%s): %s", type(e).__name__, e)
+        answer_text = (
+            OLLAMA_SLOW_TEXT if isinstance(e, httpx.TimeoutException)
+            else OLLAMA_DOWN_TEXT
+        )
         return {
-            "answer": OLLAMA_DOWN_TEXT,
+            "answer": answer_text,
             "sources": _sources_from_chunks(document_chunks),
             "method": "error",
         }

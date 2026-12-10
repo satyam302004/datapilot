@@ -161,6 +161,16 @@ def test_router_dataset_question():
     assert classify_query("Which columns have missing values?")[0] == "DATASET"
 
 
+def test_router_second_person_anchors_route_to_context():
+    # "your dataset"/"your models" refer to DataPilot state — routing them to
+    # GENERAL made the Copilot answer "I'm just a general assistant".
+    assert classify_query("Analyze your dataset") == ["DATASET"]
+    assert classify_query("Explain your models") == ["MODEL"]
+    assert classify_query("Describe your dataset's structure") == ["DATASET"]
+    # Unanchored learning phrasing stays GENERAL.
+    assert classify_query("Explain what accuracy means in machine learning.") == ["GENERAL"]
+
+
 def test_router_document_question():
     assert classify_query("What does the PDF say about accuracy?") == ["DOCUMENT"]
     assert classify_query("Summarize section 3.") == ["DOCUMENT"]
