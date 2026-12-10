@@ -499,7 +499,7 @@ class TestFrontendSource:
 
     def test_index_cache_versions_bumped(self):
         assert "pages/data.js?v=4" in self.index
-        assert "js/api.js?v=5" in self.index
+        assert "js/api.js?v=7" in self.index
         assert "js/utils.js?v=5" in self.index
 
     def test_phase1b_scripts_untouched(self):

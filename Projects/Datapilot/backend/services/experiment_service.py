@@ -67,6 +67,7 @@ def _exp_to_dict(exp) -> dict:
     return {
         "id": exp.id,
         "model_id": exp.model_id,
+        "dataset_id": exp.dataset_id,
         "dataset_name": exp.dataset_name,
         "model_type": exp.model_type,
         "problem_type": exp.problem_type,

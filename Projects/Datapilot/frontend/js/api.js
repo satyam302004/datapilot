@@ -90,4 +90,32 @@ const API = {
 
   // Dashboard
   getDashboardStats() { return this.request('GET', '/api/dashboard/stats'); },
+
+  // Explainability (Phase 3)
+  getGlobalExplanation(modelId, datasetId) {
+    return this.request('POST', `/api/explainability/${encodeURIComponent(modelId)}/global`, { dataset_id: datasetId });
+  },
+  getLocalExplanation(modelId, datasetId, sampleIndex = 0) {
+    return this.request('POST', `/api/explainability/${encodeURIComponent(modelId)}/local`, { dataset_id: datasetId, sample_index: sampleIndex });
+  },
+
+  // Reports (Phase 3) — JSON comes back as data; PDF is downloaded directly via its URL.
+  getJsonReport(datasetId, modelId = null) {
+    const q = modelId ? `?model_id=${encodeURIComponent(modelId)}` : '';
+    return this.request('GET', `/api/reports/json/${encodeURIComponent(datasetId)}${q}`);
+  },
+  pdfReportUrl(datasetId, modelId = null) {
+    const q = modelId ? `?model_id=${encodeURIComponent(modelId)}` : '';
+    return `${this.baseUrl}/api/reports/pdf/${encodeURIComponent(datasetId)}${q}`;
+  },
+
+  // AutoML (Phase 3)
+  runAutoML(config) { return this.request('POST', '/api/automl/run', config); },
+  getAutoMLResult(runId) { return this.request('GET', `/api/automl/${encodeURIComponent(runId)}`); },
+
+  // Business dashboard (Phase 3)
+  getBusinessDecision(datasetId, modelId = null) {
+    const q = modelId ? `?model_id=${encodeURIComponent(modelId)}` : '';
+    return this.request('GET', `/api/business-dashboard/decision/${encodeURIComponent(datasetId)}${q}`);
+  },
 };

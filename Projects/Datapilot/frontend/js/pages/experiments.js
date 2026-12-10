@@ -204,11 +204,99 @@ async function showExperimentDetail(id) {
         </div>
       ` : ''}
 
+      <div class="mb-6">
+        <h4 class="heading-4 mb-2">Explain This Model</h4>
+        <p class="text-secondary mb-3" style="font-size:var(--text-sm)">Uses SHAP — supported for tree and linear models only.</p>
+        <div class="flex items-center gap-3 mb-3 flex-wrap">
+          <button class="btn btn-outline btn-sm" onclick="runGlobalExplanation('${exp.id}', '${exp.dataset_id || ''}')">Global Feature Importance</button>
+          <input type="number" id="xai-local-idx-${exp.id}" value="0" min="0" class="form-input" style="width:90px" placeholder="Row #">
+          <button class="btn btn-outline btn-sm" onclick="runLocalExplanation('${exp.id}', '${exp.dataset_id || ''}')">Explain Row</button>
+        </div>
+        <div id="xai-global-${exp.id}" class="mb-3"></div>
+        <div id="xai-local-${exp.id}"></div>
+      </div>
+
+      <div class="mb-6">
+        <h4 class="heading-4 mb-2">Reports</h4>
+        <div class="flex gap-3">
+          <button class="btn btn-outline btn-sm" onclick="downloadJsonReport('${exp.dataset_id || ''}', '${exp.id}')">Download JSON Report</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadPdfReport('${exp.dataset_id || ''}', '${exp.id}')">Download PDF Report</button>
+        </div>
+      </div>
+
       <div class="text-muted" style="font-size:var(--text-xs)">Created: ${formatDate(exp.created_at)}</div>
     </div>
   `;
 
   document.body.appendChild(overlay);
+}
+
+async function runGlobalExplanation(modelId, datasetId) {
+  const el = document.getElementById(`xai-global-${modelId}`);
+  if (!el) return;
+  if (!datasetId) {
+    el.innerHTML = `<div class="text-muted" style="font-size:var(--text-sm)">This experiment has no linked dataset — retrain the model to enable explanations.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="loading-dots"><span></span><span></span><span></span></div>`;
+  try {
+    const result = await API.getGlobalExplanation(modelId, datasetId);
+    const bars = (result.feature_importance || []).map(f => ({ label: f.feature, value: f.shap_importance }));
+    el.innerHTML = bars.length
+      ? generateBarChart(bars, null, 'var(--primary)')
+      : `<div class="text-muted" style="font-size:var(--text-sm)">No feature importance returned.</div>`;
+  } catch (e) {
+    el.innerHTML = `<div style="color:var(--error); font-size:var(--text-sm)">${_escapeHtmlForMarkdown(e.message)}</div>`;
+  }
+}
+
+async function runLocalExplanation(modelId, datasetId) {
+  const el = document.getElementById(`xai-local-${modelId}`);
+  const input = document.getElementById(`xai-local-idx-${modelId}`);
+  if (!el) return;
+  if (!datasetId) {
+    el.innerHTML = `<div class="text-muted" style="font-size:var(--text-sm)">This experiment has no linked dataset — retrain the model to enable explanations.</div>`;
+    return;
+  }
+  const idx = parseInt(input?.value, 10) || 0;
+  el.innerHTML = `<div class="loading-dots"><span></span><span></span><span></span></div>`;
+  try {
+    const result = await API.getLocalExplanation(modelId, datasetId, idx);
+    const rows = (result.contributions || []).slice(0, 15);
+    const confidence = result.predicted_proba ? Math.max(...result.predicted_proba) * 100 : null;
+    el.innerHTML = `
+      <div style="font-size:var(--text-sm); margin-bottom:8px">
+        Predicted: <strong>${_escapeHtmlForMarkdown(String(result.predicted_value))}</strong>
+        ${confidence !== null ? `<span class="text-muted"> (confidence ${confidence.toFixed(1)}%)</span>` : ''}
+      </div>
+      <div class="data-table-wrapper" style="max-height:300px; overflow-y:auto">
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>Value</th><th>SHAP Contribution</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td>${_escapeHtmlForMarkdown(String(r.feature))}</td>
+                <td>${_escapeHtmlForMarkdown(String(r.value))}</td>
+                <td style="color:${r.direction === 'positive' ? 'var(--success)' : 'var(--error)'}; font-family:var(--font-mono)">${r.shap_value > 0 ? '+' : ''}${r.shap_value}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } catch (e) {
+    el.innerHTML = `<div style="color:var(--error); font-size:var(--text-sm)">${_escapeHtmlForMarkdown(e.message)}</div>`;
+  }
+}
+
+function downloadJsonReport(datasetId, modelId) {
+  if (!datasetId) { showToast('This experiment has no linked dataset — retrain the model to enable reports.', 'warning'); return; }
+  window.open(`/api/reports/json/${encodeURIComponent(datasetId)}?model_id=${encodeURIComponent(modelId)}`, '_blank');
+}
+
+function downloadPdfReport(datasetId, modelId) {
+  if (!datasetId) { showToast('This experiment has no linked dataset — retrain the model to enable reports.', 'warning'); return; }
+  window.open(API.pdfReportUrl(datasetId, modelId), '_blank');
 }
 
 async function deleteExperiment(id) {

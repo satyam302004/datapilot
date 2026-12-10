@@ -7,6 +7,8 @@ const pages = {
   data: renderDataExplorer,
   pipeline: renderPipeline,
   arena: renderArena,
+  automl: renderAutoML,
+  business: renderBusinessDashboard,
   experiments: renderExperiments,
   copilot: renderCopilot,
 };
