@@ -4,11 +4,11 @@ RAG Retriever — ChromaDB similarity search.
 Ported from CLEANchatbot with configurable parameters.
 """
 
-import chromadb
 from backend.core.rag.embedder import embed_query
 
 
 def get_collection(chroma_path: str, collection_name: str):
+    import chromadb  # deferred: see embedder.get_embeddings for why
     client = chromadb.PersistentClient(path=chroma_path)
     return client.get_or_create_collection(name=collection_name)
 

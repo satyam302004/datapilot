@@ -7,7 +7,6 @@ Ported from CLEANchatbot with configurable paths and metadata enrichment.
 import os
 import re
 import pymupdf
-import chromadb
 from backend.core.rag.embedder import get_embeddings
 
 CHUNK_SIZE = 1000
@@ -96,6 +95,7 @@ def chunk_text(pages: list[dict]) -> list[dict]:
 
 
 def store_in_chromadb(chunks: list[dict], chroma_path: str, collection_name: str) -> int:
+    import chromadb  # deferred: see embedder.get_embeddings for why
     client = chromadb.PersistentClient(path=chroma_path)
     collection = client.get_or_create_collection(name=collection_name)
     embedder = get_embeddings()

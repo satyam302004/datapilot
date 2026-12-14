@@ -13,6 +13,9 @@ pydantic-settings>=2.0.0
 sqlalchemy>=2.0.0
 alembic>=1.12.0
 psycopg2-binary>=2.9.0
+# Render's managed Postgres connection string uses the postgresql+psycopg
+# (v3) scheme; psycopg2-binary alone doesn't cover that driver name.
+psycopg[binary]>=3.1.0
 pytest>=7.0.0
 pytest-cov>=4.1.0
 shap>=0.42.0
