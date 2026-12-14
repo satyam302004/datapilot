@@ -8,7 +8,7 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/static/css/globals.css?v=3">
-    <link rel="stylesheet" href="/static/css/components.css?v=3">
+    <link rel="stylesheet" href="/static/css/components.css?v=4">
     <link rel="stylesheet" href="/static/css/animations.css?v=3">
     
     <!-- Favicon -->
@@ -34,44 +34,18 @@
                 <span class="topnav-name">DataPilot AI</span>
             </a>
 
-            <!-- Nav Links -->
-            <div class="topnav-links" id="topnav-links">
-                <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
-                    <span class="nav-item-icon">◉</span>
-                    <span>Dashboard</span>
-                </div>
-                <div class="nav-item" data-page="data" onclick="navigateTo('data')">
-                    <span class="nav-item-icon">◫</span>
-                    <span>Data</span>
-                </div>
-                <div class="nav-item" data-page="pipeline" onclick="navigateTo('pipeline')">
-                    <span class="nav-item-icon">⬡</span>
-                    <span>Pipeline</span>
-                </div>
-                <div class="nav-item" data-page="arena" onclick="navigateTo('arena')">
-                    <span class="nav-item-icon">△</span>
-                    <span>Compare</span>
-                </div>
-                <div class="nav-item" data-page="automl" onclick="navigateTo('automl')">
-                    <span class="nav-item-icon">⚙</span>
-                    <span>AutoML</span>
-                </div>
-                <div class="nav-item" data-page="business" onclick="navigateTo('business')">
-                    <span class="nav-item-icon">◆</span>
-                    <span>Business</span>
-                </div>
-                <div class="nav-item" data-page="experiments" onclick="navigateTo('experiments')">
-                    <span class="nav-item-icon">◇</span>
-                    <span>Experiments</span>
-                    <span class="nav-item-badge" id="exp-count" style="display:none">0</span>
-                </div>
-            </div>
+            <!-- Nav Links (rendered by renderNav() in app.js — depends on uiMode) -->
+            <div class="topnav-links" id="topnav-links"></div>
 
             <!-- CTA Pill -->
             <div class="topnav-actions">
+                <div class="mode-toggle" id="mode-toggle" title="Simple hides technical pages behind a guided wizard. Advanced shows every tool.">
+                    <button type="button" class="mode-toggle-btn" data-mode="simple" onclick="setUiMode('simple')">Simple</button>
+                    <button type="button" class="mode-toggle-btn" data-mode="advanced" onclick="setUiMode('advanced')">Advanced</button>
+                </div>
                 <div class="nav-item nav-cta" data-page="copilot" onclick="navigateTo('copilot')">
                     <span class="nav-item-icon">✦</span>
-                    <span>AI Copilot</span>
+                    <span>Ask AI</span>
                 </div>
             </div>
 
@@ -100,13 +74,14 @@
     <script src="/static/js/arena_logic.js?v=1"></script>
     <script src="/static/js/pages/dashboard.js?v=5"></script>
     <script src="/static/js/pages/data.js?v=4"></script>
+    <script src="/static/js/pages/build.js?v=1"></script>
     <script src="/static/js/pages/pipeline.js?v=4"></script>
     <script src="/static/js/pages/arena.js?v=4"></script>
-    <script src="/static/js/pages/automl.js?v=2"></script>
-    <script src="/static/js/pages/business.js?v=1"></script>
+    <script src="/static/js/pages/automl.js?v=3"></script>
+    <script src="/static/js/pages/business.js?v=2"></script>
     <script src="/static/js/pages/experiments.js?v=5"></script>
     <script src="/static/js/pages/copilot.js?v=3"></script>
-    <script src="/static/js/app.js?v=3"></script>
+    <script src="/static/js/app.js?v=4"></script>
 </body>
 </html>
 

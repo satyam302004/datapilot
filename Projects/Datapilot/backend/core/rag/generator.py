@@ -300,8 +300,8 @@ def apply_grounding(
 
 async def _call_ollama(ollama_url: str, ollama_model: str, prompt: str) -> str:
     # Split deadline: fail fast when Ollama is truly down (connect), but allow
-    # plenty of time for generation — loading gemma3:4b (3GB) from disk can
-    # take ~60s on first call, plus ~30s+ to generate on CPU.
+    # plenty of time for generation — loading a model from disk can take
+    # ~60s on first call, plus generation time on CPU.
     timeout = httpx.Timeout(connect=10.0, read=180.0, write=10.0, pool=10.0)
     async with httpx.AsyncClient(timeout=timeout) as client:
         response = await client.post(
@@ -313,6 +313,10 @@ async def _call_ollama(ollama_url: str, ollama_model: str, prompt: str) -> str:
                 # Keep the model resident for 30 min (Ollama default is 5 min)
                 # so users don't re-pay the ~60s model load between messages.
                 "keep_alive": "30m",
+                # Hybrid-reasoning models (qwen3.x and similar) default to a
+                # hidden chain-of-thought pass that can 10-20x the latency
+                # for no visible benefit here — we only use the final text.
+                "think": False,
             },
         )
         response.raise_for_status()

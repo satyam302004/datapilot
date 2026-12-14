@@ -64,7 +64,7 @@ async function renderAutoML(container) {
       const sel = document.getElementById('automl-target');
       if (sel) {
         sel.innerHTML = '<option value="">Auto-detect</option>' +
-          (cols.columns || []).map(c => `<option value="${_escapeHtmlForMarkdown(String(c))}">${_escapeHtmlForMarkdown(String(c))}</option>`).join('');
+          (cols.columns || []).map(c => { const name = c && c.name !== undefined ? c.name : c; return `<option value="${_escapeHtmlForMarkdown(String(name))}">${_escapeHtmlForMarkdown(String(name))}</option>`; }).join('');
       }
     } catch (e) {
       console.error('AutoML — load columns:', e);

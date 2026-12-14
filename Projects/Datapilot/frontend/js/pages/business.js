@@ -47,6 +47,10 @@ async function renderBusinessDashboard(container) {
     if (sel) {
       sel.innerHTML = '<option value="">Data only (no model)</option>' +
         experiments.map(e => `<option value="${_escapeHtmlForMarkdown(String(e.id))}">${_escapeHtmlForMarkdown(String(e.model_type))} — ${_escapeHtmlForMarkdown(String(e.id))}</option>`).join('');
+      // Pre-select the model just built (e.g. from the Build Model wizard) if it's for this dataset.
+      if (AppState.activeModelId && experiments.some(e => e.id === AppState.activeModelId)) {
+        sel.value = AppState.activeModelId;
+      }
     }
   } catch (e) {
     console.error('Business dashboard — load experiments:', e);

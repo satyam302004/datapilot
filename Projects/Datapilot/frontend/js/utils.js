@@ -13,6 +13,9 @@ const AppState = {
   activeModelId: null,
   activeModelName: null,
   activeModelType: null,
+  // 'simple' hides technical pages (Pipeline/Compare/AutoML) behind one guided
+  // "Build Model" flow; 'advanced' shows every page. Persisted across visits.
+  uiMode: localStorage.getItem('dp_ui_mode') === 'advanced' ? 'advanced' : 'simple',
 };
 
 // Toast notifications
