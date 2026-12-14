@@ -8,7 +8,9 @@ import httpx
 from backend.config import settings
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+# llama-3.3-70b-versatile now requires a sales-contact/enterprise plan and
+# 404s on a normal developer key; gpt-oss-20b is self-serve priced.
+GROQ_MODEL = "openai/gpt-oss-20b"
 
 SYSTEM_PROMPT = """You are DataPilot AI Copilot — an expert ML assistant embedded in an AI-powered data intelligence platform.
 

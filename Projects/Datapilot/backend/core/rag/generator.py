@@ -21,7 +21,10 @@ from backend.config import settings
 logger = logging.getLogger(__name__)
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+# llama-3.3-70b-versatile now requires a sales-contact/enterprise plan and
+# 404s on a normal developer key. gpt-oss-20b is self-serve priced with
+# normal rate limits (250K TPM, 1K RPM) — see console.groq.com/docs/models.
+GROQ_MODEL = "openai/gpt-oss-20b"
 
 REFUSAL_TEXT = "I don't have enough information to answer that."
 LIMITATION_TEXT = (
