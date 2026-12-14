@@ -16,7 +16,12 @@ import re
 
 import httpx
 
+from backend.config import settings
+
 logger = logging.getLogger(__name__)
+
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "llama-3.3-70b-versatile"
 
 REFUSAL_TEXT = "I don't have enough information to answer that."
 LIMITATION_TEXT = (
@@ -323,6 +328,28 @@ async def _call_ollama(ollama_url: str, ollama_model: str, prompt: str) -> str:
         return (response.json().get("response") or "").strip()
 
 
+async def _call_groq(prompt: str) -> str:
+    # Cloud fallback for deployments with no Ollama instance reachable
+    # (e.g. production, where self-hosting a local LLM isn't worth it).
+    async with httpx.AsyncClient(timeout=30.0) as client:
+        response = await client.post(
+            GROQ_API_URL,
+            headers={
+                "Authorization": f"Bearer {settings.GROQ_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": GROQ_MODEL,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.7,
+                "max_tokens": 2000,
+            },
+        )
+        response.raise_for_status()
+        choices = response.json().get("choices") or []
+        return (choices[0]["message"]["content"] if choices else "").strip()
+
+
 # ---------------------------------------------------------------------------
 # Main entry point
 # ---------------------------------------------------------------------------
@@ -380,21 +407,33 @@ async def generate_answer(
         question=question,
     )
 
+    method_prefix = "ollama"
     try:
         raw_answer = await _call_ollama(ollama_url, ollama_model, prompt)
     except Exception as e:
-        # Log the real cause (never swallow it); show a friendly, accurate
-        # message to the user: timeout ≠ Ollama being down.
         logger.warning("Ollama call failed (%s): %s", type(e).__name__, e)
-        answer_text = (
-            OLLAMA_SLOW_TEXT if isinstance(e, httpx.TimeoutException)
-            else OLLAMA_DOWN_TEXT
-        )
-        return {
-            "answer": answer_text,
-            "sources": _sources_from_chunks(document_chunks),
-            "method": "error",
-        }
+        if settings.GROQ_API_KEY:
+            try:
+                raw_answer = await _call_groq(prompt)
+                method_prefix = "groq"
+            except Exception as groq_e:
+                logger.warning("Groq fallback failed (%s): %s", type(groq_e).__name__, groq_e)
+                raw_answer = None
+        else:
+            raw_answer = None
+
+        if not raw_answer:
+            # Log the real cause (never swallow it); show a friendly, accurate
+            # message to the user: timeout ≠ Ollama being down.
+            answer_text = (
+                OLLAMA_SLOW_TEXT if isinstance(e, httpx.TimeoutException)
+                else OLLAMA_DOWN_TEXT
+            )
+            return {
+                "answer": answer_text,
+                "sources": _sources_from_chunks(document_chunks),
+                "method": "error",
+            }
 
     if not raw_answer:
         return {
@@ -408,5 +447,5 @@ async def generate_answer(
     return {
         "answer": answer,
         "sources": _sources_from_chunks(document_chunks),
-        "method": f"ollama_{mode}",
+        "method": f"{method_prefix}_{mode}",
     }
