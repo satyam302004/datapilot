@@ -8,6 +8,10 @@ services:
   - type: web
     name: datapilot-ai
     runtime: docker
+    # This repo's root is the whole D:\Programming monorepo; the actual app
+    # lives under Projects/Datapilot. rootDir makes Render build from there,
+    # so dockerfilePath/dockerContext resolve correctly.
+    rootDir: Projects/Datapilot
     dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /health
